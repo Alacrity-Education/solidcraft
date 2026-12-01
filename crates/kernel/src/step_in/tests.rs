@@ -1542,6 +1542,29 @@ fn a_spline_face_whose_control_net_steps_back_within_the_tolerance_imports_check
     assert!(rel(m.volume, 1000.0 / 6.0) < 1e-6, "volume {}", m.volume);
 }
 
+/// A cylinder of radius 2 and height 1.5 whose lower rim's vertex the file writes 4e-12 mm round
+/// from its circle's start (tests/step-regressions/cylinder_rim_vertex_off_its_circle_start.step):
+/// the rim starts on its frame's quarter line, within its tolerance of the vertex, and SMLib's
+/// check takes the part. Read from the vertex, the rim's form took a fifth quarter 1.3e-12 long:
+/// the check failed it on "Bad Repeated CPts" and the conic's angles, and the import said "needs
+/// repair". The same with the vertex 2e-9 mm round. A part with two hole rims written 3.6e-12 mm
+/// off did the same.
+#[test]
+fn a_rim_whose_vertex_is_a_hair_round_from_its_circles_start_imports_checked() {
+    let file = include_str!("../../../../tests/step-regressions/cylinder_rim_vertex_off_its_circle_start.step");
+    assert_eq!(file.matches("(2.0,4e-12,0.0)").count(), 1, "the lower rim's vertex");
+    for text in [file.to_string(), file.replace("(2.0,4e-12,0.0)", "(2.0,2e-09,0.0)")] {
+        let imp = step_import(&text).unwrap();
+        assert_eq!(imp.bodies.len(), 1, "{:?}", imp.warnings);
+        assert!(!imp.warnings.iter().any(|w| w.contains("needs repair")), "{:?}", imp.warnings);
+        let body = &imp.bodies[0].body;
+        assert!(imp.bodies[0].closed);
+        assert_eq!(crate::validation::failing_check(body).unwrap().map(|c| c.to_string()), None);
+        let m = measure(body).unwrap();
+        assert!(rel(m.volume, 6.0 * std::f64::consts::PI) < 1e-9, "volume {}", m.volume);
+    }
+}
+
 #[test]
 fn a_part_smlibs_check_fails_is_reported_at_import_by_name() {
     // #17689: a part SMLib takes but its check fails came in silently, and every boolean on it

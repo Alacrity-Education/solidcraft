@@ -976,7 +976,8 @@ pub fn edge<'a>(
 
 /// [`edge`], with the torus faces the edge bounds: a circle round one of their tubes that is
 /// about none of `frames`' axes is labelled from that torus's tube start ([`on_tube`]), so its
-/// form lies on the face's quarter grid along the tube.
+/// form lies on the face's quarter grid along the tube. A whole turn that starts within `tol`
+/// of a quarter's end starts on it ([`whole_turn_on_quarter_line`]).
 pub fn edge_on<'a>(
     c: &Curve,
     interval: [f64; 2],
@@ -989,11 +990,44 @@ pub fn edge_on<'a>(
         .find_map(|f| on_frame(c, interval, f, tol))
         .or_else(|| tori.iter().find_map(|t| on_tube(c, interval, t, tol)))
         .unwrap_or_else(|| (c.clone(), interval));
+    let iv = whole_turn_on_quarter_line(&label, iv, tol);
     let form = match label {
         Curve::Circle { .. } | Curve::Ellipse { .. } => Some(curve(&label, iv)?),
         _ => None,
     };
     Some((label, iv, form))
+}
+
+/// The interval of a whole turn of a circle or ellipse edge whose start lies off a quarter's
+/// end by no more than `tol` (mm, the edge's tolerance): that whole turn from the quarter line.
+/// Another interval as it is.
+///
+/// A whole turn that starts off the line needs a fifth quarter, and its form is cut to its ends
+/// ([`cut_to`]), which leaves a span as short as the start is off the line. Where a file writes
+/// a rim's vertex a few 1e-12 rad from its circle's start, that span's three control points are
+/// one point and the conic's angles at its knots no longer run one way: the body's check fails
+/// the edge. The edge's ends are its vertex only within its tolerance, and the point on the
+/// quarter line is within it too, so the edge starts there and its form is the four whole
+/// quarters. A face's form ends on the quarter line its boundary runs past by as little
+/// ([`quarters`]), so the rim's pcurve on its wall already runs from that line.
+fn whole_turn_on_quarter_line(c: &Curve, t: [f64; 2], tol: f64) -> [f64; 2] {
+    let radius = match c {
+        Curve::Circle { radius, .. } => radius.abs(),
+        Curve::Ellipse { radii, .. } => radii[0].abs().max(radii[1].abs()),
+        _ => return t,
+    };
+    let whole = valid_angles(t) && t[1] - t[0] >= TAU * (1.0 - TURN_ROUNDING);
+    if !(whole && tol > 0.0 && radius > 0.0 && radius.is_finite()) {
+        return t;
+    }
+    // The angle `tol` makes on the conic: no point of it moves further for that angle.
+    match (quarters(t, 0.0), quarters(t, tol / radius)) {
+        (Some((_, 5)), Some((q0, 4))) => {
+            let start = q0 * FRAC_PI_2;
+            [start, start + TAU]
+        }
+        _ => t,
+    }
 }
 
 /// Points per edge along a loop taken for a face's extent.

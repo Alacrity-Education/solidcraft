@@ -502,6 +502,67 @@ fn an_arcs_form_of_five_quarters_is_cut_to_the_arc() {
     }
 }
 
+/// A rim of radius 2 that goes once round from 2e-12 rad past a quarter line (a vertex a file
+/// writes 4e-12 mm from its circle's start), with a tolerance of 1e-5 mm: the edge starts on
+/// the line, and its form is the four whole quarters from it. Off the line it took a fifth
+/// quarter cut to the edge's ends, a span 1.3e-12 long whose three control points are one point
+/// to 1e-11 mm, and the body's check failed the edge. The same up to the tolerance's angle
+/// (5e-6 rad) on either side of any quarter line, on an ellipse too. A start further off than
+/// that is where the edge is: it keeps its fifth quarter, cut to its ends.
+#[test]
+fn a_whole_turn_within_its_tolerance_of_a_quarter_line_starts_on_it() {
+    let f = tilted();
+    let circle = Curve::Circle {
+        frame: f.clone(),
+        radius: 2.0,
+    };
+    let ellipse = Curve::Ellipse {
+        frame: f,
+        radii: [2.0, 1.5],
+    };
+    let tol = 1e-5;
+    for c in [&circle, &ellipse] {
+        for quarter in [0.0, 1.0, 3.0, -2.0] {
+            let line = quarter * FRAC_PI_2;
+            for off in [2e-12, 1e-9, 4e-6, -2e-12, -1e-9, -4e-6] {
+                let (label, on, form) =
+                    form::edge(c, [line + off, line + off + TAU], [], tol).unwrap();
+                assert_eq!(&label, c);
+                assert_eq!(on, [line, line + TAU], "{off} off quarter {quarter}");
+                let (form, on) = form.unwrap();
+                let Curve::RationalSpline { knots, homogeneous } = &form else {
+                    panic!("{form:?}")
+                };
+                let joints = [0.0, 0.0, 0.0, 1.0, 1.0, 2.0, 2.0, 3.0, 3.0, 4.0, 4.0, 4.0];
+                assert_eq!(
+                    knots,
+                    &joints.map(|k| quarter + k),
+                    "{off} off quarter {quarter}"
+                );
+                assert_eq!(homogeneous.len(), 9);
+                assert_eq!(on, [quarter, quarter + 4.0]);
+            }
+            // Past the tolerance's angle: the edge as it is, its form cut to its ends.
+            for off in [1e-3, -1e-3] {
+                let t = [line + off, line + off + TAU];
+                let (_, on, form) = form::edge(c, t, [], tol).unwrap();
+                assert_eq!(on, t, "{off} off quarter {quarter}");
+                let (form, _) = form.unwrap();
+                let Curve::RationalSpline { homogeneous, .. } = &form else {
+                    panic!("{form:?}")
+                };
+                assert_eq!(homogeneous.len(), 11, "{off} off quarter {quarter}");
+            }
+        }
+        // No tolerance, no room: the edge as it is.
+        let t = [2e-12, 2e-12 + TAU];
+        assert_eq!(form::edge(c, t, [], 0.0).unwrap().1, t);
+        // An arc short of a turn ends where it does, however near a quarter line.
+        let t = [1e-9, TAU - 0.5];
+        assert_eq!(form::edge(c, t, [], tol).unwrap().1, t);
+    }
+}
+
 /// The analytic surfaces' partials up to the fourth order agree with their first and second
 /// derivatives and are each the derivative of the order below (central differences).
 #[test]
