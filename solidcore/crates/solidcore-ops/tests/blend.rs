@@ -6896,6 +6896,200 @@ fn a_half_torus_s_flat_rim_notched_beside_its_seam_rounds_at_every_gap() {
     }
 }
 
+/// `f` integrated over [a, b] by Simpson's rule on `n` (even) intervals.
+fn simpson_over(f: impl Fn(f64) -> f64, a: f64, b: f64, n: u32) -> f64 {
+    let h = (b - a) / f64::from(n);
+    let inner: f64 = (1..n)
+        .map(|i| f(a + f64::from(i) * h) * if i % 2 == 1 { 4.0 } else { 2.0 })
+        .sum();
+    (f(a) + f(b) + inner) * h / 3.0
+}
+
+/// #24782: a round bar (radius 12 about z, 30 long) with a pocket turned a half turn into its
+/// side about the upright axis through Q = (9, 0), from the plane x = 9 outwards: a wall of
+/// radius 3.5 from the floor z = 10 up to z = 16, then a 45 degree cone in to radius 1.5 at
+/// z = 18 under a flat top (so the wall is half a cylinder and the cone half a cone, as a
+/// channel swept round a bend has them over the bend). The wall leaves
+/// the bar along the upright edge through P, where the circles of radius 12 about the axis and
+/// 3.5 about Q cross, at 9.952 degrees round the bar; the bar and the wall meet there in a wedge
+/// of 26.4 degrees. That edge is rounded r 0.3. The round's ball centre K is 11.7 from the axis
+/// and 3.8 from Q, at 14.973 degrees, so the round takes the bar's face from 9.952 to 14.973
+/// degrees. It ends on the floor below and on the cone above, each run on past the wall (the
+/// plane as itself, the cone as itself: z = 19.5 - rho, rho the distance from Q's axis), and
+/// each end's edge on the bar crosses that band.
+///
+/// Where the bar's seam (the ruling its parametrisation starts on) lies in the band, the
+/// cone's edge on the bar crosses the seam. The intersection's trace stops at the seam and is
+/// run on from its other side, and the two pieces are joined only where the surfaces are
+/// proved to cross there, from their normal cones. The cone, less than a full turn, run on
+/// past its sides is a NURBS form (its own net continued), which had no normal cone, so the
+/// pieces were not joined and the round was refused ("Corner Edge Computation Failure"; where
+/// the cone runs on smoothly into a next face, "the blend's contact line runs past the end of
+/// its end face's edge"), though the same solid with its seam anywhere else was rounded. A
+/// form proved on its cone now takes the cone's normals.
+///
+/// The seam is the surface's parametrisation, so every placement is the same solid, of one
+/// volume, by parts (x, y from Q; the columns of a region in plan stand from the floor to the
+/// cone, 9.5 - rho high, and with g = 9.5 / 2 - rho / 3 the divergence theorem gives a region's
+/// volume as the integral of g (x dy - y dx) round it):
+/// - the bar, pi 12^2 30;
+/// - less the pocket: half the wall's cylinder pi 3.5^2 6 and half the frustum under the cone
+///   pi (2 / 3) (3.5^2 + 3.5 1.5 + 1.5^2), less the part of them outside the bar (all of it
+///   under the cone run on, as rho >= 3 there, and within 36.4 degrees of the x axis about Q,
+///   so in the pocket's half), the columns between the bar's circle and the wall's;
+/// - less the round: the columns over the region between the bar's circle from P to the
+///   ball's contact T1, the ball's circle from T1 to its contact T2 with the wall, and the
+///   wall's circle from T2 back to P.
+#[test]
+fn a_round_ending_on_a_cone_across_a_bar_s_seam_builds_wherever_the_seam_is() {
+    use solidcore_ops::boolean::boolean;
+    use solidcore_ops::sweep::revolve;
+    use solidcore_ops::BooleanOp;
+
+    all_fixes();
+    let (bar_r, length, q, wall_r, r) = (12.0_f64, 30.0_f64, 9.0_f64, 3.5_f64, 0.3_f64);
+    let (floor, wall_top, top, top_r) = (10.0_f64, 16.0_f64, 18.0_f64, 1.5_f64);
+    // the cone run on: z = apex - rho, so a column from the floor is `tall - rho` high
+    let tall = wall_top + wall_r - floor;
+    // P, where the wall's circle leaves the bar's, and its angle round the bar
+    let along = (q * q + bar_r * bar_r - wall_r * wall_r) / (2.0 * q);
+    let p = [along, (bar_r * bar_r - along * along).sqrt()];
+    let edge_at_angle = p[1].atan2(p[0]);
+    // K, the ball's centre: bar_r - r from the axis, wall_r + r from Q
+    let (to_k, from_q) = (bar_r - r, wall_r + r);
+    let rail_angle = ((to_k * to_k + q * q - from_q * from_q) / (2.0 * to_k * q)).acos();
+    let k = [to_k * rail_angle.cos(), to_k * rail_angle.sin()];
+    assert!((edge_at_angle.to_degrees() - 9.952).abs() < 1e-3);
+    assert!((rail_angle.to_degrees() - 14.973).abs() < 1e-3);
+
+    // the integral of g (x dy - y dx), x and y from Q, along the arc of `radius` about
+    // `centre` from the angle `from` to `to`
+    let columns = |centre: [f64; 2], radius: f64, from: f64, to: f64| {
+        simpson_over(
+            |t| {
+                let (x, y) = (
+                    centre[0] - q + radius * t.cos(),
+                    centre[1] + radius * t.sin(),
+                );
+                let (dx, dy) = (-radius * t.sin(), radius * t.cos());
+                (0.5 * tall - x.hypot(y) / 3.0) * (x * dy - y * dx)
+            },
+            from,
+            to,
+            2000,
+        )
+    };
+    let wall_angle = |at: [f64; 2]| at[1].atan2(at[0] - q);
+    // the pocket's part outside the bar: between the wall's circle and the bar's, P's mirror
+    // image to P
+    let outside = columns([q, 0.0], wall_r, -wall_angle(p), wall_angle(p))
+        + columns([0.0, 0.0], bar_r, edge_at_angle, -edge_at_angle);
+    let pocket = 0.5
+        * (PI * wall_r * wall_r * (wall_top - floor)
+            + PI * (top - wall_top) / 3.0 * (wall_r * wall_r + wall_r * top_r + top_r * top_r))
+        - outside;
+    // the round: P to T1 round the bar, T1 to T2 round the ball (on P's side of it), T2
+    // back to P round the wall
+    let to_q = (-k[1]).atan2(q - k[0]);
+    let round = columns([0.0, 0.0], bar_r, edge_at_angle, rail_angle)
+        + columns(k, r, rail_angle, to_q)
+        + columns([q, 0.0], wall_r, wall_angle(k), wall_angle(p));
+    assert!(outside > 0.0 && round > 0.0, "{outside} {round}");
+    let expected = PI * bar_r * bar_r * length - pocket - round;
+
+    // the pocket: its section in the plane x = 9 on the side y < 0, turned a half turn about
+    // Q's axis through +x
+    let pocket_tool = || {
+        let line = |start: [f64; 2], end: [f64; 2]| Curve::Line {
+            start: [q, -start[0], start[1]],
+            end: [q, -end[0], end[1]],
+        };
+        let section = [
+            [0.0, floor],
+            [wall_r, floor],
+            [wall_r, wall_top],
+            [top_r, top],
+            [0.0, top],
+        ];
+        let profile: Vec<Curve> = (0..section.len())
+            .map(|i| line(section[i], section[(i + 1) % section.len()]))
+            .collect();
+        revolve(&profile, [q, 0.0, 0.0], [0.0, 0.0, 1.0], PI, true).unwrap()
+    };
+    // the bar with its seam at `seam` round it: a circle extruded, or a rectangle revolved
+    let extruded = |seam: f64| {
+        extrude(
+            &[Curve::Arc {
+                center: [0.0; 3],
+                axis: [0.0, 0.0, 1.0],
+                reference: [seam.cos(), seam.sin(), 0.0],
+                radius: bar_r,
+                start: 0.0,
+                end: 2.0 * PI,
+            }],
+            [0.0, 0.0, 1.0],
+            length,
+            0.0,
+            DraftCorner::Curvature,
+            true,
+        )
+        .unwrap()
+    };
+    let revolved = |seam: f64| {
+        let rim = [bar_r * seam.cos(), bar_r * seam.sin()];
+        let corners = [
+            [0.0, 0.0, 0.0],
+            [rim[0], rim[1], 0.0],
+            [rim[0], rim[1], length],
+            [0.0, 0.0, length],
+        ];
+        let profile: Vec<Curve> = (0..corners.len())
+            .map(|i| Curve::Line {
+                start: corners[i],
+                end: corners[(i + 1) % corners.len()],
+            })
+            .collect();
+        revolve(&profile, [0.0; 3], [0.0, 0.0, 1.0], 2.0 * PI, true).unwrap()
+    };
+    // in the band the round takes (the middle and beside each end), beside it, and far from it
+    let band = rail_angle - edge_at_angle;
+    let seams = [
+        edge_at_angle + 0.5 * band,
+        edge_at_angle + 0.05 * band,
+        edge_at_angle + 0.95 * band,
+        edge_at_angle - 0.5 * band,
+        rail_angle + 0.5 * band,
+        0.75 * PI,
+    ];
+    for (made, bar) in [
+        ("extruded", &extruded as &dyn Fn(f64) -> Body),
+        ("revolved", &revolved),
+    ] {
+        for seam in seams {
+            let at = format!("{made}, seam at {:.3} degrees", seam.to_degrees());
+            let body = boolean(bar(seam), pocket_tool(), BooleanOp::Subtract)
+                .unwrap()
+                .unwrap();
+            assert!(
+                rel(volume(&body), expected + round) < 1e-9,
+                "{at}: the pocket, {} for {}",
+                volume(&body),
+                expected + round
+            );
+            let edge = edge_at(&body, [p[0], p[1], 0.5 * (floor + wall_top)]);
+            let rounded = blend(&body, Blend::Round, &[edge], &[r], &[], Corners::Filled);
+            assert!(rounded.is_ok(), "{at}: {rounded:?}");
+            body.check_solid().unwrap();
+            assert!(body.check(CheckLevel::All).unwrap().is_valid(), "{at}");
+            assert!(
+                rel(volume(&body), expected) < 1e-9,
+                "{at}: {} for {expected}",
+                volume(&body)
+            );
+        }
+    }
+}
+
 /// A revolved r8 corner, clipped on x = +/-10. Its torus support must survive the
 /// round's definition record and reload, including the partial generator's parameters.
 #[test]

@@ -11,6 +11,7 @@
 //! | Rust                               | Kind                                          |
 //! |------------------------------------|-----------------------------------------------|
 //! | [`Surface::normal_cone_in_ball`]   | plane, cylinder, cone, sphere, ring torus, ball patch |
+//! | `proved_normal_cone_in_ball` (private) | those, and a NURBS form proved on one of them |
 //! | `NormalCone::angle_interval` (crate) | the normals' angles to a direction            |
 //! | [`intersection_reach`]             | a curve with a hull (`curve/proximity.rs`)    |
 //! | [`crossing_line_in_ball`]          | the two surfaces' crossing over a ball        |
@@ -36,6 +37,14 @@
 //!   plane, `u` the unit radial direction. `|u(p) - u(m)| <= phi` as above, so
 //!   `|(p - C(p)) - (m - C(m))| <= rho + R phi`, seen from the origin within the `asin` of
 //!   that over `|m - C(m)|`.
+//! - a NURBS form that is one of those surfaces ([`crossing_line_in_ball`] only): a surface
+//!   that is its form (no definition the form only approximates) and whose form is proved on
+//!   the plane, cylinder, cone, sphere or torus it is recognised as
+//!   ([`analytic_of`], `exact`: the implicit equation composed with the net vanishes on
+//!   every Bézier patch, to its rounding, `surface/implicit.rs`). Each of its points is a
+//!   point of that surface, with that surface's normal line: that surface's cone. A cone,
+//!   sphere or torus continued past its sides by its own net is such a form
+//!   (`surface/extend/analytic.rs`), and so is a face a file holds as a NURBS.
 //!
 //! A ball that reaches the axis (the centre), or whose cone would be a quarter turn or
 //! more, has none. Rounding: every length read at `m` is taken to
@@ -65,7 +74,9 @@
 //! Deviations: not a port. Surfaces of other kinds (B-spline, extrusion, revolution,
 //! offset, blend, a torus without a hole, a ball patch whose net is not certified on its
 //! sphere) have no cone here, and nothing is proved for
-//! their curves. No recursion: the pieces wait on a stack bounded by [`MAX_PIECES`].
+//! their curves; [`crossing_line_in_ball`] alone reads a NURBS form proved on an analytic
+//! surface as that surface (above), and a form that is none of them has no cone there
+//! either. No recursion: the pieces wait on a stack bounded by [`MAX_PIECES`].
 
 use crate::curve::curve::Curve;
 use crate::error::Result;
@@ -76,6 +87,8 @@ use crate::kernel::Kernel;
 use crate::math::det;
 use crate::nurbs::math::gamma;
 use crate::surface::ball_patch::{BallPatch, ON_SPHERE_REL_TOL};
+use crate::surface::implicit::{AnalyticSupport, Implicit};
+use crate::surface::recognise::analytic_of;
 use crate::surface::surface::p2::SurfaceKind;
 use crate::surface::surface::Surface;
 
@@ -188,39 +201,143 @@ impl Surface {
                 }
                 sphere_cone(bp.centre(), centre, radius)
             }
-            SurfaceKind::Cone(c) => {
-                let (o, a) = (c.rev.position.origin(), c.rev.position.z_axis());
-                let (r0, slope) = (c.base_radius(), c.tan_semi_angle());
-                let v = centre - o;
-                let height = v.dot(a);
-                let q = v - a * height;
-                let e = gamma(16) * (centre.length() + o.length() + r0.abs());
-                let phi = seen_within(radius, q.length(), e)?;
-                // one nappe over the whole ball: the radius keeps its sign
-                let r = r0 + slope * height;
-                if r.is_nan() || r.abs() <= slope.abs() * (radius + 2.0 * e) + e {
-                    return None;
-                }
-                let radial = q / q.length();
-                cone_about(radial - a * (slope * r.signum()), phi)
-            }
-            SurfaceKind::Torus(t) => {
-                let (o, a) = (t.base.position.origin(), t.base.position.z_axis());
-                let (major, minor) = (t.major_radius.abs(), t.minor_radius.abs());
-                if major.is_nan() || minor.is_nan() || major <= minor {
-                    return None;
-                }
-                let v = centre - o;
-                let q = v - a * v.dot(a);
-                let e = gamma(16) * (centre.length() + o.length() + major);
-                let phi = seen_within(radius, q.length(), e)?;
-                let from_circle = v - q * (major / q.length());
-                let spread = radius + major * phi * (1.0 + gamma(4));
-                cone_about(from_circle, seen_within(spread, from_circle.length(), e)?)
-            }
+            SurfaceKind::Cone(c) => revolved_line_cone(
+                c.rev.position.origin(),
+                c.rev.position.z_axis(),
+                c.base_radius(),
+                c.tan_semi_angle(),
+                centre,
+                radius,
+            ),
+            SurfaceKind::Torus(t) => torus_cone(
+                t.base.position.origin(),
+                t.base.position.z_axis(),
+                t.major_radius.abs(),
+                t.minor_radius.abs(),
+                centre,
+                radius,
+            ),
             _ => None,
         }
     }
+}
+
+/// The cone of a cylinder or cone about the unit axis `a` through `o`, of radius `r0` at `o`
+/// and `slope` (the tangent of its semi-angle) along `a`, over the ball of `radius` about
+/// `centre` (module docs).
+fn revolved_line_cone(
+    o: Vec3,
+    a: Vec3,
+    r0: f64,
+    slope: f64,
+    centre: Vec3,
+    radius: f64,
+) -> Option<NormalCone> {
+    let v = centre - o;
+    let height = v.dot(a);
+    let q = v - a * height;
+    let e = gamma(16) * (centre.length() + o.length() + r0.abs());
+    let phi = seen_within(radius, q.length(), e)?;
+    // one nappe over the whole ball: the radius keeps its sign
+    let r = r0 + slope * height;
+    if r.is_nan() || r.abs() <= slope.abs() * (radius + 2.0 * e) + e {
+        return None;
+    }
+    let radial = q / q.length();
+    cone_about(radial - a * (slope * r.signum()), phi)
+}
+
+/// The cone of a ring torus about the unit axis `a` through `o`, of the radii `major` above
+/// `minor` (both positive), over the ball of `radius` about `centre` (module docs).
+fn torus_cone(
+    o: Vec3,
+    a: Vec3,
+    major: f64,
+    minor: f64,
+    centre: Vec3,
+    radius: f64,
+) -> Option<NormalCone> {
+    if major.is_nan() || minor.is_nan() || major <= minor {
+        return None;
+    }
+    let v = centre - o;
+    let q = v - a * v.dot(a);
+    let e = gamma(16) * (centre.length() + o.length() + major);
+    let phi = seen_within(radius, q.length(), e)?;
+    let from_circle = v - q * (major / q.length());
+    let spread = radius + major * phi * (1.0 + gamma(4));
+    cone_about(from_circle, seen_within(spread, from_circle.length(), e)?)
+}
+
+/// The cone of the analytic surface `a` (its implicit form's numbers) over the ball of
+/// `radius` about `centre`, as [`Surface::normal_cone_in_ball`] gives it of the surface of
+/// that kind; `None` as there, and for an axis or normal of no length. An axis is read as
+/// its unit direction, the slope along it scaled by its length (the radius at the height `h`
+/// along the unit axis is `r + t |a| h`).
+fn implicit_cone(a: &Implicit, centre: Vec3, radius: f64) -> Option<NormalCone> {
+    if !(radius.is_finite() && radius >= 0.0 && centre.length().is_finite()) {
+        return None;
+    }
+    let unit = |axis: Vec3| {
+        let len = axis.length();
+        (len.is_finite() && len > 0.0).then(|| (axis / len, len))
+    };
+    match *a {
+        Implicit::Plane { normal, .. } => cone_about(normal, gamma(8)),
+        Implicit::Sphere { centre: c, .. } => sphere_cone(c, centre, radius),
+        Implicit::Cone {
+            origin,
+            axis,
+            radius: r0,
+            tan_angle,
+        } => {
+            let (axis, len) = unit(axis)?;
+            revolved_line_cone(origin, axis, r0, tan_angle * len, centre, radius)
+        }
+        Implicit::Torus {
+            centre: c,
+            axis,
+            major,
+            minor,
+        } => {
+            let (axis, _) = unit(axis)?;
+            torus_cone(c, axis, major.abs(), minor.abs(), centre, radius)
+        }
+    }
+}
+
+/// [`Surface::normal_cone_in_ball`], and of a surface with no cone there that is a plane,
+/// cylinder, cone, sphere or torus all the same, that analytic surface's cone. Such a surface
+/// is its NURBS form (no definition the form only approximates, [`Surface::net_is_fitted`]),
+/// and the form is proved on the analytic surface it is recognised as, to the rounding of its
+/// stored points ([`analytic_of`], taken only where `exact`:
+/// [`lies_on`](crate::surface::implicit::lies_on) proves the point set on Bernstein
+/// coefficients; the recogniser's samples only name the candidate). Every point of the form
+/// is then a point of the analytic surface, so its normal line there is that surface's, and
+/// the analytic surface's cone over the ball holds it. A cone, sphere or torus continued past
+/// its side by its own net is such a form (`surface/extend/analytic.rs`), as is a face a STEP
+/// file holds as a NURBS. `tol` only screens the candidates the proof is run on.
+///
+/// # Errors
+///
+/// Those of the recognition and of the proof.
+fn proved_normal_cone_in_ball(
+    k: &Kernel,
+    s: &Surface,
+    centre: Vec3,
+    radius: f64,
+    tol: f64,
+) -> Result<Option<NormalCone>> {
+    if let Some(cone) = s.normal_cone_in_ball(centre, radius) {
+        return Ok(Some(cone));
+    }
+    // an analytic kind's own cone is the one above; a fitted net is not its surface
+    if AnalyticSupport::of(s).is_some() || s.net_is_fitted() {
+        return Ok(None);
+    }
+    Ok(analytic_of(k, s, tol)?
+        .filter(|recognised| recognised.exact)
+        .and_then(|recognised| implicit_cone(&recognised.implicit, centre, radius)))
 }
 
 /// The angle between `a` and `b` as lines, by `atan2` of the cross and the dot products.
@@ -246,9 +363,14 @@ struct Crossing {
 /// docs, "The angle"); `None` where either has no cone there or the angle is not proved
 /// above zero.
 fn crossing_over_ball(s1: &Surface, s2: &Surface, centre: Vec3, ball: f64) -> Option<Crossing> {
-    let (c1, c2) = s1
-        .normal_cone_in_ball(centre, ball)
-        .zip(s2.normal_cone_in_ball(centre, ball))?;
+    crossing_of_cones(
+        s1.normal_cone_in_ball(centre, ball)?,
+        s2.normal_cone_in_ball(centre, ball)?,
+    )
+}
+
+/// [`crossing_over_ball`] of the two surfaces' cones over the ball.
+fn crossing_of_cones(c1: NormalCone, c2: NormalCone) -> Option<Crossing> {
     let wide = c1.half_angle + c2.half_angle;
     let theta = line_angle(c1.axis, c2.axis) * (1.0 - gamma(8)) - wide;
     (theta > 0.0).then_some(Crossing {
@@ -283,29 +405,43 @@ pub(crate) struct CrossingLine {
 /// the sine of the angle between `n1 x n2` and `L` is at most `(alpha1 + alpha2) / sin
 /// theta`. `L` itself is read to `gamma_8 / sin theta` of the exact cross product's line.
 ///
-/// `None` where a surface is of a kind without a cone here, the ball reaches its axis,
-/// centre or apex height, or the crossing is not proved with a bound below one (the surfaces
-/// tangent or nearly so in the ball).
-#[must_use]
+/// `None` where a surface is of a kind without a cone here and is not proved to be a plane,
+/// cylinder, cone, sphere or torus either (`proved_normal_cone_in_ball`; `tol` screens what
+/// it is recognised as), the ball reaches its axis, centre or apex height, or the crossing is
+/// not proved with a bound below one (the surfaces tangent or nearly so in the ball).
+///
+/// # Errors
+///
+/// Those of the recognition and of its proof.
 pub(crate) fn crossing_line_in_ball(
+    k: &Kernel,
     s1: &Surface,
     s2: &Surface,
     centre: Vec3,
     radius: f64,
-) -> Option<CrossingLine> {
-    let crossing = crossing_over_ball(s1, s2, centre, radius)?;
+    tol: f64,
+) -> Result<Option<CrossingLine>> {
+    let (Some(c1), Some(c2)) = (
+        proved_normal_cone_in_ball(k, s1, centre, radius, tol)?,
+        proved_normal_cone_in_ball(k, s2, centre, radius, tol)?,
+    ) else {
+        return Ok(None);
+    };
+    let Some(crossing) = crossing_of_cones(c1, c2) else {
+        return Ok(None);
+    };
     let [a1, a2] = crossing.axes;
     let line = a1.cross(a2);
     let len = line.length();
     let sine = det::sin(crossing.theta) * (1.0 - gamma(4));
     if !(len.is_finite() && len > 0.0 && sine > 0.0) {
-        return None;
+        return Ok(None);
     }
     let spread = (crossing.wide + gamma(8)) / sine * (1.0 + gamma(4));
-    (spread.is_finite() && spread < 1.0).then(|| CrossingLine {
+    Ok((spread.is_finite() && spread < 1.0).then(|| CrossingLine {
         line: line / len,
         spread,
-    })
+    }))
 }
 
 /// A lower bound of the sine of the angle between `s1` and `s2` wherever both have a
@@ -505,6 +641,105 @@ mod tests {
         // a ball across the cone's apex height (z = 6) has none
         assert!(cone
             .normal_cone_in_ball(Point3::new(0.1, 0.0, 5.99), 0.05)
+            .is_none());
+    }
+
+    /// #24782: a cone's own NURBS form (radius 2 at z = 0 down to 1 at z = 3), a surface of no
+    /// analytic kind, has no cone of its own, and is proved to be the cone: its normal cone
+    /// over a ball is the cone surface's, and holds the cone's exact normals there. So is the
+    /// form continued past its ends. With a cylinder of radius 2 about the same axis, whose
+    /// normals are radial, it crosses along the circle's tangent. A form with one control
+    /// point moved 1e-3 is no cone, and nothing is proved of it.
+    #[test]
+    fn a_form_proved_on_its_analytic_surface_takes_that_surface_s_normal_cone() {
+        use crate::blend::fillet_section::station::as_b_spline;
+        use crate::nurbs::b_spline_curve::ControlPointForm;
+        use crate::surface::extend::Continuity;
+        use crate::surface::side::BoxSide;
+
+        let mut k = Kernel::default();
+        let cone = of_kind(
+            &api::create_cone(&mut k, Point3::ZERO, 2.0, 1.0, 3.0).unwrap(),
+            |s| matches!(s, SurfaceKind::Cone(_)),
+        );
+        let cylinder = of_kind(
+            &api::create_cylinder(&mut k, Point3::ZERO, 2.0, 5.0).unwrap(),
+            |s| matches!(s, SurfaceKind::Cone(_)),
+        );
+        let net = as_b_spline(&k, &cone).unwrap().unwrap().into_owned();
+        let form = Surface::from(net.clone());
+        let continued = cone
+            .extended_sides(&k, &BoxSide::ALL, Continuity::Tangent, 0.5)
+            .unwrap()
+            .surface;
+        let (u, h) = (0.7_f64, 1.5_f64);
+        let radial = Vec3::new(det::cos(u), det::sin(u), 0.0);
+        let m = radial * (2.0 - h / 3.0) + Vec3::Z * h;
+        let (radius, tol) = (0.05, 1e-6);
+        let own = cone.normal_cone_in_ball(m, radius).unwrap();
+        for surface in [&form, &continued] {
+            assert!(matches!(surface.kind(), SurfaceKind::BSpline(_)));
+            assert!(surface.normal_cone_in_ball(m, radius).is_none());
+            let proved = proved_normal_cone_in_ball(&k, surface, m, radius, tol)
+                .unwrap()
+                .expect("the form is its cone");
+            // the cone's own cone, read off the form's control circles
+            assert!(
+                line_angle(proved.axis, own.axis) < 1e-12,
+                "{proved:?} {own:?}"
+            );
+            assert!((proved.half_angle - own.half_angle).abs() < 1e-12);
+            for i in -20..=20 {
+                for j in -20..=20 {
+                    let at = Vec3::new(
+                        det::cos(u + 0.004 * f64::from(i)),
+                        det::sin(u + 0.004 * f64::from(i)),
+                        0.0,
+                    );
+                    let z = h + 0.004 * f64::from(j);
+                    if (at * (2.0 - z / 3.0) + Vec3::Z * z - m).length() > radius {
+                        continue;
+                    }
+                    let off = line_angle(proved.axis, at + Vec3::Z / 3.0);
+                    assert!(off <= proved.half_angle, "{off} > {}", proved.half_angle);
+                }
+            }
+            // the cylinder's normal is radial, the cone's radial + z / 3: they cross along
+            // the circle's tangent, whichever surface comes first
+            let tangent = Vec3::new(-det::sin(u), det::cos(u), 0.0);
+            for pair in [[&cylinder, surface], [surface, &cylinder]] {
+                let crossing = crossing_line_in_ball(&k, pair[0], pair[1], m, 1e-4, tol)
+                    .unwrap()
+                    .expect("the two cross at atan(1 / 3)");
+                assert!(line_angle(crossing.line, tangent) <= det::asin(crossing.spread));
+                assert!(crossing.spread < 1e-3, "{crossing:?}");
+            }
+        }
+        // a ball the cone's own cone refuses (across its apex height, z = 6) proves none
+        let high = Vec3::new(0.1, 0.0, 5.99);
+        assert!(proved_normal_cone_in_ball(&k, &form, high, 0.05, tol)
+            .unwrap()
+            .is_none());
+        // off the cone by 1e-3 at one control point: no analytic surface, no cone
+        let mut moved = net;
+        let (at, weight) = moved
+            .control_point(ControlPointForm::EuclideanRational, 1, 0)
+            .unwrap();
+        moved
+            .set_control_point(
+                ControlPointForm::EuclideanRational,
+                1,
+                0,
+                at + Vec3::Z * 1e-3,
+                weight,
+            )
+            .unwrap();
+        let moved = Surface::from(moved);
+        assert!(proved_normal_cone_in_ball(&k, &moved, m, radius, tol)
+            .unwrap()
+            .is_none());
+        assert!(crossing_line_in_ball(&k, &cylinder, &moved, m, 1e-4, tol)
+            .unwrap()
             .is_none());
     }
 

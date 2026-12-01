@@ -1735,14 +1735,16 @@ fn crossed_seam(
 ///   sine `spread` over the ball, so the two tangents, rounding included, are no further apart
 ///   than that and the kernel's angle tolerance ([`ANG_TOL_RAD`]) for the pieces' own fit.
 ///
-/// `false` where either is not proved: a surface of a kind without a closed-form normal cone,
-/// normals parallel or nearly so at the point (a branch point, where both branches end, or a
-/// touch point), a piece turning back, a tangent too far across the branch, a kink, or a tangent
-/// not finite. The pieces are then not joined, and the search
+/// `false` where either is not proved: a surface with no normal cone there (of a kind without
+/// a closed form, and not a NURBS form proved to be a plane, cylinder, cone, sphere or torus
+/// either: an end face's cone run on past its sides by its own net is one, and takes the cone's
+/// normals, #24782), normals parallel or nearly so at the point (a branch point, where both
+/// branches end, or a touch point), a piece turning back, a tangent too far across the branch,
+/// a kink, or a tangent not finite. The pieces are then not joined, and the search
 /// is left as it was.
 ///
 /// # Errors
-/// Those of the evaluations.
+/// Those of the evaluations, and of recognising a NURBS form and proving it on its surface.
 fn continues_across(
     k: &Kernel,
     pieces: [&Curve; 2],
@@ -1769,7 +1771,9 @@ fn continues_across(
     if !radius.is_finite() {
         return Ok(false);
     }
-    let Some(CrossingLine { line, spread }) = crossing_line_in_ball(surf1, surf2, p, radius) else {
+    let Some(CrossingLine { line, spread }) =
+        crossing_line_in_ball(k, surf1, surf2, p, radius, approx_tol)?
+    else {
         return Ok(false);
     };
     // the side of the branch's direction a tangent lies on, where its component along the line
