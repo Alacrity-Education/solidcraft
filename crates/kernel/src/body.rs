@@ -2901,6 +2901,23 @@ impl Body {
         }
     }
 
+    /// The planar faces with `point` over an opening in them, in face order, each with the point
+    /// of its plane nearest `point`: that point lies within `reach` of `point`, inside the face's
+    /// outer boundary and on no part of the face (in the mouth of a pocket or of a bore in the
+    /// face). solidcore decides it exactly on the face's surface and loops
+    /// ([`solidcore_ops::Body::planar_openings_over`]), no mesh: a point over the face itself or
+    /// past its outer edge is over no opening of it. None for a mesh body, a point or reach that
+    /// is not usable; `Err` for the kernel's failure.
+    pub fn planar_openings_over(&self, point: Vec3, reach: f64) -> Result<Vec<(usize, Vec3)>> {
+        let Some(form) = self.ops_body() else { return Ok(Vec::new()) };
+        let (body, order) = &*form;
+        match body.planar_openings_over(order, [point.x, point.y, point.z], reach) {
+            Ok(faces) => Ok(faces.into_iter().map(|(face, on)| (face, Vec3::new(on[0], on[1], on[2]))).collect()),
+            Err(solidcore_ops::Error::Argument) => Ok(Vec::new()),
+            Err(e) => Err(KernelError::Failed(format!("point over a face's opening: {e}"))),
+        }
+    }
+
     /// The area of face `face_index` from its exact surface and trim (#22556): solidcore's
     /// boundary integral ([`solidcore_ops::Body::face_area`]), the measure the whole body's area
     /// uses, at [`FACE_AREA_ACCURACY`]; no mesh. `None` for a mesh body or an index out of range.

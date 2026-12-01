@@ -11047,13 +11047,25 @@ fn hole_on_surface_in(st: &ModelState, p: Vec3, dir: Vec3, scope: &[String], fro
     hole_on_surface_hit(st, p, dir, scope, from_inside).0
 }
 
-/// [`hole_on_surface_in`], also reporting whether `p` classified on a body's boundary so
-/// [`hole_start`] keeps the snapped boundary point without falling through to display-mesh
-/// probing.
-fn hole_on_surface_hit(st: &ModelState, p: Vec3, dir: Vec3, scope: &[String], from_inside: bool) -> (Vec3, bool) {
+/// Where a hole's spot lies in the bodies [`hole_on_surface_hit`] asked.
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum SpotIn {
+    /// On a body's boundary.
+    Boundary,
+    /// In the material of a body.
+    Material,
+    /// Outside every body.
+    Air,
+}
+
+/// [`hole_on_surface_in`], also reporting where `p` classified ([`SpotIn`]): on a body's boundary,
+/// so [`hole_start`] keeps the snapped boundary point without falling through to display-mesh
+/// probing, in a body's material, or outside every body.
+fn hole_on_surface_hit(st: &ModelState, p: Vec3, dir: Vec3, scope: &[String], from_inside: bool) -> (Vec3, SpotIn) {
     let size = st.bodies.iter().map(|b| b.body.size()).fold(1.0, f64::max);
     let eps = size * 1e-6;
     let mut best: Option<Vec3> = None;
+    let mut spot = SpotIn::Air;
     for b in st.bodies.iter().filter(|b| in_hole_scope(scope, b)) {
         // The ray runs along the line through `p`: a body whose exact box that line misses has
         // nothing for it to meet (in an assembly of hundreds of parts, most of them).
@@ -11065,13 +11077,16 @@ fn hole_on_surface_hit(st: &ModelState, p: Vec3, dir: Vec3, scope: &[String], fr
             // Within the body's boundary tolerance of a face: snap along the drill axis onto the
             // exact surface so a sub-tolerance offset off a curved face does not leave a
             // countersink rim slicing a microscopic sliver of that face.
-            Ok(kernel::PointClass::OnBoundary) => return (snap_on_boundary(b, p, dir), true),
-            Ok(kernel::PointClass::Inside) if !from_inside => return (p, false),
+            Ok(kernel::PointClass::OnBoundary) => return (snap_on_boundary(b, p, dir), SpotIn::Boundary),
+            Ok(kernel::PointClass::Inside) if !from_inside => return (p, SpotIn::Material),
             Ok(kernel::PointClass::Inside) => true,
             Ok(kernel::PointClass::Outside) => false,
             // A body the kernel cannot classify the spot against does not move it.
             Err(_) => continue,
         };
+        if inside {
+            spot = SpotIn::Material;
+        }
         // Inside, back against the drilling direction to where the drill enters; outside, on
         // along it to the face it meets.
         let hit = b.body.fire_ray(p, if inside { -dir } else { dir });
@@ -11081,7 +11096,7 @@ fn hole_on_surface_hit(st: &ModelState, p: Vec3, dir: Vec3, scope: &[String], fr
             best = Some(h.point);
         }
     }
-    (best.unwrap_or(p), false)
+    (best.unwrap_or(p), spot)
 }
 
 /// Where the drill axis through `p` along `dir` meets the exact surface of the boundary face of
@@ -12639,11 +12654,14 @@ fn hole_drill_scope(f: &Feature) -> &[String] {
 }
 
 /// Where hole `f`, placed at one spot `p` (a position, or a Single hole's sketch point), starts
-/// ([`hole_on_surface`]). A spot on a face of any body starts there. Off every face, it moves along
-/// the axis only onto the bodies the hole cuts ([`hole_targets`]): a spot over an opening in its
-/// body never slides through it onto a body the hole leaves alone, such as one of another
-/// component under the opening (#17358). A body the hole cuts further along the axis still takes
-/// it. When the hole cuts every body, or none, every body counts.
+/// ([`hole_on_surface`]). A spot on a face of any body starts there. So does a spot in the air
+/// over an opening of a flat face, in that face's plane ([`opening_start`]): over the mouth of a
+/// pocket or of a bore the hole starts at the mouth and its depth counts from there, whatever its
+/// axis meets next (the pocket's floor, a body under the bore, or nothing; #23613). Any other spot
+/// off every face moves along the axis only onto the bodies the hole cuts ([`hole_targets`]): it
+/// never slides onto a body the hole leaves alone, such as one of another component under it
+/// (#17358). A body the hole cuts further along the axis still takes it. When the hole cuts every
+/// body, or none, every body counts.
 pub fn hole_start(st: &ModelState, f: &Feature, p: Vec3, dir: Vec3) -> Vec3 {
     let scope = hole_drill_scope(f);
     // A spot already on a named solid's face stays there. Prove that before asking a
@@ -12651,17 +12669,29 @@ pub fn hole_start(st: &ModelState, f: &Feature, p: Vec3, dir: Vec3) -> Vec3 {
     if !scope.is_empty() && st.bodies.iter().any(|b| b.body.is_mesh()) && on_a_brep_face(st, p, scope) {
         return p;
     }
-    let (anywhere, on_boundary) = hole_on_surface_hit(st, p, dir, &[], true);
-    // `hole_on_surface_hit` marks `on_boundary` when `p` lies on a body's boundary (already
-    // snapped along `dir` onto that face's exact surface), and hands `p` itself back when it meets
-    // no body at all.
-    if on_boundary || anywhere == p {
+    let (anywhere, spot) = hole_on_surface_hit(st, p, dir, &[], true);
+    // On a body's boundary: `hole_on_surface_hit` has snapped it along `dir` onto that face's
+    // exact surface.
+    if spot == SpotIn::Boundary {
         return anywhere;
     }
-    // A point within a body's chord tolerance of a face (a pick on its display mesh) starts on
-    // that face, where the axis meets its exact surface (#20741).
-    if let Some(q) = brep_face_start(st, p, dir) {
+    // Where the axis meets a body, a point within a body's chord tolerance of a face (a pick on
+    // its display mesh) starts on that face, where the axis meets its exact surface (#20741).
+    if anywhere != p
+        && let Some(q) = brep_face_start(st, p, dir)
+    {
         return q;
+    }
+    // In the air over an opening of a flat face, in its plane: the hole starts at that face. What
+    // its axis meets next is not the face it was placed on.
+    if spot == SpotIn::Air
+        && let Some(q) = opening_start(st, p, dir)
+    {
+        return q;
+    }
+    // `hole_on_surface_hit` hands `p` itself back when it meets no body at all.
+    if anywhere == p {
+        return p;
     }
     let targets = hole_targets(st, f);
     if targets.len() == st.bodies.len() {
@@ -12669,6 +12699,49 @@ pub fn hole_start(st: &ModelState, f: &Feature, p: Vec3, dir: Vec3) -> Vec3 {
     }
     let scope: Vec<String> = targets.iter().map(|b| b.name.clone()).collect();
     hole_on_surface(st, p, dir, &scope)
+}
+
+/// How far from a face a point placed on it may lie, for a body `size` across (its box's
+/// diagonal): a thousandth of the size (at least 1 µm), ten times over. The Hole command takes a
+/// `position` as on a face by this reach, and [`hole_start`] takes one over an opening of a flat
+/// face as on that face by it too.
+pub fn face_place_reach(size: f64) -> f64 {
+    (size * 1e-3).max(1e-3) * 10.0
+}
+
+/// Where a hole at `p` along `dir` starts when `p` lies over an opening of a flat face of a B-rep
+/// body, `None` when it lies over none: inside the face's outer boundary and on no part of the
+/// face (in the mouth of a pocket, or of an existing bore, which a counterbore is centred on),
+/// within [`face_place_reach`] of the face's plane, as the Hole command takes a `position` for on
+/// that face. The hole starts at that face, in its plane, where the axis meets it, and its depth
+/// counts from there; the next face along the axis (the pocket's floor) is not the one it was
+/// placed on (#23613). Exact: solidcore classifies the point against the face's loops
+/// ([`solidcraft_kernel::Body::planar_openings_over`]) and meets the axis with the face's own
+/// plane; no mesh. As for a spot on a face ([`brep_face_start`]), the meeting may lie no further
+/// from `p` across the plane than that reach, the meeting nearest `p` wins of several such faces,
+/// and an axis that meets none of them so near (one running along the plane) keeps `p`.
+fn opening_start(st: &ModelState, p: Vec3, dir: Vec3) -> Option<Vec3> {
+    let mut over = false;
+    let mut best: Option<Vec3> = None;
+    for b in st.bodies.iter().filter(|b| !b.body.is_mesh()) {
+        let Ok(bb) = b.body.exact_bounds() else { continue };
+        let reach = face_place_reach(bb.diagonal());
+        if bb.is_empty() || !bb.inflated(reach).contains(p) {
+            continue;
+        }
+        // A body the kernel cannot answer for holds no opening the spot is over.
+        let Ok(openings) = b.body.planar_openings_over(p, reach) else { continue };
+        for (face, foot) in openings {
+            over = true;
+            if let Some(q) = b.body.planar_face(face).and_then(|plane| kernel::points::line_plane_point(&plane, p, dir))
+                && solidcraft_kernel::Body::distance_across_surface(p, foot, q) <= reach
+                && best.is_none_or(|bq| q.dist(p) < bq.dist(p))
+            {
+                best = Some(q);
+            }
+        }
+    }
+    over.then(|| best.unwrap_or(p))
 }
 
 /// Whether `p` lies on a face of a B-rep body, within the body's chord tolerance

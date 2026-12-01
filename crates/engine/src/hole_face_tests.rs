@@ -1320,6 +1320,132 @@ fn a_hole_may_start_over_the_mouth_of_an_existing_bore() {
     assert!(e.contains("is not on a face of a body"), "{e}");
 }
 
+/// A 10 × 10 × 10 box (z -10…0) with a 4 × 4 pocket 2 deep in the middle of its top face.
+fn pocketed_box(s: &mut Session) {
+    run(s, "solid.box", json!({"length": 10, "width": 10, "height": 10, "corner": [-5, -5, -10], "body_name": "B"}));
+    run(s, "sketch.create", json!({"plane": {"origin": [0, 0, 0], "x_dir": [1, 0, 0], "y_dir": [0, 1, 0]}, "name": "pk"}));
+    run(s, "sketch.line", json!({"points": [[-2, -2], [2, -2], [2, 2], [-2, 2], [-2, -2]], "infer": false}));
+    run(s, "sketch.finish", json!({}));
+    run(s, "solid.extrude", json!({"sketch": "pk", "operation": "cut", "distance": 2, "direction": "negative", "name": "pocket"}));
+}
+
+/// #23613: a blind hole placed over the mouth of a pocket, in the plane of the face round it,
+/// starts at the mouth, and its depth counts from there. A Ø1.5 drilled hole 2.3 deep (118° tip)
+/// at the centre of the mouth passes 2 mm of air, then takes 0.3 mm of bore and the tip's cone out
+/// of the pocket's floor: π 0.75² (0.3 + tip / 3), tip = 0.75 / tan 59°. Started on the floor, the
+/// first face its axis meets, it went the whole 2.3 mm into it (4.33 mm³) and said nothing. A
+/// position 0.05 mm off the face's plane over the mouth, which the command takes for on that face
+/// as well, starts in the plane too. The same hole placed on the floor does take the 2.3 mm.
+#[test]
+fn a_blind_hole_over_a_pockets_mouth_counts_its_depth_from_the_mouth() {
+    let r = 0.75_f64;
+    let tip = r / 59f64.to_radians().tan();
+    let hole = |z: f64| json!({"position": [0, 0, z], "direction": [0, 0, -1], "diameter": 1.5, "type": "drilled", "depth": 2.3, "tip_angle": "118 deg", "name": "h"});
+    // Where it is placed, where it starts and how much bore it takes below the pocket's floor.
+    for (z, from, bore) in [(0.0, 0.0, 0.3), (0.05, 0.0, 0.3), (-0.05, 0.0, 0.3), (-2.0, -2.0, 2.3)] {
+        let mut s = Session::default();
+        pocketed_box(&mut s);
+        let pocketed = volume(&mut s);
+        assert!((pocketed - 968.0).abs() < 1e-6, "the box less its pocket: {pocketed}");
+        run(&mut s, "solid.hole", hole(z));
+        assert_eq!(said(&s, "h"), "", "placed at z = {z}");
+        let (cut, want) = (pocketed - volume(&mut s), pi() * r * r * (bore + tip / 3.0));
+        assert!((cut - want).abs() < 1e-6, "placed at z = {z}: the hole takes {cut} mm³, not {want}");
+        // The drill point ends 2.3 + tip below where the hole starts.
+        let apex = from - 2.3 - tip;
+        assert!(!solid_at(&s, 0.0, 0.0, apex + 0.01) && solid_at(&s, 0.0, 0.0, apex - 0.01), "placed at z = {z}: the point ends at z = {apex}");
+        // Where the hole starts before it is cut (the Edit Hole dialog's seed too).
+        run(&mut s, "timeline.suppress", json!({"feature": "h"}));
+        let f = s.doc.find_feature("h").unwrap().clone();
+        let start = solidcraft_doc::hole_start(&s.model.state(), &f, Vec3::new(0.0, 0.0, z), Vec3::new(0.0, 0.0, -1.0));
+        assert!(start.dist(Vec3::new(0.0, 0.0, from)) < 1e-9, "placed at z = {z}: hole_start is {start:?}");
+    }
+}
+
+/// #23613 for the case #5024 let in: a wider hole centred on an existing blind bore starts in the
+/// bore's mouth, in the plane of the face round it. A Ø12 drilled hole 3 deep (118° tip) over a
+/// flat-bottomed Ø8 bore 10 deep takes the ring between the two radii, 3 deep, and under it what
+/// its cone holds outside the bore: from radius 6 down to radius 4 over h = 2 / tan 59°, a frustum
+/// less the bore's cylinder, π h (76 / 3 - 16). Started where its axis next meets the body, on the
+/// bore's floor 10 mm down, it cut the whole Ø12 hole there instead (475.2 mm³).
+#[test]
+fn a_wider_hole_over_a_blind_bores_mouth_starts_at_the_mouth() {
+    let mut s = Session::default();
+    run(&mut s, "solid.box", json!({"length": 40, "width": 30, "height": 20}));
+    run(&mut s, "solid.hole", json!({"position": [20, 15, 20], "diameter": 8, "depth": 10}));
+    let bored = volume(&mut s);
+    assert!((bored - (24_000.0 - pi() * 16.0 * 10.0)).abs() < 1e-6, "the box less its bore: {bored}");
+    run(&mut s, "solid.hole", json!({"position": [20, 15, 20], "diameter": 12, "depth": 3, "type": "drilled", "tip_angle": 118, "name": "Wide"}));
+    assert_eq!(said(&s, "Wide"), "");
+    let h = 2.0 / 59f64.to_radians().tan();
+    let (cut, want) = (bored - volume(&mut s), pi() * (36.0 - 16.0) * 3.0 + pi() * h * (76.0 / 3.0 - 16.0));
+    assert!((cut - want).abs() < 1e-6, "the wider hole takes {cut} mm³, not {want}");
+    // Radius 5 is open over the ring's 3 mm and solid again under the cone, 4.5 mm down.
+    assert!(!solid_at(&s, 25.0, 15.0, 19.0) && !solid_at(&s, 25.0, 15.0, 17.1), "the ring is cut at the mouth");
+    assert!(solid_at(&s, 25.0, 15.0, 15.5), "solid under the wider hole's cone");
+}
+
+/// The same where the axis meets nothing, over a through bore: a countersunk Ø3.1 hole (Ø7, 90°)
+/// placed in the mouth of a Ø5 bore through a 4 mm plate, or 0.05 mm above or below it (which the
+/// command takes for on the plate's top face as well), starts in that face's plane. It cuts the
+/// countersink's ring from radius 3.5 at the face to radius 2.5 a millimetre down,
+/// π / 3 (3.5² + 3.5 × 2.5 + 2.5²) - π 2.5². Left where it was placed off the plane, its rim cut a
+/// ring 0.05 mm narrower or wider.
+#[test]
+fn a_hole_just_off_a_through_bores_mouth_starts_in_the_faces_plane() {
+    let ring = pi() / 3.0 * (3.5 * 3.5 + 3.5 * 2.5 + 2.5 * 2.5) - pi() * 2.5 * 2.5;
+    for z in [4.0, 4.05, 3.95] {
+        let mut s = Session::default();
+        run(&mut s, "solid.box", json!({"length": 40, "width": 40, "height": 4, "body_name": "Plate"}));
+        run(&mut s, "solid.hole", json!({"position": [20, 20, 4], "diameter": 5, "name": "Bore"}));
+        let bored = volume(&mut s);
+        assert!((bored - (6400.0 - pi() * 6.25 * 4.0)).abs() < 1e-6, "the bore goes through the plate: {bored}");
+        let countersink = json!({"position": [20, 20, z], "direction": [0, 0, -1], "diameter": 3.1, "depth": 4, "type": "countersink", "cs_diameter": 7, "cs_angle": 90, "name": "H"});
+        run(&mut s, "solid.hole", countersink);
+        assert_eq!(said(&s, "H"), "", "placed at z = {z}");
+        let cut = bored - volume(&mut s);
+        assert!((cut - ring).abs() < 1e-6, "placed at z = {z}: the plate loses {cut} mm³, not the ring's {ring}");
+    }
+}
+
+/// #23613's second shape, which keeps the rule `position` and `depth` state: a hole starts at the
+/// face its position is on, and its depth counts from there, not from the position. A cylinder of
+/// radius 3 about the line x = 3, y = 0.4 (z -2…2) touches the plane x = 0 along y = 0.4 only; at
+/// (0, 0, 0) its side is g = 3 - √8.84 = 0.0268 mm further along +x, within the reach the command
+/// takes for on that face and past the display tolerance (#20741). A Ø1 drilled hole 2 deep (118°
+/// tip) placed there, drilling along +x, starts where its axis meets the side: its point ends
+/// g + 2 + 0.5 / tan 59° from the position, and it takes the part of its bore inside the side,
+/// ∫ 2 √(r² - y²) (g + 2 - x(y)) dy over the bore's width with x(y) = 3 - √(9 - (y - 0.4)²) the
+/// side, and the tip's cone.
+#[test]
+fn a_hole_placed_in_the_air_beside_a_round_face_starts_where_its_axis_meets_the_face() {
+    let mut s = Session::default();
+    run(&mut s, "sketch.create", json!({"plane": {"origin": [0, 0, -2], "x_dir": [1, 0, 0], "y_dir": [0, 1, 0]}, "name": "c"}));
+    run(&mut s, "sketch.circle.center", json!({"center": [3, 0.4], "radius": 3}));
+    run(&mut s, "sketch.finish", json!({}));
+    run(&mut s, "solid.extrude", json!({"sketch": "c", "operation": "new", "distance": 4, "direction": "positive", "body_name": "B"}));
+    let whole = volume(&mut s);
+    assert!((whole - pi() * 9.0 * 4.0).abs() < 1e-6, "the cylinder: {whole}");
+    run(
+        &mut s,
+        "solid.hole",
+        json!({"position": [0, 0, 0], "direction": [1, 0, 0], "diameter": 1, "type": "drilled", "depth": 2, "tip_angle": "118 deg", "name": "h"}),
+    );
+    assert_eq!(said(&s, "h"), "");
+    let r = 0.5_f64;
+    let (gap, tip) = (3.0 - 8.84_f64.sqrt(), r / 59f64.to_radians().tan());
+    let apex = gap + 2.0 + tip;
+    assert!(!solid_at(&s, apex - 0.005, 0.0, 0.0) && solid_at(&s, apex + 0.005, 0.0, 0.0), "the point ends at x = {apex}");
+    // The bore's volume by Simpson's rule over y = r sin t, where the integrand is smooth.
+    let slice = |t: f64| 2.0 * r * r * t.cos().powi(2) * (gap + 2.0 - (3.0 - (9.0 - (r * t.sin() - 0.4).powi(2)).sqrt()));
+    let (n, a) = (2000_u32, -std::f64::consts::FRAC_PI_2);
+    let step = pi() / f64::from(n);
+    let inner: f64 = (1..n).map(|k| if k % 2 == 1 { 4.0 } else { 2.0 } * slice(a + f64::from(k) * step)).sum();
+    let bore = step / 3.0 * (slice(a) + slice(-a) + inner);
+    let (cut, want) = (whole - volume(&mut s), bore + pi() * r * r * tip / 3.0);
+    assert!((cut - want).abs() < 1e-6, "the hole takes {cut} mm³, not {want}");
+}
+
 /// A hole moved off the part cuts nothing and says so (#10701), as a pattern's copies do: by a
 /// parameter of its position or a sketch point moved away. Back on the part it is silent.
 #[test]

@@ -40,10 +40,10 @@ pub(super) fn face_normal_in(s: &Session, p: Vec3, body: Option<&str>) -> Option
 }
 
 /// Is a face `d` from a point near enough to hold it: within a thousandth of the body's
-/// size (at least 1 µm), ten times over, as picks placed on faces are taken.
+/// size (at least 1 µm), ten times over, as picks placed on faces are taken
+/// ([`solidcraft_doc::face_place_reach`], which a hole's start goes by as well).
 fn near_face(m: &Mesh, d: f64) -> bool {
-    let tol = (m.bounds().diagonal() * 1e-3).max(1e-3);
-    d <= tol * 10.0
+    d <= solidcraft_doc::face_place_reach(m.bounds().diagonal())
 }
 
 /// Does `p` lie on a face of a body (planar or curved), as features placed on a face need?

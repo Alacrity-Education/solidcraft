@@ -344,6 +344,26 @@ fn point_lies_on_face_answers_through_solidcore() {
 }
 
 #[test]
+fn planar_openings_over_answers_through_solidcore() {
+    // The query itself is tested in solidcore-ops (`tests/measure.rs`); this is the wrapper. A
+    // cube with a square pocket in its x = +10 face: a point in the pocket's mouth is on no face
+    // and over that face's opening, where it is; on the face, or past the cube's edge in the same
+    // plane, it is over none.
+    let pocket = box_solid(Vec3::new(6.0, -4.0, -4.0), Vec3::new(12.0, 4.0, 4.0)).unwrap();
+    let body = boolean(&cube(10.0), &pocket, BoolOp::Cut).unwrap().unwrap();
+    let mouth = Vec3::new(10.0, 1.0, -2.0);
+    assert_eq!(body.face_at_point(mouth).unwrap(), None);
+    let over = body.planar_openings_over(mouth, 1e-6).unwrap();
+    assert_eq!(over.len(), 1, "{over:?}");
+    assert!(over[0].1.dist(mouth) < 1e-9, "{over:?}");
+    assert!(body.point_lies_on_face(over[0].0, Vec3::new(10.0, 8.0, 8.0), 1e-6).unwrap().is_some(), "the x = +10 face");
+    assert!(body.planar_openings_over(Vec3::new(10.0, 8.0, 8.0), 1e-6).unwrap().is_empty());
+    assert!(body.planar_openings_over(Vec3::new(10.0, 14.0, 0.0), 1e-6).unwrap().is_empty());
+    assert!(body.planar_openings_over(Vec3::new(f64::NAN, 0.0, 0.0), 1e-6).unwrap().is_empty());
+    assert!(body.planar_openings_over(mouth, -1.0).unwrap().is_empty());
+}
+
+#[test]
 fn face_normal_at_answers_through_solidcore() {
     // The query itself is tested in solidcore-ops (`measure.rs`); this is the wrapper. On the
     // cube's x = +10 face the normal points out of the material, along +X.

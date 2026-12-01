@@ -1005,6 +1005,81 @@ fn face_holding(b: &Body, order: &Order, p: [f64; 3]) -> usize {
         .unwrap()
 }
 
+/// A plate 20 x 20 x 5 with a bore of radius 3 through its middle. A point in the bore's mouth,
+/// in the plane of the top face, is on no face and over an opening of the top face: inside its
+/// outer loop, and inside the bore's rim, an inner loop. Its foot on the plane is itself. A
+/// point above or below the mouth is over the opening while its foot, straight under or over it
+/// on the plane, is within reach; halfway down the bore both mouths are 2.5 away. A point on
+/// the face, on the rim, on the outer edge or past it is over no opening, and the bore's wall,
+/// which is not planar, has none.
+#[test]
+fn a_point_in_a_flat_faces_mouth_is_over_its_opening() {
+    all_fixes();
+    let block = make_box([0.0; 3], [20.0, 20.0, 5.0]).unwrap();
+    let pin = make_cylinder([10.0, 10.0, -1.0], 3.0, 7.0).unwrap();
+    let plate = solidcore_ops::boolean::boolean(block, pin, solidcore_ops::BooleanOp::Subtract)
+        .unwrap()
+        .unwrap();
+    assert_eq!(plate.counts().unwrap(), [7, 15, 10]);
+    let order = plate.own_order();
+    let top = face_holding(&plate, &order, [2.0, 2.0, 5.0]);
+    let bottom = face_holding(&plate, &order, [2.0, 2.0, 0.0]);
+    let over = |p: [f64; 3], reach: f64| plate.planar_openings_over(&order, p, reach).unwrap();
+    let at = |found: &[(usize, [f64; 3])], face: usize, foot: [f64; 3]| {
+        found.len() == 1
+            && found[0].0 == face
+            && found[0]
+                .1
+                .iter()
+                .zip(foot)
+                .all(|(a, e)| (a - e).abs() < 1e-9)
+    };
+
+    // in the mouths: on no face, over the opening of the face round the mouth
+    for (mouth, face) in [([10.0, 10.0, 5.0], top), ([11.5, 9.0, 0.0], bottom)] {
+        assert!(
+            (0..order.faces.len()).all(|f| plate
+                .point_on_face(&order, f, mouth, 1e-6)
+                .unwrap()
+                .is_none()),
+            "{mouth:?}"
+        );
+        let found = over(mouth, 1e-6);
+        assert!(at(&found, face, mouth), "{mouth:?}: {found:?}");
+    }
+    // off the plane: within reach over the mouth, with its foot on the plane; beyond it not
+    let found = over([11.0, 9.0, 5.5], 1.0);
+    assert!(at(&found, top, [11.0, 9.0, 5.0]), "{found:?}");
+    let found = over([11.0, 9.0, 4.5], 1.0);
+    assert!(at(&found, top, [11.0, 9.0, 5.0]), "{found:?}");
+    assert!(over([11.0, 9.0, 5.5], 0.25).is_empty());
+    // halfway down the bore, 2.5 from each mouth
+    assert!(over([10.0, 10.0, 2.5], 1.0).is_empty());
+    let mut both = [top, bottom];
+    both.sort_unstable();
+    let found = over([10.0, 10.0, 2.5], 3.0);
+    assert_eq!(found.iter().map(|(f, _)| *f).collect::<Vec<_>>(), both);
+    // on the face, on the mouth's rim, on the outer edge and past it
+    for p in [
+        [2.0, 2.0, 5.0],
+        [13.0, 10.0, 5.0],
+        [0.0, 10.0, 5.0],
+        [25.0, 10.0, 5.0],
+        [2.0, 2.0, 5.5],
+    ] {
+        assert!(over(p, 1.0).is_empty(), "{p:?}");
+    }
+
+    assert_eq!(
+        plate.planar_openings_over(&order, [f64::NAN, 0.0, 0.0], 1e-6),
+        Err(Error::Argument)
+    );
+    assert_eq!(
+        plate.planar_openings_over(&order, [10.0, 10.0, 5.0], -1.0),
+        Err(Error::Argument)
+    );
+}
+
 /// A cut across a sheet's edge runs past it: points 3 mm above the square sheet [0, 20]^2 at
 /// z = 0, from over its middle to 200 mm past its edge at x = 20, are 3 mm off the sheet's
 /// plane all along, where the trimmed face reads the overshoot past the edge, hypot(d, 3) at

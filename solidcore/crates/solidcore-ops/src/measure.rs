@@ -2153,6 +2153,61 @@ impl Body {
         })?
     }
 
+    /// The planar record faces with `p` over an opening in them, in record order, each with the
+    /// point of its plane nearest `p` (the foot of `p` on the face's surface, untrimmed): the
+    /// foot lies within `reach` of `p`, inside the face's outer loop and on no part of the face,
+    /// so inside one of its inner loops (the mouth of a pocket or of a bore in the face). The
+    /// kernel classifies the foot against the outer loop alone
+    /// (`query::face::p1::point_in_face_outline`) and against every loop
+    /// (`query::face::p1::point_on_face`), each at the face's own tolerance. A point over the
+    /// face itself, or past its outer edge, is over no opening of it. Planar is the kernel's test
+    /// of the face's surface at the face's own tolerance, as [`Body::face_plane_normal`] takes
+    /// it; a face that is not planar is never listed.
+    ///
+    /// # Errors
+    /// [`Error::Argument`] for a coordinate that is not finite or a reach that is not finite and
+    /// at least zero; the kernel's error.
+    pub fn planar_openings_over(
+        &self,
+        order: &Order,
+        p: [f64; 3],
+        reach: f64,
+    ) -> Result<Vec<(usize, [f64; 3])>> {
+        let faces = (0..order.faces.len())
+            .map(|f| order::face(order, f))
+            .collect::<Result<Vec<_>>>()?;
+        let p = point(p)?;
+        if !(reach.is_finite() && reach >= 0.0) {
+            return Err(Error::Argument);
+        }
+        with_body("planar_openings_over", self, |k, b| {
+            let mut over = Vec::new();
+            for (index, &f) in faces.iter().enumerate() {
+                let own = face::tolerance(b, f)?;
+                let planar = {
+                    let surface = face::surface(b, f)?.ok_or_else(|| {
+                        solidcore::SolidError::null_pointer("ops::planar_openings_over")
+                    })?;
+                    surface.is_planar(k, own)?.is_planar
+                };
+                if !planar {
+                    continue;
+                }
+                let feet = solidcore::query::face_surface_feet(k, b, f, &[p])?;
+                let Some(foot) = feet.into_iter().next().flatten() else {
+                    continue;
+                };
+                if foot.distance <= reach
+                    && face_p1::point_in_face_outline(k, b, f, foot.point, own)?.is_some()
+                    && face_p1::point_on_face(k, b, f, foot.point, own)?.is_none()
+                {
+                    over.push((index, [foot.point.x, foot.point.y, foot.point.z]));
+                }
+            }
+            Ok(Ok(over))
+        })?
+    }
+
     /// The area of record face `face` and the centroid of that area
     /// (`SmApiFaceComputeCentroid`, one integration of the area and its first moments) at
     /// `relative_accuracy`, as the kernel's contract takes it (ops passes it on as given).
