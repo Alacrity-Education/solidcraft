@@ -572,6 +572,66 @@ fn coplanar_triangles_facing_opposite_ways_stay_separate_faces() {
     assert_volume(&mut k, &mut { result.body }, 30. * 6. / 3., 1e-7);
 }
 
+/// A 10 mm cube whose top is split along a line from (2, 5) to (8, 5), its upper side ending on
+/// a point between them `offset` off that line, so one thin triangle joins the line to that point.
+fn cube_with_a_sliver_in_its_top(offset: f64) -> TriMesh {
+    let p = |x, y, z| Vec3::new(x, y, z);
+    let positions = vec![
+        p(0., 0., 0.),
+        p(10., 0., 0.),
+        p(10., 10., 0.),
+        p(0., 10., 0.),
+        p(0., 0., 10.),
+        p(10., 0., 10.),
+        p(10., 10., 10.),
+        p(0., 10., 10.),
+        p(2., 5., 10.),
+        p(8., 5., 10.),
+        p(5., 5. + offset, 10.),
+    ];
+    let (a, b, c) = (8, 9, 10);
+    let triangles = vec![
+        [0, 2, 1],
+        [0, 3, 2],
+        [0, 1, 5],
+        [0, 5, 4],
+        [1, 2, 6],
+        [1, 6, 5],
+        [2, 3, 7],
+        [2, 7, 6],
+        [3, 0, 4],
+        [3, 4, 7],
+        // The top, seen from above: below the line, its two ends, above the chain a-c-b.
+        [4, 5, b],
+        [4, b, a],
+        [4, a, 7],
+        [5, 6, b],
+        [c, b, 6],
+        [c, 6, 7],
+        [a, c, 7],
+        // The sliver between the line and the chain.
+        [a, b, c],
+    ];
+    TriMesh { positions, triangles }
+}
+
+/// A thin triangle whose third vertex lies within the welding distance of its long edge is on
+/// that edge. On the line's lower side it faces down out of the top, a fold of 1e-7 mm; on the
+/// upper side it is an ordinary thin facet. Either way the top is one face of the cube.
+#[test]
+fn a_sliver_thinner_than_the_welding_distance_does_not_fold_the_surface() {
+    for offset in [-1e-7, 1e-7] {
+        let mesh = cube_with_a_sliver_in_its_top(offset);
+        let mut k = Kernel::default();
+        let welded = weld(&mesh.positions, &mesh.triangles, 0.05).unwrap();
+        let mut body = faceted::build(&mut k, &welded).unwrap();
+        assert_eq!(body.face_list().len(), 6, "{offset}");
+        assert_volume(&mut k, &mut body, 1000., 1e-9);
+        let mut body = convert(&mut k, &mesh, 0.05).unwrap();
+        assert_volume(&mut k, &mut body, 1000., 1e-9);
+    }
+}
+
 #[test]
 fn faceted_cavities_and_disjoint_shells_retain_their_material() {
     let mut source = octahedron(10.);

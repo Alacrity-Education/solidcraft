@@ -207,8 +207,12 @@ fn weld(source_positions: &[Vec3], source_triangles: &[[u32; 3]], tolerance: f64
         };
         remap.push(i);
     }
-    // Preserve a closed collinear sliver's T-junction by splitting the sole triangle on
-    // its long edge. Other zero-area triangles add no surface and are discarded.
+    // A triangle whose third vertex lies within the welding distance of its long edge is a
+    // collinear sliver: points that close are one point to the welding above, so that vertex
+    // lies on the edge. Kept, such a sliver can face the other way from its neighbours and fold
+    // the surface back on itself. Preserve its T-junction by splitting the sole triangle on its
+    // long edge, which moves no surface by more than the welding distance. Triangles with a
+    // repeated vertex add no surface and are discarded.
     let mut kept = Vec::new();
     let mut slivers = Vec::new();
     for &[a, b, c] in source_triangles {
@@ -218,15 +222,17 @@ fn weld(source_positions: &[Vec3], source_triangles: &[[u32; 3]], tolerance: f64
         let (Some(&pa), Some(&pb), Some(&pc)) = (positions.get(a as usize), positions.get(b as usize), positions.get(c as usize)) else {
             return Err(invalid("missing triangle vertex"));
         };
-        if normalize((pb - pa).cross(pc - pa)).is_some() {
+        let Some((long, middle, u, v)) =
+            [(pa.distance(pb), c, a, b), (pb.distance(pc), a, b, c), (pc.distance(pa), b, c, a)].into_iter().max_by(|x, y| x.0.total_cmp(&y.0))
+        else {
+            continue;
+        };
+        // Twice the area over the long edge is the third vertex's distance from that edge.
+        let cross = (pb - pa).cross(pc - pa);
+        if cross.length() > epsilon * long && normalize(cross).is_some() {
             kept.push([a, b, c]);
         } else if a != b && b != c && c != a {
-            slivers.extend(
-                [(pa.distance(pb), c, a, b), (pb.distance(pc), a, b, c), (pc.distance(pa), b, c, a)]
-                    .into_iter()
-                    .max_by(|x, y| x.0.total_cmp(&y.0))
-                    .map(|(_, middle, u, v)| (u, v, middle)),
-            );
+            slivers.push((u, v, middle));
         }
     }
     resolve_slivers(&mut kept, &slivers)?;
