@@ -445,6 +445,12 @@ the plane is extended past its edge. An edge mated next to such a tangent edge, 
 mated, ends at its new vertex (a lamina edge still ends at its vertex's image); where that vertex
 is not on the edge's curve, the mate is refused (`OffsetFailure::TangentEndOffCurve`).
 
+![Left, a section across the edge: the kept face G is a level line ending at the point E; the face F before the move is a dashed quarter circle tangent to G at E; the moved face is a smaller quarter circle about the same axis, starting at E + d n below E; the wall W is the short segment from E down to E + d n along the normal n, and a second wall joins the moved face to the kept face below. Right, the wall's plane at the end of E: the edge E ends at the vertex V; below it the edge E + d n runs straight on past the point under V to the point P; a curve from V to P, the third face N cut by the wall's plane, ends the wall; a dashed line under V marks where the ruled wall stopped.](offset-and-shell/opened-tangent-join.svg)
+
+*Figure 5. Look at the curve from V to P: the wall ends on the third face, not on the line under
+V. Not to scale: the move is drawn three times its size in the test
+`a_round_moved_in_stops_short_of_the_faces_it_was_tangent_to`.*
+
 **A face moved off the faces it was tangent to.** Where the new surfaces of a tangent edge's
 faces have no common point (a round moved in: its cylinder of the smaller radius about the same
 axis reaches neither the side nor the top), no extension gives the two faces an edge, and the

@@ -2713,6 +2713,25 @@ fn a_round_moved_in_stops_short_of_the_faces_it_was_tangent_to() {
     moved_to(&b, &[at], -2.0, before - taken, [12, 26, 16]);
 }
 
+/// [`a_round_moved_in_stops_short_of_the_faces_it_was_tangent_to`] on the body read back from
+/// its record, as an application holds it: its straight edges are then lines by definition,
+/// not B-splines, and its tolerance the record's. The round's tangent edge with the side
+/// beside it must still be taken as the line it is. Same volume and counts.
+#[test]
+#[allow(clippy::disallowed_methods)] // closed-form oracle and face pick, not ops geometry
+fn a_round_moved_in_on_a_body_read_from_its_record_stops_short_the_same() {
+    all_fixes();
+    let (record, _) = block_with_four_top_rounds().to_record().unwrap();
+    let (b, _) = Body::from_record(&record, true).unwrap();
+    let cube = 28.0_f64.powi(3) * 2.0 / 3.0;
+    let before = 72000.0 + 4.0 * (44.0 * 28.0 + 24.0 * PI / 4.0 * 784.0 + cube);
+    let both = integral(0.0, 26.0, |h| ((784.0 - h * h) * (676.0 - h * h)).sqrt());
+    let taken = 44.0 * PI / 4.0 * (784.0 - 676.0) + 2.0 * (cube - both);
+    let on_round = 28.0 * det::sin(PI / 4.0);
+    let at = [0.0, -2.0 - on_round, 12.0 + on_round];
+    moved_to(&b, &[at], -2.0, before - taken, [12, 26, 16]);
+}
+
 /// A block 100 x 60 x 40 with the one top edge along y = -30 rounded 28, the round moved in
 /// 2: the cylinder r 26 about the round's axis y = -2, z = 12, the strip y = -2 under the
 /// top's edge and the strip z = 12 over the side's edge, each 2 wide and 100 long, ending

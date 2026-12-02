@@ -2800,7 +2800,8 @@ struct StraightEdge {
 }
 
 /// The edges at `vertex` between the faces `f` and `g` (one use on each) whose curves are
-/// straight: every control point of the curve's Bézier pieces within the B-rep's
+/// straight: a line, taken between its two ends on the edge as its definition gives them,
+/// or a curve with every control point of its Bézier pieces within the B-rep's
 /// `tolerance` of the line through the first and the last ([`StraightEdge`]). The curve
 /// lies in its pieces' hulls, so within the largest of those distances, each raised by its
 /// point's error and the rounding of the cross product, of the line.
@@ -2840,6 +2841,26 @@ fn straight_edges_between(
         let between = matches!((this, across), (Some(x), Some(y))
             if (x == f && y == g) || (x == g && y == f));
         if !between {
+            continue;
+        }
+        // a line is its definition: its NURB form can run far past the edge (an unbounded
+        // line's control points lie at the ends of its whole domain), and pieces cut from
+        // that form carry the rounding of those far points, past a fine B-rep tolerance
+        if let Some(CurveKind::Line(line)) =
+            edge::curve(b, e)?.map(crate::curve::curve::Curve::kind)
+        {
+            let interval = edge::interval(b, e)?;
+            let (a, z) = (
+                line.evaluate_point(interval.min()),
+                line.evaluate_point(interval.max()),
+            );
+            // each end is `point + s vector`, rounded: within this of the line, and the
+            // distance from a line is largest at an end of a segment
+            let size = a.length() + z.length() + line.line_point().length();
+            let dev = round_up(certified::gamma(8) * size);
+            if certified::above((z - a).length(), 0.0) && dev <= tolerance {
+                found.push(StraightEdge { a, b: z, dev });
+            }
             continue;
         }
         let Some(pieces) = edge_pieces(b, e)? else {

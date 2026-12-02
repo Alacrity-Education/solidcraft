@@ -144,6 +144,14 @@ moved. A point `y` of the curve on the quadric has `ρ(y) = |r|`. The line's poi
 `y` has `|x − y| ≤ dev`, so `|ρ(x) − |r|| ≤ dev` and
 `|F(x)| = |ρ(x) − |r|| (ρ(x) + |r|) ≤ dev (2 |r| + dev)`. ∎
 
+The kept edge's line and `dev` come from `straight_edges_between`. An edge whose curve is a
+line is read by its definition, between its two ends on the edge. Its NURBS form can run far
+past the edge (an unbounded line's control points lie at the ends of its whole domain), and
+pieces cut from that form carried a rounding of 2.4·10⁻⁵ on the block read back from its
+record, above that body's tolerance of 10⁻⁵, so the edge was not taken as straight and the
+corner was refused. The test
+`a_round_moved_in_on_a_body_read_from_its_record_stops_short_the_same` holds this.
+
 This decides the corner of a kept plane, the kept round tangent to it and a moved quadric. The
 three surfaces' Jacobian is singular along the whole tangent line, so no Newton-type
 certificate proves that meeting.
