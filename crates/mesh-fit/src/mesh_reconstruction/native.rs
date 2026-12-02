@@ -52,6 +52,9 @@ pub(super) fn extrude(k: &mut Kernel, frame: &Frame, regions: &[Region2], height
 }
 
 /// A bounded plane covering the supplied boundary in the recovered orthonormal frame.
+/// The box is a square about the boundary's, as wide as the boundary is long: a plane's
+/// box is only its parameter range, and a thin face's own box would put the plane's
+/// opposite sides within the kernel's tolerance of each other.
 pub(super) fn plane_surface(frame: &Frame, points: &[Vec3]) -> Result<Surface> {
     let (origin, x, y, _) = axes(frame);
     let mut lo = Vec2::new(f64::INFINITY, f64::INFINITY);
@@ -64,7 +67,15 @@ pub(super) fn plane_surface(frame: &Frame, points: &[Vec3]) -> Result<Surface> {
     if !(lo.x < hi.x && lo.y < hi.y) {
         return Err(invalid("a reconstructed plane has no area"));
     }
-    Ok(Surface::from(Plane::new(origin, x, y, Vec2::new(1., 1.), &Extent2d::from_bounds(lo.x, lo.y, hi.x, hi.y))))
+    let half = 0.5 * (hi.x - lo.x).max(hi.y - lo.y);
+    let middle = (lo + hi) * 0.5;
+    Ok(Surface::from(Plane::new(
+        origin,
+        x,
+        y,
+        Vec2::new(1., 1.),
+        &Extent2d::from_bounds(lo.x.min(middle.x - half), lo.y.min(middle.y - half), hi.x.max(middle.x + half), hi.y.max(middle.y + half)),
+    )))
 }
 
 fn line(a: Vec3, b: Vec3) -> Result<Side> {
