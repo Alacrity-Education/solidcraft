@@ -1,0 +1,448 @@
+{
+ "commands": [
+  {
+   "command": "timeline.add",
+   "params": {
+    "feature": {
+     "id": 1,
+     "name": "Plane1",
+     "type": "construction_plane",
+     "suppressed": false,
+     "plane": {
+      "type": "offset",
+      "base": {
+       "type": "origin",
+       "name": "XZ"
+      },
+      "distance": "-18 mm"
+     }
+    }
+   }
+  },
+  {
+   "command": "timeline.add",
+   "params": {
+    "feature": {
+     "id": 2,
+     "name": "Sketch1",
+     "type": "sketch",
+     "suppressed": false,
+     "plane": {
+      "type": "flipped",
+      "base": {
+       "type": "construction",
+       "feature": 1
+      }
+     },
+     "sketch": {
+      "constraints": [
+       {
+        "id": "k1",
+        "type": "coincident",
+        "p": 0,
+        "q": 1
+       },
+       {
+        "id": "k2",
+        "type": "diameter",
+        "c": 0,
+        "value": 20.0
+       }
+      ],
+      "counters": {
+       "c": 1,
+       "k": 2
+      },
+      "curves": [
+       {
+        "id": "c1",
+        "type": "circle",
+        "c": 1,
+        "r": 10.0,
+        "construction": false
+       }
+      ],
+      "points": [
+       {
+        "id": "origin",
+        "fixed": true,
+        "pos": [
+         0.0,
+         0.0
+        ]
+       },
+       {
+        "id": "c1.center",
+        "fixed": false,
+        "pos": [
+         0.0,
+         0.0
+        ]
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "command": "timeline.add",
+   "params": {
+    "feature": {
+     "id": 3,
+     "name": "SurfaceExtrude1",
+     "type": "surface_extrude",
+     "suppressed": false,
+     "sketch": 2,
+     "curves": [
+      "c1"
+     ],
+     "body_names": [
+      "Body1"
+     ],
+     "extent": {
+      "convention": "total_distance",
+      "direction": "positive",
+      "distance": "12 mm"
+     }
+    }
+   }
+  },
+  {
+   "command": "timeline.add",
+   "params": {
+    "feature": {
+     "id": 5,
+     "name": "SplitFace1",
+     "type": "split_face",
+     "suppressed": false,
+     "body": "Body1",
+     "faces": [
+      [
+       7.0710678118654755,
+       -24.0,
+       7.0710678118654755
+      ]
+     ],
+     "plane": {
+      "type": "origin",
+      "name": "YZ"
+     }
+    }
+   }
+  },
+  {
+   "command": "timeline.add",
+   "params": {
+    "feature": {
+     "id": 6,
+     "name": "CircularPattern1",
+     "type": "pattern",
+     "suppressed": false,
+     "bodies": [
+      "Body1"
+     ],
+     "body_names": [
+      "Body1 (2)",
+      "Body1 (3)"
+     ],
+     "features": [],
+     "pattern": {
+      "type": "circular",
+      "angle": "360 deg",
+      "axis": [
+       0.0,
+       0.0,
+       1.0
+      ],
+      "count": "3",
+      "origin": [
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    }
+   }
+  },
+  {
+   "command": "timeline.add",
+   "params": {
+    "feature": {
+     "id": 7,
+     "name": "Blend1",
+     "type": "surface_blend",
+     "suppressed": false,
+     "body_names": [
+      "Body2"
+     ],
+     "bulge": [
+      0.0,
+      0.0
+     ],
+     "continuity": [
+      "g3",
+      "g3"
+     ],
+     "from": {
+      "body": "Body1",
+      "edges": [
+       [
+        -10.0,
+        -18.0,
+        0.0
+       ]
+      ]
+     },
+     "to": {
+      "body": "Body1 (3)",
+      "edges": [
+       [
+        -19.12399117405263,
+        2.8762756430420637,
+        7.0710678118654755
+       ],
+       [
+        -19.12399117405263,
+        2.8762756430420637,
+        -7.0710678118654755
+       ]
+      ]
+     },
+     "align": [
+      [
+       -20.588457268119896,
+       0.33974596215562336,
+       0.0
+      ],
+      [
+       -10.0,
+       -18.0,
+       0.0
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "command": "timeline.add",
+   "params": {
+    "feature": {
+     "id": 8,
+     "name": "Blend2",
+     "type": "surface_blend",
+     "suppressed": false,
+     "body_names": [
+      "Body3"
+     ],
+     "bulge": [
+      0.0,
+      0.0
+     ],
+     "continuity": [
+      "g3",
+      "g3"
+     ],
+     "from": {
+      "body": "Body1 (2)",
+      "edges": [
+       [
+        20.588457268119896,
+        0.33974596215560915,
+        0.0
+       ]
+      ]
+     },
+     "to": {
+      "body": "Body1",
+      "edges": [
+       [
+        7.0710678118654755,
+        -18.0,
+        7.0710678118654755
+       ],
+       [
+        7.0710678118654755,
+        -18.0,
+        -7.0710678118654755
+       ]
+      ]
+     },
+     "align": [
+      [
+       10.0,
+       -18.0,
+       0.0
+      ],
+      [
+       20.588457268119896,
+       0.33974596215560915,
+       0.0
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "command": "timeline.add",
+   "params": {
+    "feature": {
+     "id": 9,
+     "name": "Blend3",
+     "type": "surface_blend",
+     "suppressed": false,
+     "body_names": [
+      "Body4"
+     ],
+     "bulge": [
+      0.0,
+      0.0
+     ],
+     "continuity": [
+      "g3",
+      "g3"
+     ],
+     "from": {
+      "body": "Body1 (3)",
+      "edges": [
+       [
+        -10.588457268119885,
+        17.66025403784439,
+        0.0
+       ]
+      ]
+     },
+     "to": {
+      "body": "Body1 (2)",
+      "edges": [
+       [
+        12.05292336218716,
+        15.123724356957943,
+        7.0710678118654755
+       ],
+       [
+        12.05292336218716,
+        15.123724356957943,
+        -7.0710678118654755
+       ]
+      ]
+     },
+     "align": [
+      [
+       10.588457268119898,
+       17.660254037844382,
+       0.0
+      ],
+      [
+       -10.588457268119885,
+       17.66025403784439,
+       0.0
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "command": "timeline.add",
+   "params": {
+    "feature": {
+     "id": 10,
+     "name": "Patch1",
+     "type": "patch",
+     "suppressed": false,
+     "body": "Body2",
+     "body_names": [
+      "Body5"
+     ],
+     "edges": [
+      [
+       -7.751153070839557,
+       -4.475130311975067,
+       9.876842703710475
+      ],
+      [
+       7.751153069812132,
+       -4.4751303113911405,
+       9.876842703795349
+      ],
+      [
+       4.7708458308140445e-12,
+       8.950260624512497,
+       9.876842703707686
+      ]
+     ],
+     "profiles": {
+      "type": "all"
+     }
+    }
+   }
+  },
+  {
+   "command": "timeline.add",
+   "params": {
+    "feature": {
+     "id": 11,
+     "name": "Patch2",
+     "type": "patch",
+     "suppressed": false,
+     "body": "Body2",
+     "body_names": [
+      "Body6"
+     ],
+     "edges": [
+      [
+       -7.751153070976796,
+       -4.475130312051621,
+       -9.876842701605451
+      ],
+      [
+       7.751153070630532,
+       -4.475130311858856,
+       -9.876842700880141
+      ],
+      [
+       3.613425548334919e-12,
+       8.950260623595502,
+       -9.876842700914464
+      ]
+     ],
+     "profiles": {
+      "type": "all"
+     }
+    }
+   }
+  },
+  {
+   "command": "timeline.add",
+   "params": {
+    "feature": {
+     "id": 12,
+     "name": "Stitch1",
+     "type": "stitch",
+     "suppressed": false,
+     "tolerance": "0",
+     "bodies": [
+      "Body1",
+      "Body1 (2)",
+      "Body1 (3)",
+      "Body2",
+      "Body3",
+      "Body4",
+      "Body5",
+      "Body6"
+     ]
+    }
+   }
+  },
+  {
+   "command": "surface.thicken",
+   "params": {
+    "bodies": [
+     "Body1"
+    ],
+    "operation": "new",
+    "symmetric": false,
+    "thickness": "1 mm"
+   }
+  }
+ ]
+}
