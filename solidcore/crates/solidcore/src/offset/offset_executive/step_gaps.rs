@@ -928,7 +928,9 @@ impl OffsetExecutive {
         // the wall is left at the joint for a vertex to stand at
         if bridge.is_none() && self.operation() == OffsetOperation::LocalOperation {
             let stretch = [vertex_point, gap_end];
-            if let Some(w) = self.step_wall_of_rail(kernel, original, b, u, stretch, tol)? {
+            let rail =
+                self.step_wall_of_rail(kernel, original, b, (f, u), original_vertex, stretch, tol)?;
+            if let Some(w) = rail {
                 curve.join_with(kernel, !at_curve_start, &mut segment, true, Some(tol))?;
                 let joined = curve.natural_interval();
                 set_edge_curve(kernel, b, e, curve, notifications)?;
@@ -1431,8 +1433,13 @@ impl OffsetExecutive {
     /// that rail on: the wall is made along the original edge `u` is the offset of, the
     /// gap's end is a corner of the wall, and the vertex lies within `tol` of the tangent
     /// line there of the wall's side that is the rail (the side at that corner the stretch
-    /// continues: the wall's other side there is a ruling, square to the rail). `None`
-    /// otherwise.
+    /// continues: the wall's other side there is a ruling, square to the rail). The face `f`
+    /// the edge use is on must be the only face at `original_vertex` that moves: the kept
+    /// face beside the wall and the face at the wall's end then keep their surfaces and so
+    /// their edge, which ends at that vertex, and the wall ends between that vertex and the
+    /// rail's new end ([`Self::step_wall_remade`]). Where the face at the wall's end moves
+    /// too, both rails run on and the wall's end goes with them: that is no end of this
+    /// kind, and the gap is closed as any other. `None` otherwise.
     ///
     /// # Errors
     ///
@@ -1442,10 +1449,21 @@ impl OffsetExecutive {
         kernel: &Kernel,
         original: &Brep,
         b: &mut Brep,
-        u: EdgeuseId,
+        (f, u): (FaceId, EdgeuseId),
+        original_vertex: Option<VertexId>,
         stretch: [Point3; 2],
         tol: f64,
     ) -> Result<Option<FaceId>> {
+        let (Some(v0), Some(own)) = (original_vertex, self.original_face(original, f)) else {
+            return Ok(None);
+        };
+        let at_vertex = crate::topology::vertex::faces(original, v0)?;
+        let only_own_moves = at_vertex
+            .iter()
+            .all(|g| (*g == own) == self.moved_faces.contains(g));
+        if !only_own_moves {
+            return Ok(None);
+        }
         let Some(e0) = self.original_edge(original, b, u)? else {
             return Ok(None);
         };

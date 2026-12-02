@@ -2732,6 +2732,109 @@ fn a_round_moved_in_on_a_body_read_from_its_record_stops_short_the_same() {
     moved_to(&b, &[at], -2.0, before - taken, [12, 26, 16]);
 }
 
+/// A block 80 x 50 x 30 with a corner at the origin, its top split along `axis` (0: by the
+/// plane x = 30, 1: by the plane y = 25).
+fn block_with_a_split_top(axis: usize) -> Body {
+    let b = make_box([0.0; 3], [80.0, 50.0, 30.0]).unwrap();
+    let plane = if axis == 0 {
+        ([30.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0])
+    } else {
+        ([0.0, 25.0, 0.0], [0.0, 0.0, 1.0], [1.0, 0.0, 0.0])
+    };
+    split_by_plane(&b, [10.0, 10.0, 30.0], plane)
+}
+
+/// One piece of a split top and the side the step between the pieces ends on, moved out 3
+/// together: the piece x > 30 rises to z = 33 and the side y = 50 goes to y = 53. The step
+/// x = 30 between the two pieces of the top now ends on the moved side, and both of its
+/// long edges (on the low piece and on the raised one) run on to y = 53: there is no curve
+/// of the side between their ends but the straight segment the step already has.
+/// V = 80 50 30 + 50 50 3 (the piece's slab) + 80 3 30 (the side's) + 50 3 3 (where both
+/// reach) = 135150. The split block has 7 faces, 15 edges, 10 vertices. The step adds a
+/// face, its upper edge and its two ends, and that edge's two vertices: 8, 18, 12. The
+/// kernel builds the step between the two edges as they stood, up to y = 50, and closes the
+/// stretch from there to y = 53 with a face of its own on the same plane (the vertex's cap,
+/// `cap_vertex_gaps`): one face more, its three other edges and two more vertices, 9, 21, 14.
+/// (Guards solidcraft#23043's own change: this built before it.)
+#[test]
+fn a_split_tops_piece_and_the_side_its_step_ends_on_move_out_together() {
+    all_fixes();
+    let b = block_with_a_split_top(0);
+    assert_eq!(b.counts().unwrap(), [7, 15, 10]);
+    let both = [[60.0, 25.0, 30.0], [40.0, 50.0, 15.0]];
+    moved_to(&b, &both, 3.0, 135_150.0, [9, 21, 14]);
+}
+
+/// The same with the top split along the other way: the piece y > 25 and the side x = 80,
+/// which the step y = 25 ends on. V = 120000 + 80 25 3 + 50 3 30 + 3 25 3 = 130725, with the
+/// same counts.
+#[test]
+fn a_split_tops_piece_and_the_end_side_of_its_step_move_out_together() {
+    all_fixes();
+    let b = block_with_a_split_top(1);
+    let both = [[40.0, 40.0, 30.0], [80.0, 10.0, 15.0]];
+    moved_to(&b, &both, 3.0, 130_725.0, [9, 21, 14]);
+}
+
+/// A block 100 x 60 x 40 with two blind holes of radius 4 whose mouths cross on its top: one
+/// upright about the line x = 5, y = 0, and one leaning 7 in 24 towards +x about the line
+/// through (1, 0, 10). The top moved up 5: both holes run on to the new top, and the corner
+/// the top shares with the two cylinders moves with it.
+///
+/// At height z the upright hole's section is the disc of radius 4 about x = 5 and the leaning
+/// one's the ellipse about x = 1 + (z - 10) 7/24 with half axes 4 (25/24) along x and 4 along
+/// y. Their centres are 4.75 apart at z = 40 and 6.21 at z = 45, less than 8, so the mouths
+/// cross all the way and the body keeps its faces, edges and vertices. The move adds, over
+/// 40 < z < 45, the top's 6000 less the two sections' union: pi 16 (1 + 25/24) less what
+/// they share, the integral over |y| < 4 of the overlap of the two chords, each
+/// `w = sqrt(16 - y²)` (the ellipse's `25 w / 24`) either side of its centre. The oracle is a
+/// quadrature in y and in z of an integrand with a corner, so it is held to 1e-6.
+/// (Guards solidcraft#23043's own change: this built before it.)
+#[test]
+#[allow(clippy::disallowed_methods)] // closed-form oracle and tool placement, not ops geometry
+fn a_top_shared_by_an_upright_and_a_leaning_hole_moves_up_with_both() {
+    all_fixes();
+    let block = make_box([-50.0, -30.0, 0.0], [100.0, 60.0, 40.0]).unwrap();
+    let upright = make_cylinder([5.0, 0.0, 10.0], 4.0, 60.0).unwrap();
+    let leaning = make_cylinder([0.0; 3], 4.0, 60.0).unwrap();
+    // turned about y so that its axis runs along (7/25, 0, 24/25), its base at (1, 0, 10)
+    let (c, s) = (0.96, 0.28);
+    leaning
+        .transform(&[
+            [c, 0.0, -s, 0.0],
+            [0.0, 1.0, 0.0, 0.0],
+            [s, 0.0, c, 0.0],
+            [1.0, 0.0, 10.0, 1.0],
+        ])
+        .unwrap();
+    let b = crate::boolean::boolean(block, upright, crate::BooleanOp::Subtract)
+        .unwrap()
+        .unwrap();
+    let b = crate::boolean::boolean(b, leaning, crate::BooleanOp::Subtract)
+        .unwrap()
+        .unwrap();
+    let (before, counts) = (volume(&b), b.counts().unwrap());
+    let o = order(&b);
+    offset_faces(&b, &o, &[through(&b, &o, [-40.0, 0.0, 40.0])], 5.0).unwrap();
+    let shared = |z: f64| {
+        let centre = 1.0 + (z - 10.0) * 7.0 / 24.0;
+        integral(-4.0, 4.0, |y| {
+            let w = (16.0 - y * y).max(0.0).sqrt();
+            let wide = w * 25.0 / 24.0;
+            ((5.0 + w).min(centre + wide) - (5.0 - w).max(centre - wide)).max(0.0)
+        })
+    };
+    let union = |z: f64| PI * 16.0 * (1.0 + 25.0 / 24.0) - shared(z);
+    let added = integral(40.0, 45.0, |z| 6000.0 - union(z));
+    let measured = volume(&b) - before;
+    assert!(rel(measured, added) < 1e-6, "{measured} vs {added}");
+    assert_eq!(b.counts().unwrap(), counts);
+    assert!(b.is_manifold_solid().unwrap());
+    b.check_solid().unwrap();
+    let report = b.check(crate::CheckLevel::All).unwrap();
+    assert_eq!(report.failures, 0, "{}", report.text);
+}
+
 /// A block 100 x 60 x 40 with the one top edge along y = -30 rounded 28, the round moved in
 /// 2: the cylinder r 26 about the round's axis y = -2, z = 12, the strip y = -2 under the
 /// top's edge and the strip z = 12 over the side's edge, each 2 wide and 100 long, ending

@@ -859,7 +859,20 @@ fn near_parallel_cones(
 /// exactly (an axis along the plane), else within the largest such `D`, where that is
 /// positive. Every quantity is enclosed in rounded interval arithmetic and the bound taken
 /// on the unfavourable ends.
-fn plane_clear_of_quadric(plane: Tangent, q: &Implicit, tolerance: f64, p: Vec3) -> Option<Clear> {
+///
+/// Within a ball it is taken only for an axis within `tangent_sine` of lying along the plane
+/// (`|ν·a| ≤ tangent_sine |ν| |a|`, as two planes within it are parallel, [`plane_pair`]):
+/// an axis a few roundings off the plane. A cylinder that really leans (a hole through the
+/// plane at an angle) crosses the plane, and the three surfaces of its corner do meet, only
+/// farther from the old vertex than the ball reaches once the plane has moved; that corner
+/// is the certificates' to find, not this bound's to rule out.
+fn plane_clear_of_quadric(
+    plane: Tangent,
+    q: &Implicit,
+    tolerance: f64,
+    tangent_sine: f64,
+    p: Vec3,
+) -> Option<Clear> {
     // above 0 (not a number is not)
     let positive = |x: f64| x > 0.0;
     let i = Ivl::from;
@@ -897,8 +910,14 @@ fn plane_clear_of_quadric(plane: Tangent, q: &Implicit, tolerance: f64, p: Vec3)
         return Some(Clear::Everywhere);
     }
     let axis = enclosed(axis);
+    // an axis farther than the tangency tolerance from the plane leans: not decided here
+    let along = dot(axis, axis).sqrt();
+    let leans = dot(nu, axis).mag() > (i(tangent_sine) * length * along).lo;
+    if leans {
+        return None;
+    }
     // `|ν·a| |a|`: how fast the bound closes with the distance from the cylinder's origin
-    let lean = (i(dot(nu, axis).mag()) * dot(axis, axis).sqrt()).hi;
+    let lean = (i(dot(nu, axis).mag()) * along).hi;
     let from = minus(enclosed(p), enclosed(centre));
     let radius = (i(room) / i(lean) - dot(from, from).sqrt()).lo;
     positive(radius).then_some(Clear::Within(Horizon { pivot: p, radius }))
@@ -4126,21 +4145,24 @@ fn corner(
                             }
                             // a plane and a quadric with no common point (a round moved
                             // off the plane it was tangent to) share none with the third:
-                            // the edges' meetings stand
+                            // the edges' meetings stand. Held everywhere by either quadric,
+                            // no ball is asked for; else within the first one's
                             (&[plane], [a, c], _)
                                 if [a, c].iter().any(|q| {
-                                    plane_clear_of_quadric(plane, q, at.tolerance, p).is_some()
+                                    let (tol, sine) = (at.tolerance, at.tangent_sine);
+                                    plane_clear_of_quadric(plane, q, tol, sine, p).is_some()
                                 }) =>
                             {
-                                for q in [a, c] {
-                                    match plane_clear_of_quadric(plane, q, at.tolerance, p) {
-                                        Some(Clear::Everywhere) => break,
-                                        Some(Clear::Within(ball)) => {
-                                            horizons.push(ball);
-                                            break;
-                                        }
-                                        None => {}
-                                    }
+                                let (tol, sine) = (at.tolerance, at.tangent_sine);
+                                let clear: Vec<Clear> = [a, c]
+                                    .iter()
+                                    .filter_map(|q| plane_clear_of_quadric(plane, q, tol, sine, p))
+                                    .collect();
+                                if !clear.contains(&Clear::Everywhere) {
+                                    horizons.extend(clear.iter().find_map(|c| match c {
+                                        Clear::Within(ball) => Some(*ball),
+                                        Clear::Everywhere => None,
+                                    }));
                                 }
                                 None
                             }
@@ -4489,24 +4511,31 @@ mod tests {
         let along = Vec3::new(1.0, 0.0, 0.0);
         let p = Vec3::new(0.0, -2.0, 40.0);
         assert_eq!(
-            plane_clear_of_quadric(top, &round(26.0, along), 1e-3, p),
+            plane_clear_of_quadric(top, &round(26.0, along), 1e-3, 1e-2, p),
             Some(Clear::Everywhere)
         );
         assert_eq!(
-            plane_clear_of_quadric(top, &round(28.0, along), 1e-3, p),
+            plane_clear_of_quadric(top, &round(28.0, along), 1e-3, 1e-2, p),
             None
         );
         assert_eq!(
-            plane_clear_of_quadric(top, &round(27.9999, along), 1e-3, p),
+            plane_clear_of_quadric(top, &round(27.9999, along), 1e-3, 1e-2, p),
             None
         );
         let sine = 1e-3_f64;
         let leaning = Vec3::new((1.0 - sine * sine).sqrt(), 0.0, sine);
-        let Some(Clear::Within(ball)) = plane_clear_of_quadric(top, &round(26.0, leaning), 1e-3, p)
+        let Some(Clear::Within(ball)) =
+            plane_clear_of_quadric(top, &round(26.0, leaning), 1e-3, 1e-2, p)
         else {
             panic!("a leaning cylinder is clear near the point");
         };
         assert_eq!(ball.pivot, p);
+        // a real lean, 7 in 25, is not this bound's: the plane crosses that cylinder
+        let crossing = Vec3::new(0.96, 0.0, 0.28);
+        assert_eq!(
+            plane_clear_of_quadric(top, &round(26.0, crossing), 1e-3, 1e-2, p),
+            None
+        );
         assert!(ball.radius + 28.0 < 2.0 / sine, "{}", ball.radius);
         assert!(ball.radius + 28.0 > 0.99 * 2.0 / sine, "{}", ball.radius);
         // a sphere r 26 about a point 28 under the plane
@@ -4515,7 +4544,7 @@ mod tests {
             radius: 26.0,
         };
         assert_eq!(
-            plane_clear_of_quadric(top, &ball, 1e-3, p),
+            plane_clear_of_quadric(top, &ball, 1e-3, 1e-2, p),
             Some(Clear::Everywhere)
         );
     }

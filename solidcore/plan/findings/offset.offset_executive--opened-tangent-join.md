@@ -52,8 +52,17 @@ joins `E` to `E_d`. It is not determined by `S_G` and `S_F^d` alone: any surface
 curves closes the gap. The kernel takes `W`, the set the edge sweeps as the face goes to its
 offset along its normals (`x + t d n_F(x)`, `t` from 0 to 1). This is the step wall the local
 operation already builds for a piece of a split cylinder or sphere moved off the piece it was
-split from, and the cap the shell builds at a tangent edge of an open face. With `Σ` the set
-the whole face sweeps, a move in takes `Σ` out of the body beside `W`, and a move out adds it.
+split from, and the cap the shell builds at a tangent edge of an open face. The choice rests
+on two premises: the kept face keeps its surface and its edge, and the moved face takes
+exactly its offset surface. Without the second the round can change its radius and stay
+tangent; without the first the tangent faces can move with it.
+
+The wall is part of the boundary of the set `Σ` the whole face sweeps (Lemma 1), but the
+result is not the body less `Σ`, or plus it. Across an edge where the faces meet at an angle
+the kernel runs the neighbour's surface on to the moved one, which takes away or adds more or
+less than `Σ` there. And outward the two new surfaces of a tangent edge cross, so there is no
+wall at all: the kept faces are run on to the moved surface and cut it, leaving two creases.
+Inward and outward are different kinds of result.
 
 **Lemma 1 (the swept set's boundary).** Let `F` be a compact piece of `S_F` with a piecewise
 C¹ boundary, and let `Ψ(x, t) = x + t d n_F(x)` be one-to-one on `F × [0, 1]` with
@@ -68,14 +77,17 @@ boundary of `Σ` is therefore the image of the boundary of `F × [0, 1]`. ∎
 The part of `Ψ(∂F × [0, 1])` over `E` is `W`.
 
 **What the code checks.**
-- The two new surfaces apart along the whole edge: `local_extension_reach`
-  (`offset/offset_executive/reach.rs`) lists the edge in `LocalReach::apart` where, on every
-  piece of the edge's parameters, the plane's trace in the normal section passes the quadric
-  farther than the body's tolerance (`plan_of`, in rounded interval arithmetic).
-- The wall is built by `create_step_wall` (`offset/offset_geometry_creation.rs`), the ruled
-  surface between the two offset edges, where `is_step_across_edge` finds the faces parallel
-  across the edge and apart. That test reads 11 points of the edge. It is older than this
-  record and is not a certificate; see §5.
+- Nothing certified decides the wall. It is built by `create_step_wall`
+  (`offset/offset_geometry_creation.rs`), the ruled surface between the two offset edges,
+  where `is_step_across_edge` finds the faces parallel across the edge and apart. That test
+  reads 11 points of the edge. It is older than this record and is not a certificate; see §5.
+- `local_extension_reach` (`offset/offset_executive/reach.rs`) does prove, in rounded
+  interval arithmetic, on each piece of the edge it marks apart, that the plane's trace in
+  the normal section passes the quadric farther than the body's tolerance (`plan_of`). It
+  lists the edge in `LocalReach::apart` when some piece is so, not only when every piece
+  is, and nothing outside the reach reads that list.
+- The offset regular along the edge: a move by the radius or more is refused before any of
+  this (`OffsetFailure::MoveCollapses`).
 
 ## 2. The wall's ends
 
@@ -84,6 +96,11 @@ third face `N` meets the two. `G` and `N` keep their surfaces, so they keep thei
 ends at `V`. The moved face's edge with `N` is a curve of `S_N ∩ S_F^d`. It ends at a point `P`
 of `Π` where the rail `E_d`, run straight on along `S_F^d`, meets `S_N`. `P` is not `V + d n(V)`
 unless `N` is square to `E` there.
+
+The hypothesis is that `G` and `N` both keep their surfaces: of the faces at `V` only `F`
+moves. Where `N` moves too (a piece of a split face and the side its step ends on, moved
+together), both of the wall's edges run on and its end goes with them; that is not this
+statement's case, and the gap is closed as any other loop gap is.
 
 **Theorem 2.** Let `c` be a curve of `S_N ∩ Π` from `V` to `P`, and let the straight segment
 from `E_d`'s end to `P` lie on `S_F^d`. Then `c` bounds `N` and the wall between `V` and `P`,
@@ -107,11 +124,15 @@ hypothesis. ∎
   again here.
 - The stretch on `S_F^d`: `chord_on_surface`, a proved bound on the distance of the whole
   segment from the extended surface, as for every straight bridge of `close_loop_gap`.
+- Only `F` moves at `V`: `step_wall_of_rail` takes the moved face's edge as the wall's rail
+  only where the face it is on is the one moved face at the gap's vertex.
 - The loop closed: `step_wall_remade` refuses (`LoopGapUncertified`) unless each side ends
   where the next starts within the tolerance.
 
-Not proved by these checks: that the loop does not cross itself, and that the wall lies on the
-material's side. The operation's own gate (the manifold check of the built body) decides the
+Theorem 2 shows only that each side of the loop lies on the two surfaces named. Not proved,
+by it or by these checks: that the loop does not cross itself, that the curve from `V` to
+`P` is the piece of the section inside `N`'s face, and that the wall lies on the material's
+side. The operation's own gate (the manifold check of the built body) decides the
 result as a whole.
 
 ## 3. The reach beside an opened join
@@ -132,7 +153,13 @@ point of the cylinder has `|P v| = |r|`. ∎
 
 With `ν·a = 0` exactly the bound holds for every `D`. Otherwise the decision holds in a ball
 about `p`, and `local_extension_reach` takes it only where the face's extension lies inside
-(`Horizon`, `extension_within`), as it does for near-parallel cones.
+(`Horizon`, `extension_within`), as it does for near-parallel cones. The ball is taken only
+for an axis within the tangency tolerance of lying along the plane. A cylinder that really
+leans crosses the plane (a hole drilled at an angle), and its corner with the plane and a
+third surface exists, farther from the old vertex than the ball once the plane has moved:
+the corner's certificates find it. Taking the ball there refused a top moved up 5 over an
+upright and a leaning hole whose mouths cross, which built before; the test
+`a_top_shared_by_an_upright_and_a_leaning_hole_moves_up_with_both` holds it.
 
 **Lemma 3 (`straight_edge_meets_quadric`).** Let a kept edge's curve lie within `dev` of the
 line `x₀ + τ u`, and let `F(τ) = A τ² + B τ + C` be a cylinder's or sphere's function along
@@ -180,16 +207,32 @@ cylinder moved clear of the one across it) is refused as before.
   curve of the wall and a third face is not constructed: `step_wall_section_bridge` takes
   plane walls only.
 - A cone as the moved or kept quadric in Lemmas 2 to 4.
+- A wall whose rail is cut short: where the moved face's edge reaches the face at the wall's
+  end sooner than the kept face's does (two rounds meeting at a re-entrant mitre, one moved
+  in), the wall is left as the old rectangle and the built body fails the manifold check
+  (`Unsound`), a refusal without a named cause.
+- Two rounds that meet at a mitre moved in together: refused by the same check.
+- The same round moved out where it meets another at a mitre: refused by the reach.
+- The class of a face in the result can change with the distance: at very small and at
+  large moves a cylinder of the result is stored as a rational B-spline, with the right
+  volume and counts.
 - A moved face that is a torus, a blend with no exact class or a B-spline beside the join: the
   reach refuses these before the wall is asked for.
 
 ## 5. Open
 
 `is_step_across_edge` decides from 11 points of the edge that the faces stand apart along
-their normals. Theorem 1's hypotheses are stronger and are available: the reach certifies the
-surfaces apart on every piece of the edge, and the moved face's surface is known to be its
-offset. Passing the reach's `apart` list to the executive, with a mark for an edge apart on
-every piece, would replace the sampled test.
+their normals. Theorem 1's hypotheses are stronger and nearly available: the reach proves
+pieces of the edge apart, and the moved face's surface is known to be its offset. The reach
+would have to say when every piece of an edge is apart (today it says when some piece is),
+and pass that to the executive as it passes the edges that cross; the sampled test could then
+be replaced.
+
+Three places are built as one construction tried after another fails, which the kernel's
+rules ask to avoid: the ball of Lemma 4 is a second pass over an edge the certificate left
+unproved; the wall's section is sought after an offset face's plane gave none; and the wall
+is built ruled and made again where its end moved. Each wants deciding from the geometry
+first.
 
 ## 6. Sources
 
