@@ -445,6 +445,34 @@ the plane is extended past its edge. An edge mated next to such a tangent edge, 
 mated, ends at its new vertex (a lamina edge still ends at its vertex's image); where that vertex
 is not on the edge's curve, the mate is refused (`OffsetFailure::TangentEndOffCurve`).
 
+![Left, a section across the edge: the kept face G is a level line ending at the point E; the face F before the move is a dashed quarter circle tangent to G at E; the moved face is a smaller quarter circle about the same axis, starting at E + d n below E; the wall W is the short segment from E down to E + d n along the normal n, and a second wall joins the moved face to the kept face below. Right, the wall's plane at the end of E: the edge E ends at the vertex V; below it the edge E + d n runs straight on past the point under V to the point P; a curve from V to P, the third face N cut by the wall's plane, ends the wall; a dashed line under V marks where the ruled wall stopped.](offset-and-shell/opened-tangent-join.svg)
+
+*Figure 5. Look at the curve from V to P: the wall ends on the third face, not on the line under
+V. Not to scale: the move is drawn three times its size in the test
+`a_round_moved_in_stops_short_of_the_faces_it_was_tangent_to`.*
+
+**A face moved off the faces it was tangent to.** Where the new surfaces of a tangent edge's
+faces have no common point (a round moved in: its cylinder of the smaller radius about the same
+axis reaches neither the side nor the top), no extension gives the two faces an edge, and the
+edge the face had sweeps a wall as the face goes to its offset along its normals,
+`E(s) + t d n(s)`: the step wall (`create_step_wall`, `offset_geometry_creation.rs`). The wall
+holds the old edge and its image on the moved surface and meets both faces at a right angle;
+along a straight edge it lies on a plane (`plan/findings/offset.offset_executive--opened-tangent-join.md`
+has the statements and their proofs). The two surfaces alone do not determine what closes the
+gap; the wall is the one the face's own motion traces, as the shell's cap at an open face's
+tangent edge is (§5.2). A plane wall ends where its plane meets the face at the edge's end: the
+moved face's edge beside the wall runs straight on to that face, the wall runs on with it, and
+its end is the section of that face by the wall's plane, between the old vertex and the new
+one (`step_wall_section_bridge`, `end_step_walls`, `offset_executive/step_gaps.rs`). The reach
+decides the corners there in closed form (`reach.rs`): a plane clear of a cylinder or sphere
+meets it nowhere, whatever the third surface (`plane_clear_of_quadric`); a kept round's tangent
+edge with a kept face is a line, met by the moved quadric where that line crosses it
+(`straight_edge_meets_quadric`: the three surfaces' Jacobian is singular all along the line);
+and two cylinders whose axes are not parallel have every common point in one ball, which
+bounds the sections of their old edge that the new curve does not cross (`pair_cover`). A wall
+that is not on a plane ends only at its own rulings; an end along a third face's curve is open
+work (§9).
+
 **Loops that touch at a vertex.** Where two loops of a moved face share a vertex (a hole's rim
 touching the outer rim within tolerance, which the boolean merges into one vertex), or one loop
 passes a vertex twice, the executive first splits that vertex into one per fan of faces
@@ -649,6 +677,8 @@ local operation.
 - `SheetClass` used: an inverted analytic sheet refused by name (§4.2).
 - `Collapses` mapped through ops with its radius (§4.2).
 - Edges between unmoved faces kept by the local operation (§6).
+- A step wall that is not on a plane ended along a third face, and the step test
+  (`is_step_across_edge`, 11 points of the edge) replaced by the reach's certified `apart` (§6).
 
 ## 10. If you're stuck
 

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1000" height="560" viewBox="0 0 1000 560">
+  <title>opened-tangent-join</title>
+  <g id="Layer_1" data-name="Layer 1">
+    <rect x="0" y="0" width="1000" height="560" fill="#ffffff"/>
+    <text transform="matrix(1 0 0 1 40 40)" x="0" y="0" xml:space="preserve" font-family="Helvetica, sans-serif" font-size="20" font-weight="bold" fill="#000000"><tspan x="0" y="0">Across the edge</tspan></text>
+    <path d="M50 252 L190 252 L190 288 C262.902 288 322 347.098 322 420 L358 420 L358 520 L50 520 Z" fill="#f0f0f0"/>
+    <path d="M190 252 C282.784 252 358 327.216 358 420" fill="none" stroke="#999999" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4"/>
+    <line x1="50" y1="252" x2="190" y2="252" fill="none" stroke="#000000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="358" y1="420" x2="358" y2="520" fill="none" stroke="#000000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M190 288 C262.902 288 322 347.098 322 420" fill="none" stroke="#555555" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="190" y1="252" x2="190" y2="202" fill="none" stroke="#999999" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4"/>
+    <line x1="358" y1="420" x2="408" y2="420" fill="none" stroke="#999999" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4"/>
+    <path d="M184 420 L196 420 M190 414 L190 426" fill="none" stroke="#999999" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="190" y1="420" x2="291.118" y2="335.152" fill="none" stroke="#999999" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4"/>
+    <line x1="190" y1="252" x2="190" y2="288" fill="none" stroke="#1f6fb2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="322" y1="420" x2="358" y2="420" fill="none" stroke="#1f6fb2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <text transform="matrix(1 0 0 1 60 242)" x="0" y="0" xml:space="preserve" font-family="Helvetica, sans-serif" font-size="14" fill="#000000"><tspan x="0" y="0">kept face G</tspan></text>
+    <text transform="matrix(1 0 0 1 172 242)" x="0" y="0" xml:space="preserve" font-family="Helvetica, sans-serif" font-size="14" fill="#000000"><tspan x="0" y="0">E</tspan></text>
+    <text transform="matrix(1 0 0 1 198 218)" x="0" y="0" xml:space="preserve" font-family="Helvetica, sans-serif" font-size="14" fill="#000000"><tspan x="0" y="0">n</tspan></text>
+    <text transform="matrix(1 0 0 1 124 306)" x="0" y="0" xml:space="preserve" font-family="Helvetica, sans-serif" font-size="14" fill="#000000"><tspan x="0" y="0">E + d n</tspan></text>
+    <text transform="matrix(1 0 0 1 206 276)" x="0" y="0" xml:space="preserve" font-family="Helvetica, sans-serif" font-size="14" fill="#000000"><tspan x="0" y="0">wall W</tspan></text>
+    <line x1="203" y1="271" x2="193" y2="271" fill="none" stroke="#555555" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round"/>
+    <text transform="matrix(1 0 0 1 326.361 264.382)" x="0" y="0" xml:space="preserve" font-family="Helvetica, sans-serif" font-size="14" fill="#000000"><tspan x="0" y="0">face F before the move</tspan></text>
+    <line x1="323.361" y1="260.382" x2="289.361" y2="280.382" fill="none" stroke="#555555" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round"/>
+    <text transform="matrix(1 0 0 1 418 322.541)" x="0" y="0" xml:space="preserve" font-family="Helvetica, sans-serif" font-size="14" fill="#000000"><tspan x="0" y="0">F moved by d</tspan></text>
+    <line x1="415" y1="318.541" x2="317.039" y2="372.853" fill="none" stroke="#555555" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round"/>
+    <text transform="matrix(1 0 0 1 220 412)" x="0" y="0" xml:space="preserve" font-family="Helvetica, sans-serif" font-size="12" fill="#000000"><tspan x="0" y="0">new radius</tspan></text>
+    <text transform="matrix(1 0 0 1 156 440)" x="0" y="0" xml:space="preserve" font-family="Helvetica, sans-serif" font-size="12" fill="#000000"><tspan x="0" y="0">axis</tspan></text>
+    <text transform="matrix(1 0 0 1 370 480)" x="0" y="0" xml:space="preserve" font-family="Helvetica, sans-serif" font-size="12" fill="#000000"><tspan x="0" y="0">kept face</tspan></text>
+    <text transform="matrix(1 0 0 1 392 410)" x="0" y="0" xml:space="preserve" font-family="Helvetica, sans-serif" font-size="14" fill="#000000"><tspan x="0" y="0">n</tspan></text>
+    <text transform="matrix(1 0 0 1 60 490)" x="0" y="0" xml:space="preserve" font-family="Helvetica, sans-serif" font-size="14" fill="#000000"><tspan x="0" y="0">material</tspan></text>
+    <text transform="matrix(1 0 0 1 540 40)" x="0" y="0" xml:space="preserve" font-family="Helvetica, sans-serif" font-size="20" font-weight="bold" fill="#000000"><tspan x="0" y="0">In the wall&apos;s plane, at the end of E</tspan></text>
+    <path d="M545 230 L713 230 C788.398 230 861.605 255.36 920.846 302 L545 302 Z" fill="#f0f0f0"/>
+    <path d="M920.846 302 C938.965 316.265 955.568 332.358 970.391 350.023" fill="none" stroke="#999999" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4"/>
+    <line x1="713" y1="230" x2="713" y2="302" fill="none" stroke="#999999" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4"/>
+    <line x1="545" y1="230" x2="713" y2="230" fill="none" stroke="#000000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="545" y1="302" x2="713" y2="302" fill="none" stroke="#555555" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="713" y1="302" x2="920.846" y2="302" fill="none" stroke="#1f6fb2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M713 230 C788.398 230 861.605 255.36 920.846 302" fill="none" stroke="#1f6fb2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="713" cy="230" r="3" fill="#555555"/>
+    <circle cx="920.846" cy="302" r="3" fill="#555555"/>
+    <circle cx="713" cy="302" r="3" fill="#555555"/>
+    <text transform="matrix(1 0 0 1 557 220)" x="0" y="0" xml:space="preserve" font-family="Helvetica, sans-serif" font-size="14" fill="#000000"><tspan x="0" y="0">E</tspan></text>
+    <text transform="matrix(1 0 0 1 708 218)" x="0" y="0" xml:space="preserve" font-family="Helvetica, sans-serif" font-size="14" fill="#000000"><tspan x="0" y="0">V</tspan></text>
+    <text transform="matrix(1 0 0 1 930.846 296)" x="0" y="0" xml:space="preserve" font-family="Helvetica, sans-serif" font-size="14" fill="#000000"><tspan x="0" y="0">P</tspan></text>
+    <text transform="matrix(1 0 0 1 557 324)" x="0" y="0" xml:space="preserve" font-family="Helvetica, sans-serif" font-size="14" fill="#000000"><tspan x="0" y="0">E + d n</tspan></text>
+    <text transform="matrix(1 0 0 1 581 271)" x="0" y="0" xml:space="preserve" font-family="Helvetica, sans-serif" font-size="14" fill="#000000"><tspan x="0" y="0">wall W</tspan></text>
+    <text transform="matrix(1 0 0 1 743 324)" x="0" y="0" xml:space="preserve" font-family="Helvetica, sans-serif" font-size="14" fill="#000000"><tspan x="0" y="0">run straight on</tspan></text>
+    <text transform="matrix(1 0 0 1 773 166)" x="0" y="0" xml:space="preserve" font-family="Helvetica, sans-serif" font-size="14" fill="#000000"><tspan x="0" y="0">the wall&apos;s end:</tspan></text>
+    <text transform="matrix(1 0 0 1 773 184)" x="0" y="0" xml:space="preserve" font-family="Helvetica, sans-serif" font-size="14" fill="#000000"><tspan x="0" y="0">N cut by the wall&apos;s plane</tspan></text>
+    <line x1="809" y1="190" x2="809" y2="240.8" fill="none" stroke="#555555" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round"/>
+    <text transform="matrix(1 0 0 1 899 362)" x="0" y="0" xml:space="preserve" font-family="Helvetica, sans-serif" font-size="14" fill="#000000"><tspan x="0" y="0">third face N</tspan></text>
+    <text transform="matrix(1 0 0 1 545 422)" x="0" y="0" xml:space="preserve" font-family="Helvetica, sans-serif" font-size="12" fill="#000000"><tspan x="0" y="0">The ruled wall stopped at the dashed line under V.</tspan></text>
+    <text transform="matrix(1 0 0 1 545 440)" x="0" y="0" xml:space="preserve" font-family="Helvetica, sans-serif" font-size="12" fill="#000000"><tspan x="0" y="0">N meets the moved face from P on, so the wall runs to P.</tspan></text>
+  </g>
+</svg>

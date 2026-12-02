@@ -328,7 +328,10 @@ impl OffsetExecutive {
             .ok_or_else(|| null("no offset B-rep"))?;
         let r = self.close_loop_gaps_in(kernel, original, &mut b, notifications);
         self.set_offset_brep(b);
-        let segments = r?;
+        let mut segments = r?;
+        self.end_step_walls(kernel, &segments, notifications)?;
+        // a segment that ends a step wall is bordered by the wall: no side of a polygon
+        segments.retain(|s| s.wall.is_none());
         self.cap_vertex_gaps(kernel, &segments, notifications)
     }
 
@@ -532,7 +535,7 @@ impl OffsetExecutive {
                                 self.gap_site(original, b, f, Some(next), Some(sv)),
                             ));
                         };
-                        if let Some((from, to, bridge)) = segment {
+                        if let Some((from, to, bridge, wall)) = segment {
                             // (#21215) the segment as the face's offset face use runs: its
                             // loop here is the upward one, which runs the other way where
                             // the input's face use is not on its surface's normal side
@@ -545,6 +548,7 @@ impl OffsetExecutive {
                                     tol,
                                     vertex,
                                     pinched,
+                                    wall,
                                 }
                             } else {
                                 GapSegment {
@@ -555,6 +559,7 @@ impl OffsetExecutive {
                                     tol,
                                     vertex,
                                     pinched,
+                                    wall,
                                 }
                             };
                             segments.push(segment);
@@ -732,7 +737,7 @@ impl OffsetExecutive {
         gap: Gap,
         notifications: &mut OffsetNotifications<'_>,
         closed_edges: &mut Vec<(FaceId, Option<(EdgeId, FaceId)>)>,
-    ) -> Result<Option<(Point3, Point3, Option<BSplineCurve>)>> {
+    ) -> Result<Option<Bridged>> {
         let Gap {
             u,
             at_start,
@@ -876,13 +881,14 @@ impl OffsetExecutive {
         // The segment, from the vertex to the gap end, joined at the gap end: straight
         // where that lies on the face's surface, else the face's section by the plane of
         // the offset face that holds both ends (#21215).
+        let mut wall = None;
         let (mut segment, bridge) = if straight {
             (chord, None)
         } else if pinched {
             // a face's outline touches itself at the vertex: no section is sought there
             return Err(self.loop_gap_uncertified(original, f));
         } else {
-            match self.plane_section_bridge(
+            let section = self.plane_section_bridge(
                 kernel,
                 original,
                 b,
@@ -892,15 +898,51 @@ impl OffsetExecutive {
                 [vertex_point, gap_end],
                 tol,
                 notifications,
-            )? {
-                Some(c) => (c.clone(), Some(c)),
-                None => {
+            )?;
+            if let Some(c) = section {
+                (c.clone(), Some(c))
+            } else {
+                // (solidcraft#23043) at the end of a step wall: the face's section by the
+                // wall's plane
+                let ends = [vertex_point, gap_end];
+                let found = self.step_wall_section_bridge(
+                    kernel,
+                    original,
+                    b,
+                    &ext,
+                    original_vertex,
+                    ends,
+                    tol,
+                )?;
+                let Some((c, w)) = found else {
                     // The bridge could not be established within tolerance. Refuse here,
                     // before the result is judged.
                     return Err(self.loop_gap_uncertified(original, f));
-                }
+                };
+                wall = Some(WallEnd::Section(w));
+                (c.clone(), Some(c))
             }
         };
+        // (solidcraft#23043) a step wall's rail run straight on to the vertex stays one
+        // edge: the wall is made again along all of it (`end_step_walls`), so no corner of
+        // the wall is left at the joint for a vertex to stand at
+        if bridge.is_none() && self.operation() == OffsetOperation::LocalOperation {
+            let stretch = [vertex_point, gap_end];
+            let rail =
+                self.step_wall_of_rail(kernel, original, b, (f, u), original_vertex, stretch, tol)?;
+            if let Some(w) = rail {
+                curve.join_with(kernel, !at_curve_start, &mut segment, true, Some(tol))?;
+                let joined = curve.natural_interval();
+                set_edge_curve(kernel, b, e, curve, notifications)?;
+                edge::set_interval(b, e, &joined)?;
+                let wall = Some(WallEnd::Rail(w));
+                return Ok(Some(if at_start {
+                    (vertex_point, gap_end, None, wall)
+                } else {
+                    (gap_end, vertex_point, None, wall)
+                }));
+            }
+        }
         curve.join_with(kernel, !at_curve_start, &mut segment, true, Some(tol))?;
 
         // Where they join: the parameter of the gap end on the joined curve.
@@ -957,9 +999,9 @@ impl OffsetExecutive {
         // the segment as the face's loop runs: from the vertex to the gap where the gap is
         // at the edge use's start, else from the gap to the vertex
         Ok(Some(if at_start {
-            (vertex_point, gap_end, bridge)
+            (vertex_point, gap_end, bridge, wall)
         } else {
-            (gap_end, vertex_point, reversed(bridge)?)
+            (gap_end, vertex_point, reversed(bridge)?, wall)
         }))
     }
 
@@ -1278,6 +1320,366 @@ impl OffsetExecutive {
             }
         }
         Ok(None)
+    }
+
+    /// The step walls made along the original edges at `v0` that lie on a plane, each with
+    /// the sides of its loop and its plane ([`wall_sides`], [`sides_plane`] within `tol`).
+    fn plane_step_walls(
+        &self,
+        kernel: &Kernel,
+        b: &mut Brep,
+        edges: &[EdgeId],
+        tol: f64,
+    ) -> Result<Vec<PlaneWall>> {
+        let mut walls: Vec<FaceId> = Vec::new();
+        for &e in edges {
+            for w in self.edge_to_faces.seconds(e) {
+                if self.closing_faces().contains(&w) && !walls.contains(&w) {
+                    walls.push(w);
+                }
+            }
+        }
+        let mut found = Vec::new();
+        for face in walls {
+            if !bp1::faces(b, None)?.contains(&face) {
+                continue;
+            }
+            let Some(sides) = wall_sides(kernel, b, face)? else {
+                continue;
+            };
+            let Some((origin, x_axis, y_axis)) = sides_plane(&sides, tol)? else {
+                continue;
+            };
+            found.push(PlaneWall {
+                face,
+                sides,
+                origin,
+                x_axis,
+                y_axis,
+            });
+        }
+        Ok(found)
+    }
+
+    /// Not in the fork (solidcraft#23043): `close_loop_gap`'s bridge at the end of a step
+    /// wall. A step wall is the surface the edge between a moved face and a kept face tangent
+    /// to it sweeps as the moved face goes to its offset, `E(s) + t d n(s)`; along a straight
+    /// edge whose normal is one direction it lies on one plane. Where that plane holds both
+    /// `ends` (the vertex, then the gap's end) within `tol`, the wall and the face whose
+    /// surface (as extended) is `ext` meet along the section of `ext` by the plane, and the
+    /// bridge is that section's piece between the ends ([`held_section`]), as it is for an
+    /// offset face's plane ([`Self::plane_section_bridge`]).
+    ///
+    /// The walls looked at are the closing faces made along an edge at `original_vertex`
+    /// that lie on a plane ([`Self::plane_step_walls`]). Returns the bridge and the wall, or
+    /// `None` where no wall's plane holds both ends or no single held section runs between
+    /// them.
+    ///
+    /// # Errors
+    ///
+    /// As [`Self::plane_section_bridge`].
+    #[allow(clippy::too_many_arguments)]
+    fn step_wall_section_bridge(
+        &mut self,
+        kernel: &mut Kernel,
+        original: &Brep,
+        b: &mut Brep,
+        ext: &Surface,
+        original_vertex: Option<VertexId>,
+        ends: [Point3; 2],
+        tol: f64,
+    ) -> Result<Option<(BSplineCurve, FaceId)>> {
+        let Some(v0) = original_vertex else {
+            return Ok(None);
+        };
+        let [from, to] = ends;
+        let edges = crate::topology::vertex::edges(original, v0, None)?;
+        for wall in self.plane_step_walls(kernel, b, &edges, tol)? {
+            let off = |p: Point3| wall.off(p);
+            if off(from) > tol || off(to) > tol {
+                continue;
+            }
+            let plane = wall.plane_over(&[from, to])?;
+            let (curves, status) = crate::intersect::api_intersectors::intersect_surfaces_within(
+                kernel,
+                ext,
+                &Surface::from(plane),
+                Some(0.25 * tol),
+            );
+            if let Err(e) = status {
+                if e.is_cancelled() {
+                    return Err(e);
+                }
+                if is_no_section(&e) {
+                    continue;
+                }
+                return Err(
+                    Failure::new(OP, OffsetFailure::LoopGapUncertified { face: None })
+                        .caused_by(e)
+                        .into_error(),
+                );
+            }
+            match held_section(kernel, &curves, ends, &off, tol)? {
+                Held::One(piece) => return Ok(Some((piece, wall.face))),
+                Held::Two => return Ok(None),
+                Held::None => {}
+            }
+        }
+        Ok(None)
+    }
+
+    /// Not in the fork (solidcraft#23043): the plane step wall whose rail the edge of offset
+    /// edge use `u` is, where the straight `stretch` (the vertex, then the gap's end) runs
+    /// that rail on: the wall is made along the original edge `u` is the offset of, the
+    /// gap's end is a corner of the wall, and the vertex lies within `tol` of the tangent
+    /// line there of the wall's side that is the rail (the side at that corner the stretch
+    /// continues: the wall's other side there is a ruling, square to the rail). The face `f`
+    /// the edge use is on must be the only face at `original_vertex` that moves: the kept
+    /// face beside the wall and the face at the wall's end then keep their surfaces and so
+    /// their edge, which ends at that vertex, and the wall ends between that vertex and the
+    /// rail's new end ([`Self::step_wall_remade`]). Where the face at the wall's end moves
+    /// too, both rails run on and the wall's end goes with them: that is no end of this
+    /// kind, and the gap is closed as any other. `None` otherwise.
+    ///
+    /// # Errors
+    ///
+    /// Those of the topology queries and the evaluations.
+    fn step_wall_of_rail(
+        &self,
+        kernel: &Kernel,
+        original: &Brep,
+        b: &mut Brep,
+        (f, u): (FaceId, EdgeuseId),
+        original_vertex: Option<VertexId>,
+        stretch: [Point3; 2],
+        tol: f64,
+    ) -> Result<Option<FaceId>> {
+        let (Some(v0), Some(own)) = (original_vertex, self.original_face(original, f)) else {
+            return Ok(None);
+        };
+        let at_vertex = crate::topology::vertex::faces(original, v0)?;
+        let only_own_moves = at_vertex
+            .iter()
+            .all(|g| (*g == own) == self.moved_faces.contains(g));
+        if !only_own_moves {
+            return Ok(None);
+        }
+        let Some(e0) = self.original_edge(original, b, u)? else {
+            return Ok(None);
+        };
+        let [vertex, gap_end] = stretch;
+        for wall in self.plane_step_walls(kernel, b, &[e0], tol)? {
+            if wall.rail_through(gap_end, vertex, tol)?.is_some() {
+                return Ok(Some(wall.face));
+            }
+        }
+        Ok(None)
+    }
+
+    /// Not in the fork (solidcraft#23043): each plane step wall whose end the gaps' segments
+    /// moved, made again on its plane. The wall was ruled between its two rails as they stood
+    /// before the gaps were closed, so it ended on the straight line between the rails' ends.
+    /// Where a rail was then run on to its vertex ([`WallEnd::Rail`]: the moved face's edge
+    /// reaches the face at the wall's end farther along than the kept face's does), the wall
+    /// runs on with it, and its end is where its plane meets that face: the section a bridge
+    /// was cut along ([`WallEnd::Section`]), or the straight segment between the two rails'
+    /// new ends where that segment lies on the face (a segment of `segments` between them).
+    ///
+    /// # Errors
+    ///
+    /// Those of the topology queries, the face's removal and its construction;
+    /// [`OffsetFailure::LoopGapUncertified`] where a wall's rail was run on and nothing
+    /// established ends the wall between the rails' new ends.
+    fn end_step_walls(
+        &mut self,
+        kernel: &mut Kernel,
+        segments: &[GapSegment],
+        notifications: &mut OffsetNotifications<'_>,
+    ) -> Result<()> {
+        let mut walls: Vec<FaceId> = Vec::new();
+        for s in segments {
+            if let Some(w) = s.wall.map(WallEnd::wall) {
+                if !walls.contains(&w) {
+                    walls.push(w);
+                }
+            }
+        }
+        for wall in walls {
+            let mut b = self
+                .take_offset_brep()
+                .ok_or_else(|| null("no offset B-rep"))?;
+            let planned = Self::step_wall_remade(kernel, &mut b, wall, segments, notifications);
+            self.set_offset_brep(b);
+            let (plane, curves, gone_eus) = planned?;
+            let orientations = vec![OrientType::Same; curves.len()];
+            let mut stores = NotificationStores {
+                records: &mut *notifications.records,
+                attributes: &mut *notifications.attributes,
+                key_of: notifications.result_key_of,
+            };
+            let face = self.make_cap_face(
+                kernel,
+                Surface::from(plane),
+                curves,
+                orientations,
+                &[],
+                &mut NotifyState::from_kernel_stores(&mut stores),
+            )?;
+            forget_seconds(&mut self.edgeuse_to_edgeuses, &gone_eus, None)?;
+            self.replace_face_relations(wall, &[face])?;
+        }
+        Ok(())
+    }
+
+    /// [`Self::end_step_walls`] for one wall: its plane and its new loop's curves, and the
+    /// wall deleted from `b` (its edge uses returned).
+    fn step_wall_remade(
+        kernel: &mut Kernel,
+        b: &mut Brep,
+        wall: FaceId,
+        segments: &[GapSegment],
+        notifications: &mut OffsetNotifications<'_>,
+    ) -> Result<(Plane, Vec<Curve>, BTreeSet<EdgeuseId>)> {
+        let unproved =
+            || Failure::new(OP, OffsetFailure::LoopGapUncertified { face: None }).into_error();
+        let own: Vec<&GapSegment> = segments
+            .iter()
+            .filter(|s| s.wall.map(WallEnd::wall) == Some(wall))
+            .collect();
+        let tol = own.iter().fold(0.0, |t, s| max2(t, s.tol));
+        let sides = wall_sides(kernel, b, wall)?.ok_or_else(unproved)?;
+        let (origin, x_axis, y_axis) = sides_plane(&sides, tol)?.ok_or_else(unproved)?;
+        let mut held = PlaneWall {
+            face: wall,
+            sides,
+            origin,
+            x_axis,
+            y_axis,
+        };
+        let mut reach: Vec<Point3> = Vec::new();
+        for s in &own {
+            if s.wall != Some(WallEnd::Rail(wall)) {
+                continue;
+            }
+            // the rail's old end (a corner of the wall) and its new one
+            let (corner, new_end) = if held.corner(s.from, s.tol)?.is_some() {
+                (s.from, s.to)
+            } else {
+                (s.to, s.from)
+            };
+            let (rail, at_start) = held
+                .rail_through(corner, new_end, s.tol)?
+                .ok_or_else(unproved)?;
+            // the wall's side that ends it there: before the rail where the rail starts at
+            // the corner, after it where it ends there
+            let end = if at_start {
+                held.before(rail)
+            } else {
+                held.after(rail)
+            };
+            let far = held.far_end(end, corner, s.tol)?.ok_or_else(unproved)?;
+            // what ends the wall between the kept rail's end and the moved rail's new end
+            let across = segments
+                .iter()
+                .find(|c| {
+                    c.joins(far, new_end)
+                        && (c.wall == Some(WallEnd::Section(wall))
+                            || (c.bridge.is_none() && held.off(c.from) <= c.tol.max(tol)))
+                })
+                .ok_or_else(unproved)?;
+            let mut ending = match &across.bridge {
+                Some(bridge) => {
+                    reach.extend(bridge.control_polygon()?.0);
+                    bridge.clone()
+                }
+                None => BSplineCurve::create_line_segment(3, across.from, across.to)?,
+            };
+            // run the way the loop runs: into the rail's start, or out of its end
+            let runs_in = at_start;
+            let starts_far = ending
+                .evaluate_point(ending.natural_interval().min())?
+                .distance(far)
+                <= across.tol;
+            if starts_far != runs_in {
+                ending = reversed(Some(ending))?.ok_or_else(|| null("an end without curve"))?;
+            }
+            let mut stretch = if at_start {
+                BSplineCurve::create_line_segment(3, new_end, corner)?
+            } else {
+                BSplineCurve::create_line_segment(3, corner, new_end)?
+            };
+            let side = held
+                .sides
+                .get_mut(rail)
+                .ok_or_else(|| null("a wall's rail"))?;
+            side.join_with(kernel, !at_start, &mut stretch, at_start, Some(s.tol))?;
+            *held
+                .sides
+                .get_mut(end)
+                .ok_or_else(|| null("a wall's end"))? = ending;
+        }
+        // a section cut along a wall's own straight end takes that end's place
+        for s in &own {
+            let (Some(WallEnd::Section(_)), Some(bridge)) = (s.wall, &s.bridge) else {
+                continue;
+            };
+            for side in &mut held.sides {
+                let ivl = side.natural_interval();
+                let (p, q) = (
+                    side.evaluate_point(ivl.min())?,
+                    side.evaluate_point(ivl.max())?,
+                );
+                if !crate::topology::brep::trim_extend::is_straight(
+                    &Curve::from(side.clone()),
+                    s.tol,
+                )? {
+                    continue;
+                }
+                if p.distance(s.from) <= s.tol && q.distance(s.to) <= s.tol {
+                    *side = bridge.clone();
+                    reach.extend(bridge.control_polygon()?.0);
+                } else if p.distance(s.to) <= s.tol && q.distance(s.from) <= s.tol {
+                    *side = reversed(Some(bridge.clone()))?
+                        .ok_or_else(|| null("a bridge without curve"))?;
+                    reach.extend(bridge.control_polygon()?.0);
+                }
+            }
+        }
+        // the loop closes: each side ends where the next starts
+        for (side, next) in held.sides.iter().zip(held.sides.iter().cycle().skip(1)) {
+            let end = side.evaluate_point(side.natural_interval().max())?;
+            let start = next.evaluate_point(next.natural_interval().min())?;
+            if end.distance(start) > tol {
+                return Err(unproved());
+            }
+        }
+        let plane = held.plane_over(&reach)?;
+        let mut gone_eus: BTreeSet<EdgeuseId> = BTreeSet::new();
+        for e in face4::edges(b, wall, None, false, None)? {
+            gone_eus.extend(edge::edgeuses(b, e, None, None)?);
+        }
+        let body = notifications.result_brep;
+        let mut stores = NotificationStores {
+            records: &mut *notifications.records,
+            attributes: &mut *notifications.attributes,
+            key_of: notifications.result_key_of,
+        };
+        NotifyState::from_kernel_stores(&mut stores).with_kernel_env(kernel, |kernel, env| {
+            delete_face_with_body_identity(
+                kernel,
+                b,
+                env,
+                wall,
+                DeleteFaceOptions {
+                    delete_edges_vertices: true,
+                    do_region_nesting: true,
+                    region_to_keep: None,
+                },
+                body,
+            )
+        })?;
+        let curves = held.sides.into_iter().map(Curve::from).collect();
+        Ok((plane, curves, gone_eus))
     }
 
     /// `CloseLoopGap`'s closed edge (fork ccbf77a): when the edge's other vertex is at
@@ -1803,6 +2205,239 @@ fn chord_on_surface(
     Ok(bound.is_some_and(|g| g <= tol))
 }
 
+/// A step wall that lies on a plane: its face, the sides of its one loop in the loop's order,
+/// each run the way the loop runs ([`wall_sides`]), and its plane ([`sides_plane`]).
+struct PlaneWall {
+    face: FaceId,
+    sides: Vec<BSplineCurve>,
+    origin: Point3,
+    x_axis: Vec3,
+    y_axis: Vec3,
+}
+
+impl PlaneWall {
+    /// The distance of `p` from the wall's plane.
+    fn off(&self, p: Point3) -> f64 {
+        (p - self.origin).dot(self.x_axis.cross(self.y_axis)).abs()
+    }
+
+    /// The side before side `i` round the loop.
+    fn before(&self, i: usize) -> usize {
+        match i.checked_sub(1) {
+            Some(before) => before,
+            None => self.sides.len().saturating_sub(1),
+        }
+    }
+
+    /// The side after side `i` round the loop.
+    fn after(&self, i: usize) -> usize {
+        let next = i.saturating_add(1);
+        if next < self.sides.len() {
+            next
+        } else {
+            0
+        }
+    }
+
+    /// The side that starts within `tol` of `p`, if any: `p` is then a corner of the wall,
+    /// where that side starts and the one before it ends.
+    fn corner(&self, p: Point3, tol: f64) -> Result<Option<usize>> {
+        for (i, side) in self.sides.iter().enumerate() {
+            if side
+                .evaluate_point(side.natural_interval().min())?
+                .distance(p)
+                <= tol
+            {
+                return Ok(Some(i));
+            }
+        }
+        Ok(None)
+    }
+
+    /// The straight side with an end at the corner `corner` whose line `beyond` lies on,
+    /// within `tol`, past that end (the side run straight on reaches `beyond`), and whether
+    /// that end is the side's start. `None` where `corner` is no corner, or neither side
+    /// there is such a one.
+    fn rail_through(
+        &self,
+        corner: Point3,
+        beyond: Point3,
+        tol: f64,
+    ) -> Result<Option<(usize, bool)>> {
+        let Some(starts) = self.corner(corner, tol)? else {
+            return Ok(None);
+        };
+        for (i, at_start) in [(starts, true), (self.before(starts), false)] {
+            let Some(side) = self.sides.get(i) else {
+                continue;
+            };
+            if !crate::topology::brep::trim_extend::is_straight(&Curve::from(side.clone()), tol)? {
+                continue;
+            }
+            let ivl = side.natural_interval();
+            let (near, far) = if at_start {
+                (ivl.min(), ivl.max())
+            } else {
+                (ivl.max(), ivl.min())
+            };
+            let (p, q) = (side.evaluate_point(near)?, side.evaluate_point(far)?);
+            let along = p - q;
+            let length = along.length();
+            if length <= tol {
+                continue;
+            }
+            let out = beyond - p;
+            // on the side's line, and past its end at the corner
+            let lateral = out.cross(along).length() / length;
+            if lateral <= tol && out.dot(along) > 0.0 {
+                return Ok(Some((i, at_start)));
+            }
+        }
+        Ok(None)
+    }
+
+    /// The end of side `i` away from `corner`, where one of its ends is within `tol` of it.
+    fn far_end(&self, i: usize, corner: Point3, tol: f64) -> Result<Option<Point3>> {
+        let Some(side) = self.sides.get(i) else {
+            return Ok(None);
+        };
+        let ivl = side.natural_interval();
+        let (p, q) = (
+            side.evaluate_point(ivl.min())?,
+            side.evaluate_point(ivl.max())?,
+        );
+        Ok(if p.distance(corner) <= tol {
+            Some(q)
+        } else if q.distance(corner) <= tol {
+            Some(p)
+        } else {
+            None
+        })
+    }
+
+    /// The wall's plane over the control points of its sides and the points `more`
+    /// ([`plane_reaching`]).
+    fn plane_over(&self, more: &[Point3]) -> Result<Plane> {
+        let mut boundary: Vec<Point3> = more.to_vec();
+        for side in &self.sides {
+            boundary.extend(side.control_polygon()?.0);
+        }
+        plane_reaching(self.origin, self.x_axis, self.y_axis, &boundary)
+    }
+}
+
+/// The plane through `origin` along the unit axes `x_axis` and `y_axis` over the points
+/// `boundary`, reaching past them by their own size, as a face's replaced plane does.
+///
+/// # Errors
+///
+/// Those of the plane's NURBS form.
+fn plane_reaching(
+    origin: Point3,
+    x_axis: Vec3,
+    y_axis: Vec3,
+    boundary: &[Point3],
+) -> Result<Plane> {
+    let (mut u_min, mut u_max, mut v_min, mut v_max) = (0.0_f64, 0.0_f64, 0.0_f64, 0.0_f64);
+    for &p in boundary {
+        let (u, v) = ((p - origin).dot(x_axis), (p - origin).dot(y_axis));
+        u_min = u_min.min(u);
+        u_max = u_max.max(u);
+        v_min = v_min.min(v);
+        v_max = v_max.max(v);
+    }
+    let margin = max2(u_max - u_min, v_max - v_min);
+    let domain = Extent2d::from_points(
+        Point2::new(u_min - margin, v_min - margin),
+        Point2::new(u_max + margin, v_max + margin),
+    );
+    let mut plane = Plane::new(origin, x_axis, y_axis, Vec2::new(1.0, 1.0), &domain);
+    plane.make_nurb()?;
+    Ok(plane)
+}
+
+/// The sides of face `wall`'s one loop, in the loop's order and each run the way the loop
+/// runs: its edges' trimmed B-spline curves. `None` for a face with no loop or more than
+/// one, or an edge without a B-spline curve.
+///
+/// # Errors
+///
+/// Those of the topology queries, the trimmed curves and the reversals.
+fn wall_sides(kernel: &Kernel, b: &mut Brep, wall: FaceId) -> Result<Option<Vec<BSplineCurve>>> {
+    let Some(fu) = face2::upward_faceuse(b, wall)? else {
+        return Ok(None);
+    };
+    let [lu] = b.faceuse(fu)?.loopuses[..] else {
+        return Ok(None);
+    };
+    let mut sides = Vec::new();
+    for u in eu::loopuse_edgeuses(b, lu)? {
+        let Some(e) = eu::edge(b, u)? else {
+            return Ok(None);
+        };
+        let Some(trimmed) = edge::create_trimmed_nurbs_curve(kernel, b, e)? else {
+            return Ok(None);
+        };
+        let CurveKind::BSpline(curve) = trimmed.kind() else {
+            return Ok(None);
+        };
+        let curve = if eu::orientation(b, u)? == OrientType::Same {
+            curve.clone()
+        } else {
+            let Some(back) = reversed(Some(curve.clone()))? else {
+                return Ok(None);
+            };
+            back
+        };
+        sides.push(curve);
+    }
+    Ok(Some(sides))
+}
+
+/// The plane of a loop of `sides` (each run the way the loop runs): the first side's start,
+/// and two unit axes whose cross product is the loop's Newell normal, the first along the
+/// first side's chord. `None` where the corners span no plane (twice their area no more than
+/// `tol` times their perimeter) or a control point of a side lies farther than `tol` from
+/// it. Within `tol`, every side lies within `tol` of the plane (the convex hull property),
+/// and so does a surface ruled between two of them: a point between two points within `tol`
+/// of a plane is within `tol` of it.
+///
+/// # Errors
+///
+/// Those of the evaluations and the control polygons.
+fn sides_plane(sides: &[BSplineCurve], tol: f64) -> Result<Option<(Point3, Vec3, Vec3)>> {
+    let mut corners = Vec::new();
+    for side in sides {
+        corners.push(side.evaluate_point(side.natural_interval().min())?);
+    }
+    let (Some(&origin), Some(&second)) = (corners.first(), corners.get(1)) else {
+        return Ok(None);
+    };
+    let mut normal = Vec3::ZERO;
+    let mut perimeter = 0.0;
+    for (&p, &q) in corners.iter().zip(corners.iter().cycle().skip(1)) {
+        normal += (p - origin).cross(q - origin);
+        perimeter += p.distance(q);
+    }
+    if normal.length() <= tol * perimeter {
+        return Ok(None);
+    }
+    let Ok(n) = normal.unitize() else {
+        return Ok(None);
+    };
+    for side in sides {
+        let (points, _) = side.control_polygon()?;
+        if points.iter().any(|&p| (p - origin).dot(n).abs() > tol) {
+            return Ok(None);
+        }
+    }
+    let along = second - origin;
+    let Ok(x_axis) = (along - n * along.dot(n)).unitize() else {
+        return Ok(None);
+    };
+    Ok(Some((origin, x_axis, n.cross(x_axis))))
+}
+
 /// Whether intersection error `e` is the typed empty result
 /// (`IntersectFailure::NoIntersection`: the surfaces were intersected and have no section),
 /// not a failure to intersect them.
@@ -1948,7 +2583,32 @@ struct GapSegment {
     vertex: Option<VertexId>,
     /// Whether `vertex` pinches an input face's outline ([`pinches_an_outline`]).
     pinched: bool,
+    /// The step wall the segment ends, and how ([`WallEnd`]).
+    wall: Option<WallEnd>,
 }
+
+/// How a segment of `close_loop_gap` ends a step wall (solidcraft#23043).
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum WallEnd {
+    /// The segment is the section of its face by the wall's plane: the wall ends on it
+    /// ([`OffsetExecutive::step_wall_section_bridge`]).
+    Section(FaceId),
+    /// The segment runs the wall's rail straight on to the vertex
+    /// ([`OffsetExecutive::step_wall_of_rail`]).
+    Rail(FaceId),
+}
+
+impl WallEnd {
+    const fn wall(self) -> FaceId {
+        match self {
+            Self::Section(w) | Self::Rail(w) => w,
+        }
+    }
+}
+
+/// What `close_loop_gap` added to a face's loop: the segment's ends as the loop runs, its
+/// curve where it is no straight segment, and the step wall it ends, if any.
+type Bridged = (Point3, Point3, Option<BSplineCurve>, Option<WallEnd>);
 
 /// A polygon of [`OffsetExecutive::cap_vertex_gaps`]: its corners in order, each side's
 /// curve where it is a curved segment (`None`: straight), its tolerance, its original
@@ -2447,22 +3107,8 @@ impl OffsetExecutive {
             (second - origin).unitize()?
         };
         let y_axis = n.cross(x_axis);
-        let (mut u_min, mut u_max, mut v_min, mut v_max) = (0.0_f64, 0.0_f64, 0.0_f64, 0.0_f64);
-        for &p in &boundary {
-            let (u, v) = ((p - origin).dot(x_axis), (p - origin).dot(y_axis));
-            u_min = u_min.min(u);
-            u_max = u_max.max(u);
-            v_min = v_min.min(v);
-            v_max = v_max.max(v);
-        }
-        // the plane reaches past the polygon by its own size, as a face's replaced plane does
-        let margin = max2(u_max - u_min, v_max - v_min);
-        let domain = Extent2d::from_points(
-            Point2::new(u_min - margin, v_min - margin),
-            Point2::new(u_max + margin, v_max + margin),
-        );
-        let mut plane = Plane::new(origin, x_axis, y_axis, Vec2::new(1.0, 1.0), &domain);
-        plane.make_nurb()?;
+        // the plane reaches past the polygon by its own size
+        let plane = plane_reaching(origin, x_axis, y_axis, &boundary)?;
         let mut curves = Vec::new();
         for (k, (&p, &q)) in sides().enumerate() {
             curves.push(Curve::from(match curved.get(k) {

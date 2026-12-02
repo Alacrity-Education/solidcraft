@@ -842,6 +842,97 @@ fn near_parallel_cones(
     horizon(apart).map(|h| (PlanePair::Apart, h))
 }
 
+/// Whether the plane `plane` and the cylinder or sphere `q` have no common point near `p`,
+/// farther apart than `tolerance` there (solidcraft#23043: a round moved in off a plane it
+/// was tangent to): everywhere, or within a ball about `p` ([`Clear`]); `None` where it is
+/// not shown (or `q` is a cone, whose radius is not one number). Two surfaces with no common point share none
+/// with a third, so no three surfaces of a corner meet where two of them are so apart, and
+/// the edges' meetings stand.
+///
+/// A sphere about `c`: the plane is `|ν·(c − o)| / |ν|` from `c`, apart where that exceeds
+/// `|r| + tolerance`. A cylinder (origin `c`, axis `a`): for a point `x` of the plane,
+/// `ν·(x − c) = h = ν·(o − c)`, and with `v = x − c`, `P v = v − a (a·v)` (whose length
+/// [`along_line`] takes as the distance from the axis), `ν·P v = h − (ν·a)(a·v)`, so
+/// `|P v| ≥ (|h| − |ν·a| |a| |v|) / |ν|`. Within `D` of `p`, `|v| ≤ |p − c| + D`: the plane
+/// stays farther than `tolerance` outside the cylinder where
+/// `(|h| − |ν·a| |a| (|p − c| + D)) / |ν| > |r| + tolerance`: everywhere where `ν·a` is zero
+/// exactly (an axis along the plane), else within the largest such `D`, where that is
+/// positive. Every quantity is enclosed in rounded interval arithmetic and the bound taken
+/// on the unfavourable ends.
+///
+/// Within a ball it is taken only for an axis within `tangent_sine` of lying along the plane
+/// (`|ν·a| ≤ tangent_sine |ν| |a|`, as two planes within it are parallel, [`plane_pair`]):
+/// an axis a few roundings off the plane. A cylinder that really leans (a hole through the
+/// plane at an angle) crosses the plane, and the three surfaces of its corner do meet, only
+/// farther from the old vertex than the ball reaches once the plane has moved; that corner
+/// is the certificates' to find, not this bound's to rule out.
+fn plane_clear_of_quadric(
+    plane: Tangent,
+    q: &Implicit,
+    tolerance: f64,
+    tangent_sine: f64,
+    p: Vec3,
+) -> Option<Clear> {
+    // above 0 (not a number is not)
+    let positive = |x: f64| x > 0.0;
+    let i = Ivl::from;
+    let enclosed = |x: Vec3| [i(x.x), i(x.y), i(x.z)];
+    let dot = |x: [Ivl; 3], y: [Ivl; 3]| x[0] * y[0] + x[1] * y[1] + x[2] * y[2];
+    let minus = |x: [Ivl; 3], y: [Ivl; 3]| [x[0] - y[0], x[1] - y[1], x[2] - y[2]];
+    let nu = enclosed(plane.raw);
+    let length = dot(nu, nu).sqrt();
+    if !positive(length.lo) {
+        return None;
+    }
+    let (centre, radius, axis) = match *q {
+        Implicit::Sphere { centre, radius } => (centre, radius, None),
+        Implicit::Cone {
+            origin,
+            axis,
+            radius,
+            tan_angle: 0.0,
+        } => (origin, radius, Some(axis)),
+        _ => return None,
+    };
+    let height = dot(nu, minus(enclosed(plane.point), enclosed(centre))).mig();
+    // what the plane's distance from the centre or the axis must exceed, scaled by `|ν|`
+    let needed = ((i(radius.abs()) + i(tolerance)) * length).hi;
+    let room = (i(height) - i(needed)).lo;
+    if !positive(room) {
+        return None;
+    }
+    let Some(axis) = axis else {
+        return Some(Clear::Everywhere);
+    };
+    // `ν·a` zero exactly: each product has a zero factor, so none rounds
+    let (n, a) = (plane.raw, axis);
+    if [n.x * a.x, n.y * a.y, n.z * a.z].iter().all(|t| *t == 0.0) {
+        return Some(Clear::Everywhere);
+    }
+    let axis = enclosed(axis);
+    // an axis farther than the tangency tolerance from the plane leans: not decided here
+    let along = dot(axis, axis).sqrt();
+    let leans = dot(nu, axis).mag() > (i(tangent_sine) * length * along).lo;
+    if leans {
+        return None;
+    }
+    // `|ν·a| |a|`: how fast the bound closes with the distance from the cylinder's origin
+    let lean = (i(dot(nu, axis).mag()) * along).hi;
+    let from = minus(enclosed(p), enclosed(centre));
+    let radius = (i(room) / i(lean) - dot(from, from).sqrt()).lo;
+    positive(radius).then_some(Clear::Within(Horizon { pivot: p, radius }))
+}
+
+/// Where a plane and a quadric are shown to have no common point
+/// ([`plane_clear_of_quadric`]).
+#[derive(Debug, Clone, Copy, PartialEq)]
+enum Clear {
+    /// At every point.
+    Everywhere,
+    /// Within the ball.
+    Within(Horizon),
+}
+
 /// The rounding of a unit normal and a height over it, relative to the distance of the
 /// point from the plane's point: the height's dot product (`gamma_4`), the difference
 /// (`gamma_1`), and each normal component within [`certified::unit_error`] of exact
@@ -1982,6 +2073,134 @@ fn quadric_net_piece(
     })
 }
 
+/// A ball that holds every common point of two quadrics, at least those within `within` of
+/// its centre ([`pair_cover`]): a meeting of the two in any section of their edge, if there
+/// is one, lies in it.
+#[derive(Debug, Clone, Copy, PartialEq)]
+struct Cover {
+    centre: Vec3,
+    radius: f64,
+    /// How far from the centre the ball is proved to hold the common points: everywhere
+    /// (`None`), or within this distance, which the face's extension must stay inside
+    /// ([`Horizon`]).
+    within: Option<f64>,
+}
+
+impl Cover {
+    /// A certified upper bound on the distance from the points `x` to any point of the ball.
+    fn from(&self, x: Dv) -> f64 {
+        let to = x.sub(Dv::constant(self.centre));
+        round_up(to.dot(to).v.sqrt().hi + self.radius)
+    }
+}
+
+/// The ball that holds the common points of the quadrics `a` and `b` (solidcraft#23043: a
+/// round moved in beside a round across it, whose old edge's normal sections near one end
+/// meet the new surfaces' curve nowhere, and at one section touch it, where no certificate
+/// decides): `None` where none is shown (any pair but two cylinders, or axes within the
+/// tangency tolerance of parallel).
+///
+/// Two cylinders whose axes are farther than `tangent_sine` from parallel. With unit axes
+/// `â₁`, `â₂`, `s = |â₁ × â₂|`, `c = â₁·â₂`, `n̂ = â₁ × â₂ / s`, and `X` the point of the
+/// first axis nearest the second, write a common point as `X + α â₁ + β b₁ + γ n̂`
+/// (`b₁ = n̂ × â₁`). Its distance from the first axis is `√(β² + γ²) ≤ r₁`. Its distance from
+/// the second is at least its part along `b₂ = n̂ × â₂` in the axes' plane,
+/// `|−α s + β c| ≤ r₂` (`â₁·b₂ = −s`, `b₁·b₂ = c`), so `|α| ≤ (r₂ + r₁ |c|) / s` and the
+/// point is within `R = √(((r₂ + r₁ |c|) / s)² + r₁²)` of `X`.
+///
+/// `rᵢ` bounds the distance of the surface's points from its axis line: the stored axis
+/// `a`, `|a|² = 1 + δ`, gives the surface `|v|² − (a·v)² = r²` ([`implicit::lies_on`]'s
+/// polynomial), on which that distance squared is `r² + δ (â·v)²`, at most
+/// `r² + |δ| M²` within `M` of the cylinder's origin. With `δ = 0` for both axes exactly
+/// ([`quadric::norm_defect`]) the ball holds every common point. Otherwise it is found with
+/// the radii taken within `2²⁰ R₀` of `X` (`R₀` the ball's radius at `δ = 0`), and holds the
+/// common points within that distance, where it is no larger than that distance.
+fn pair_cover(a: &Implicit, b: &Implicit, tangent_sine: f64) -> Option<Cover> {
+    let i = Ivl::from;
+    let enclosed = |x: Vec3| [i(x.x), i(x.y), i(x.z)];
+    let dot = |x: [Ivl; 3], y: [Ivl; 3]| x[0] * y[0] + x[1] * y[1] + x[2] * y[2];
+    let minus = |x: [Ivl; 3], y: [Ivl; 3]| [x[0] - y[0], x[1] - y[1], x[2] - y[2]];
+    let scaled = |x: [Ivl; 3], s: Ivl| [x[0] * s, x[1] * s, x[2] * s];
+    let (first, second) = match (*a, *b) {
+        (
+            Implicit::Cone {
+                origin: oa,
+                axis: aa,
+                radius: ra,
+                tan_angle: ta,
+            },
+            Implicit::Cone {
+                origin: ob,
+                axis: ab,
+                radius: rb,
+                tan_angle: tb,
+            },
+        ) if ta == 0.0 && tb == 0.0 => ((oa, aa, ra), (ob, ab, rb)),
+        _ => return None,
+    };
+    let ((o1, a1, r1), (o2, a2, r2)) = (first, second);
+    let (l1, l2) = (
+        dot(enclosed(a1), enclosed(a1)).sqrt(),
+        dot(enclosed(a2), enclosed(a2)).sqrt(),
+    );
+    if !(l1.lo > 0.0 && l2.lo > 0.0) {
+        return None;
+    }
+    let (u1, u2) = (
+        scaled(enclosed(a1), i(1.0) / l1),
+        scaled(enclosed(a2), i(1.0) / l2),
+    );
+    let c = dot(u1, u2);
+    let s2 = i(1.0) - c * c;
+    // the axes farther than the tangency tolerance from parallel
+    let apart = s2.lo > (tangent_sine * tangent_sine).max(EFF_ZERO);
+    if !apart {
+        return None;
+    }
+    let s = s2.sqrt();
+    // the point of the first axis nearest the second
+    let w = minus(enclosed(o2), enclosed(o1));
+    let along = (dot(w, u1) - dot(w, u2) * c) / s2;
+    let foot = [
+        i(o1.x) + u1[0] * along,
+        i(o1.y) + u1[1] * along,
+        i(o1.z) + u1[2] * along,
+    ];
+    let centre = Vec3::new(foot[0].mid(), foot[1].mid(), foot[2].mid());
+    // the centre's own enclosure, taken into the radius
+    let spread = minus(foot, enclosed(centre));
+    let spread = dot(spread, spread).sqrt().hi;
+    let ball = |r1: Ivl, r2: Ivl| -> f64 {
+        let alpha = (r2 + r1 * i(c.mag())) / s;
+        round_up((alpha * alpha + r1 * r1).sqrt().hi + spread)
+    };
+    let exact = ball(i(r1.abs()), i(r2.abs()));
+    if !exact.is_finite() {
+        return None;
+    }
+    let (d1, d2) = (quadric::norm_defect(a1)?, quadric::norm_defect(a2)?);
+    if d1.mag() == 0.0 && d2.mag() == 0.0 {
+        return Some(Cover {
+            centre,
+            radius: exact,
+            within: None,
+        });
+    }
+    // within `within` of the centre: the radii with the axes' rounding counted
+    let within = round_up(exact * 1_048_576.0);
+    let grown = |r: f64, defect: Ivl, origin: Vec3| -> Ivl {
+        let to = minus(enclosed(centre), enclosed(origin));
+        let far = i(within) + dot(to, to).sqrt();
+        (i(r) * i(r) + i(defect.mag()) * far * far).sqrt()
+    };
+    let radius = ball(grown(r1, d1, o1), grown(r2, d2, o2));
+    (radius.is_finite() && within.is_finite() && radius <= within).then_some(Cover {
+        centre,
+        radius,
+        within: Some(within),
+    })
+}
+
 /// Two quadrics met in every normal section of an edge piece, proved by the shared
 /// three-equation certificate. The midpoint's root only guides refinement; an unproved
 /// section stays unknown and is subdivided, never classified as apart.
@@ -2600,7 +2819,8 @@ struct StraightEdge {
 }
 
 /// The edges at `vertex` between the faces `f` and `g` (one use on each) whose curves are
-/// straight: every control point of the curve's Bézier pieces within the B-rep's
+/// straight: a line, taken between its two ends on the edge as its definition gives them,
+/// or a curve with every control point of its Bézier pieces within the B-rep's
 /// `tolerance` of the line through the first and the last ([`StraightEdge`]). The curve
 /// lies in its pieces' hulls, so within the largest of those distances, each raised by its
 /// point's error and the rounding of the cross product, of the line.
@@ -2640,6 +2860,26 @@ fn straight_edges_between(
         let between = matches!((this, across), (Some(x), Some(y))
             if (x == f && y == g) || (x == g && y == f));
         if !between {
+            continue;
+        }
+        // a line is its definition: its NURB form can run far past the edge (an unbounded
+        // line's control points lie at the ends of its whole domain), and pieces cut from
+        // that form carry the rounding of those far points, past a fine B-rep tolerance
+        if let Some(CurveKind::Line(line)) =
+            edge::curve(b, e)?.map(crate::curve::curve::Curve::kind)
+        {
+            let interval = edge::interval(b, e)?;
+            let (a, z) = (
+                line.evaluate_point(interval.min()),
+                line.evaluate_point(interval.max()),
+            );
+            // each end is `point + s vector`, rounded: within this of the line, and the
+            // distance from a line is largest at an end of a segment
+            let size = a.length() + z.length() + line.line_point().length();
+            let dev = round_up(certified::gamma(8) * size);
+            if certified::above((z - a).length(), 0.0) && dev <= tolerance {
+                found.push(StraightEdge { a, b: z, dev });
+            }
             continue;
         }
         let Some(pieces) = edge_pieces(b, e)? else {
@@ -2729,19 +2969,103 @@ fn line_meets_plane(
     }
 }
 
+/// Where the line of a kept straight edge ([`StraightEdge`]) meets the cylinder or sphere
+/// `q`, from the vertex `p` (solidcraft#23043: a round moved off the faces it was tangent
+/// to, beside a round that stays, whose own tangent edge with a kept face is such a line):
+/// the roots of the quadric's function along the line ([`along_line`], [`plan_of`]), as two
+/// planes' line is met ([`line_with_quadric`]).
+///
+/// The edge's curve lies within `dev` of the line. With `ρ` the distance from the cylinder's
+/// axis or the sphere's centre as [`along_line`] takes it (`|P v|`, `|v|`: each changes by at
+/// most the distance moved, `P = I − a aᵀ` having norm 1 for `|a|² ≤ 2`), a point `y` of
+/// the curve on the quadric has `ρ(y) = |r|`, and the line's point `x` nearest it has
+/// `|ρ(x) − |r|| ≤ dev`, so `|F(x)| = |ρ(x)² − r²| ≤ (2 |r| + dev) dev = η`. The constant
+/// term is widened by `±η`: the roots then enclose the parameter of `x` for every such `y`,
+/// no root there means the curve has no point on the quadric, and `y` is within `dev` of `x`,
+/// which the bound adds. Apart is decided past the tolerance and `dev`.
+///
+/// `None` where this closed form is not the pair's: a cone (its radius is not one number),
+/// or a line not certified across the quadric's rulings (`A` not apart from zero: a ruling
+/// of a cylinder about the same direction meets it nowhere or lies on it, which the
+/// surfaces' own constructions decide).
+fn straight_edge_meets_quadric(
+    p: Vec3,
+    line: StraightEdge,
+    q: &Implicit,
+    tolerance: f64,
+) -> Option<CornerMeeting> {
+    let (Implicit::Cone {
+        radius,
+        tan_angle: 0.0,
+        ..
+    }
+    | Implicit::Sphere { radius, .. }) = *q
+    else {
+        return None;
+    };
+    let pv = Dv::constant(p);
+    let a = Dv::constant(line.a);
+    let d = Dv::constant(line.b).sub(a);
+    let dd = d.dot(d);
+    if !dd.excludes_zero() {
+        return Some(CornerMeeting::Uncertified);
+    }
+    let u = d.scale(Di::constant(1.0) / dd.sqrt());
+    let x0 = a.add(u.scale(pv.sub(a).dot(u)));
+    let off = x0.sub(pv);
+    let trace = Trace {
+        x0,
+        foot2: off.dot(off),
+        u,
+    };
+    let along = along_line(q, &trace)?;
+    if !along.a.excludes_zero() {
+        return None;
+    }
+    let dev = Ivl::from(line.dev);
+    let eta = ((Ivl::from(2.0) * Ivl::from(radius.abs()) + dev) * dev).hi;
+    let slack = Di {
+        v: Ivl::new(-eta, eta),
+        d: Ivl::from(0.0),
+    };
+    let widened = AlongLine::new(
+        along.a,
+        along.b,
+        along.c + slack,
+        along.r0,
+        along.rd,
+        along.cone,
+    );
+    let plan = plan_of(&trace, &widened, q, round_up(tolerance + line.dev));
+    if plan == Plan::Apart {
+        return Some(CornerMeeting::Nowhere);
+    }
+    let upper = planned(&plan, &trace, &widened)
+        .and_then(|found| found.iter().map(|g| g.v.hi).reduce(f64::min))
+        .map(|upper| round_up(round_up(sqrt(upper.max(0.0))) + line.dev))
+        .filter(|upper| upper.is_finite());
+    Some(match upper {
+        Some(upper) => CornerMeeting::Within(upper),
+        None => CornerMeeting::Uncertified,
+    })
+}
+
 /// The corner of `three` surfaces at the vertex of `at`, faces `faces`, where two of them
-/// are kept (not `is_moved`) and share a straight edge there ([`straight_edges_between`])
-/// and the third's new surface is a plane: faces that keep their surfaces keep their edges,
-/// so the three new surfaces meet on that edge's line, where it crosses the plane
-/// ([`straight_edge_meets_plane`]), whether the two kept surfaces are one (a round drawn
-/// as two faces, split along a ruling: their meeting with the plane is no one point) or
-/// two that cross along the line. Each such edge is taken, the largest meeting kept;
-/// nowhere near where every line runs past the plane. A pair whose third's new surface is
-/// a quadric is left to the surfaces' classes' own constructions (a [`corner`]'s arms
-/// below: [`parallel_quadrics`], [`quadric::Radical`] or [`quadric::meet`]), which decide
-/// the same three surfaces' meeting without a plane's closed form. `None` means no kept
-/// pair shares a straight edge with a plane third: a different construction decides the
-/// corner. `Some(Uncertified)` means such an edge exists but its meeting is not certified.
+/// are kept (not `is_moved`) and share a straight edge there ([`straight_edges_between`]):
+/// faces that keep their surfaces keep their edges, so the three new surfaces meet on that
+/// edge's line, where it crosses the third's new surface: a plane
+/// ([`straight_edge_meets_plane`]), or a cylinder or sphere the line runs across
+/// ([`straight_edge_meets_quadric`]), whether the two kept surfaces are one (a round drawn
+/// as two faces, split along a ruling: their meeting with the third is no one point) or
+/// two that cross or touch along the line (a round and the face it is tangent to: the three
+/// equations' Jacobian is singular all along the line, so no Newton-type certificate proves
+/// that meeting). Each such edge is taken, the largest meeting kept; nowhere near where
+/// every line runs past the third. A pair whose third's new surface is a cone, or a quadric
+/// the line runs along, is left to the surfaces' classes' own constructions (a [`corner`]'s
+/// arms below: [`parallel_quadrics`], [`quadric::Radical`] or [`quadric::meet`]). `None`
+/// means no kept pair shares a straight edge with such a third: a different construction
+/// decides the corner. `Some(Uncertified)` means such an edge exists but its meeting is not
+/// certified.
 ///
 /// # Errors
 ///
@@ -2775,15 +3099,22 @@ fn kept_straight_edge_corner(
         if lines.is_empty() {
             continue;
         }
-        // the third's new surface is not a plane: this closed form is the plane's; a
-        // quadric third is decided by the surfaces' classes' own constructions (`corner`),
-        // where this pair's straight edge does not take it
-        let Exact::Plane(plane) = *z else {
-            continue;
-        };
         for line in lines {
+            // a third this pair's straight edge does not take (a cone, a quadric the line
+            // runs along, a net) is decided by the surfaces' classes' own constructions
+            // (`corner`)
+            let meeting = match z {
+                Exact::Plane(plane) => {
+                    Some(straight_edge_meets_plane(p, line, *plane, at.tangent_sine))
+                }
+                Exact::Quadric(q) => straight_edge_meets_quadric(p, line, q, at.tolerance),
+                Exact::Net(_) | Exact::Torus(_) => None,
+            };
+            let Some(meeting) = meeting else {
+                continue;
+            };
             any = true;
-            match straight_edge_meets_plane(p, line, plane, at.tangent_sine) {
+            match meeting {
                 CornerMeeting::Within(r) => reach = Some(reach.map_or(r, |m| m.max(r))),
                 CornerMeeting::Nowhere => {}
                 CornerMeeting::Uncertified => return Ok(Some(CornerMeeting::Uncertified)),
@@ -2863,7 +3194,14 @@ fn kept_straight_edge_corner(
 /// certified by Krawczyk's operator ([`quadric::meet`]). Both cones' positive-radius
 /// sides are checked on the root box. Only a section Jacobian whose determinant excludes
 /// zero marks a crossing. An unproved meeting, including an unresolved tangent or
-/// separated pair, remains unknown and is subdivided or refused, never marked apart.
+/// separated pair, remains unknown and is subdivided, never marked apart. An edge left
+/// with an unproved piece is refused, but for two cylinders whose axes are not parallel
+/// with a meeting proved on some piece: every common point of the two lies in one ball
+/// ([`pair_cover`]), so an unproved section's meeting, if it has one, is in that ball, and
+/// the piece is bounded by its distance from the ball's farthest point (a round moved in
+/// beside a round across it: the old edge's normal sections near its end at the faces the
+/// round left meet the two cylinders' new curve nowhere, and one of them touches it, where
+/// nothing certifies either).
 ///
 /// The move is the largest distance of an edge point from a moved surface beside it,
 /// bounded the same way (a plane's on control points, a quadric's by the mean-value form of
@@ -2875,6 +3213,9 @@ fn kept_straight_edge_corner(
 /// meetings. Every pair is taken, so the reach bounds the split points from above. Three
 /// planes meet at [`corner_of`]; two planes and a quadric where the planes' line meets it
 /// ([`corner_with_quadric`]); where they meet in no one point, the edges' meetings stand.
+/// A plane and a cylinder or sphere with no common point near the vertex
+/// ([`plane_clear_of_quadric`]: a round moved in off the plane it was tangent to) share
+/// none with a third surface, and the edges' meetings stand.
 /// A plane and two cylinders on one axis direction, or a cone and a cylinder on one axis
 /// line, meet where the line of the plane and their radical plane meets the (first)
 /// cylinder ([`quadric::Radical`], [`line_with_quadric`]); any
@@ -2883,9 +3224,12 @@ fn kept_straight_edge_corner(
 /// ([`parallel_quadrics`]) meet in no one point, and the edges' meetings stand; so do three
 /// quadrics every two of which are parallel. Where two
 /// quadrics are kept and share a straight edge at the vertex (a round drawn as two faces split along a ruling, or two surfaces
-/// crossing along a line), and the third's new surface a plane: faces that keep their
-/// surfaces keep their edges, so the three meet where that edge's line crosses the plane
-/// ([`kept_straight_edge_corner`]); a quadric third is decided by the constructions above
+/// crossing along a line), or a plane and a quadric are kept and share one (a round and
+/// the face it is tangent to), and the third's new surface a plane, or a cylinder or sphere
+/// that line runs across: faces that keep their
+/// surfaces keep their edges, so the three meet where that edge's line crosses the third
+/// ([`kept_straight_edge_corner`]); a cone third, or a quadric the line runs along, is
+/// decided by the constructions above
 /// (the quadrics' parallel, radical plane or certificate arms), not by that closed form. A
 /// surface at the vertex moved adds its distance from the
 /// vertex to the move.
@@ -3300,7 +3644,45 @@ pub fn local_extension_reach(
                             } else {
                                 let piece =
                                     |over, mid, dt| quadric_pair_piece(k, over, mid, dt, a, c);
-                                match pieces(&piece, bounds, pair, surfaces.as_deref()) {
+                                let found = pieces(&piece, bounds, pair, surfaces.as_deref());
+                                // (solidcraft#23043) a section left unproved, on an edge
+                                // where another is proved: its meeting, if it has one, is
+                                // in the ball that holds the two cylinders' common points
+                                let found = match (found, pair_cover(a, c, tangent_sine)) {
+                                    (Err(err), Some(cover)) if reach_uncertified(&err) => {
+                                        let proved = std::cell::Cell::new(false);
+                                        let covered = |over: (Dv, Dv), mid: (Dv, Dv), dt: Ivl| {
+                                            Ok(match quadric_pair_piece(k, over, mid, dt, a, c)? {
+                                                PieceBound::Unknown => PieceBound::Value {
+                                                    upper: cover.from(over.0),
+                                                    lower: 0.0,
+                                                    crosses: false,
+                                                },
+                                                bound => {
+                                                    proved.set(true);
+                                                    bound
+                                                }
+                                            })
+                                        };
+                                        // not recorded: the second face proves it again
+                                        match pieces(&covered, bounds, pair, None) {
+                                            Ok(bound) if proved.get() => {
+                                                // the extension must stay where the
+                                                // ball holds the common points
+                                                horizons.extend(cover.within.map(|radius| {
+                                                    Horizon {
+                                                        pivot: cover.centre,
+                                                        radius,
+                                                    }
+                                                }));
+                                                Ok(bound)
+                                            }
+                                            _ => Err(err),
+                                        }
+                                    }
+                                    (found, _) => found,
+                                };
+                                match found {
                                     // (solidcraft#18252) a moved quadric that passes the
                                     // kept one beside it near an end of their edge: said so
                                     Err(err) if reach_uncertified(&err) => {
@@ -3605,15 +3987,16 @@ struct Corner {
 /// face's surface with every two others (three planes; two planes and a quadric or a net; a
 /// plane, a quadric and a net; a plane and two nets; two quadrics and a net, nowhere for
 /// one or parallel quadrics; a plane and two quadrics, on a kept
-/// straight edge where present and its third's new surface a plane, nowhere for parallel
-/// quadrics, on the radical plane of two
+/// straight edge where present and its third's new surface a plane or a cylinder or sphere
+/// across it, nowhere for parallel
+/// quadrics or a plane clear of one of them ([`plane_clear_of_quadric`]), on the radical plane of two
 /// cylinders on one axis direction or of a cone and a cylinder on one axis line
 /// ([`quadric::Radical`]), otherwise by [`quadric::meet`];
 /// three quadrics nowhere where every two are parallel;
 /// anything else, or a meeting with a net not proved, is `refuse`d), and each moved
 /// surface's distance from the vertex (a moved net's: the farthest meeting found on it
-/// there), are taken into `found`; the balls near-parallel quadrics' decisions hold in into
-/// `horizons`.
+/// there), are taken into `found`; the balls near-parallel quadrics' decisions, and a
+/// leaning plane's clearance, hold in into `horizons`.
 #[allow(clippy::too_many_arguments)] // the corner's context and its two outputs
 fn corner(
     k: &Kernel,
@@ -3758,6 +4141,29 @@ fn corner(
                             // every face)
                             (&[_], [_, _], Some(near)) | (&[], [_, _, _], Some(near)) => {
                                 horizons.extend(near);
+                                None
+                            }
+                            // a plane and a quadric with no common point (a round moved
+                            // off the plane it was tangent to) share none with the third:
+                            // the edges' meetings stand. Held everywhere by either quadric,
+                            // no ball is asked for; else within the first one's
+                            (&[plane], [a, c], _)
+                                if [a, c].iter().any(|q| {
+                                    let (tol, sine) = (at.tolerance, at.tangent_sine);
+                                    plane_clear_of_quadric(plane, q, tol, sine, p).is_some()
+                                }) =>
+                            {
+                                let (tol, sine) = (at.tolerance, at.tangent_sine);
+                                let clear: Vec<Clear> = [a, c]
+                                    .iter()
+                                    .filter_map(|q| plane_clear_of_quadric(plane, q, tol, sine, p))
+                                    .collect();
+                                if !clear.contains(&Clear::Everywhere) {
+                                    horizons.extend(clear.iter().find_map(|c| match c {
+                                        Clear::Within(ball) => Some(*ball),
+                                        Clear::Everywhere => None,
+                                    }));
+                                }
                                 None
                             }
                             (&[plane], [a, c], _) => {
@@ -4082,6 +4488,151 @@ mod tests {
     }
 
     /// The box's face whose plane has unit normal `n` (outward), with its upward face use.
+    /// The cylinder of a round moved in 2 (r 26 about the line y = -2, z = 12 along x) and
+    /// the planes it left: the top z = 40 is 28 from its axis, 2 clear of it everywhere (the
+    /// axis lies along the plane); the cylinder r 28 touches the plane and is not clear, nor
+    /// is one 1e-4 short of it at a tolerance of 1e-3. With the axis leaning sin e = 1e-3
+    /// towards the plane the two meet where the axis has risen 28 - 26 cos e, more than
+    /// 2 / sin e = 2000 along it, so the ball about a point 28 from the cylinder's origin
+    /// reaches no farther than 2000 from that origin, and nearly that far.
+    #[test]
+    fn a_plane_a_round_moved_off_is_clear_of_its_cylinder() {
+        let top = Tangent {
+            point: Vec3::new(0.0, 0.0, 40.0),
+            normal: Vec3::new(0.0, 0.0, 1.0),
+            raw: Vec3::new(0.0, 0.0, 1.0),
+        };
+        let round = |radius: f64, axis: Vec3| Implicit::Cone {
+            origin: Vec3::new(0.0, -2.0, 12.0),
+            axis,
+            radius,
+            tan_angle: 0.0,
+        };
+        let along = Vec3::new(1.0, 0.0, 0.0);
+        let p = Vec3::new(0.0, -2.0, 40.0);
+        assert_eq!(
+            plane_clear_of_quadric(top, &round(26.0, along), 1e-3, 1e-2, p),
+            Some(Clear::Everywhere)
+        );
+        assert_eq!(
+            plane_clear_of_quadric(top, &round(28.0, along), 1e-3, 1e-2, p),
+            None
+        );
+        assert_eq!(
+            plane_clear_of_quadric(top, &round(27.9999, along), 1e-3, 1e-2, p),
+            None
+        );
+        let sine = 1e-3_f64;
+        let leaning = Vec3::new((1.0 - sine * sine).sqrt(), 0.0, sine);
+        let Some(Clear::Within(ball)) =
+            plane_clear_of_quadric(top, &round(26.0, leaning), 1e-3, 1e-2, p)
+        else {
+            panic!("a leaning cylinder is clear near the point");
+        };
+        assert_eq!(ball.pivot, p);
+        // a real lean, 7 in 25, is not this bound's: the plane crosses that cylinder
+        let crossing = Vec3::new(0.96, 0.0, 0.28);
+        assert_eq!(
+            plane_clear_of_quadric(top, &round(26.0, crossing), 1e-3, 1e-2, p),
+            None
+        );
+        assert!(ball.radius + 28.0 < 2.0 / sine, "{}", ball.radius);
+        assert!(ball.radius + 28.0 > 0.99 * 2.0 / sine, "{}", ball.radius);
+        // a sphere r 26 about a point 28 under the plane
+        let ball = Implicit::Sphere {
+            centre: Vec3::new(0.0, -2.0, 12.0),
+            radius: 26.0,
+        };
+        assert_eq!(
+            plane_clear_of_quadric(top, &ball, 1e-3, 1e-2, p),
+            Some(Clear::Everywhere)
+        );
+    }
+
+    /// The tangent line of a kept round with the side it runs into, x = 50, z = 12, and the
+    /// cylinder of the round across it moved in 2 (r 26 about y = -2, z = 12): they meet at
+    /// y = -2 - 26 = -28, 2 from the old corner (50, -30, 12). The kept round's tangent line
+    /// with the top, x = 22, z = 40, passes 2 over that cylinder: nowhere. A line along the
+    /// cylinder's own axis direction is not this closed form's.
+    #[test]
+    fn a_kept_tangent_line_meets_a_moved_cylinder_in_closed_form() {
+        let moved = Implicit::Cone {
+            origin: Vec3::new(0.0, -2.0, 12.0),
+            axis: Vec3::new(1.0, 0.0, 0.0),
+            radius: 26.0,
+            tan_angle: 0.0,
+        };
+        let line = |a: [f64; 3], b: [f64; 3]| StraightEdge {
+            a: Vec3::new(a[0], a[1], a[2]),
+            b: Vec3::new(b[0], b[1], b[2]),
+            dev: 0.0,
+        };
+        let corner = Vec3::new(50.0, -30.0, 12.0);
+        let side = line([50.0, -30.0, 12.0], [50.0, 30.0, 12.0]);
+        let Some(CornerMeeting::Within(reach)) =
+            straight_edge_meets_quadric(corner, side, &moved, 1e-3)
+        else {
+            panic!("the line crosses the cylinder");
+        };
+        assert!((2.0..2.0 + 1e-9).contains(&reach), "{reach}");
+        // the curve within 1e-4 of the line: the bound grows by no more than that takes
+        let near = StraightEdge { dev: 1e-4, ..side };
+        let Some(CornerMeeting::Within(wider)) =
+            straight_edge_meets_quadric(corner, near, &moved, 1e-3)
+        else {
+            panic!("the line crosses the cylinder");
+        };
+        assert!(wider >= reach && wider < reach + 1e-3, "{wider}");
+        let top = line([22.0, -2.0, 40.0], [22.0, 2.0, 40.0]);
+        assert_eq!(
+            straight_edge_meets_quadric(Vec3::new(22.0, -2.0, 40.0), top, &moved, 1e-3),
+            Some(CornerMeeting::Nowhere)
+        );
+        let ruling = line([-22.0, -2.0, 40.0], [22.0, -2.0, 40.0]);
+        assert_eq!(
+            straight_edge_meets_quadric(Vec3::new(22.0, -2.0, 40.0), ruling, &moved, 1e-3),
+            None
+        );
+    }
+
+    /// Two cylinders across each other, r 26 about the line y = -2, z = 12 along x and r 28
+    /// about the line x = 22, z = 12 along y: the axes cross at (22, -2, 12), and a common
+    /// point `(22 + s, -2 - t, 12 + h)` has `t² + h² = 26²` and `s² + h² = 28²`, so it is
+    /// `√(s² + t² + h²) ≤ √(26² + 28²)` from there, with equality at h = 0: the ball's radius
+    /// is that, and no smaller ball about that point holds them. Parallel axes have no ball.
+    #[test]
+    fn two_cylinders_across_each_other_meet_within_one_ball() {
+        let first = Implicit::Cone {
+            origin: Vec3::new(0.0, -2.0, 12.0),
+            axis: Vec3::new(1.0, 0.0, 0.0),
+            radius: 26.0,
+            tan_angle: 0.0,
+        };
+        let second = Implicit::Cone {
+            origin: Vec3::new(22.0, 0.0, 12.0),
+            axis: Vec3::new(0.0, 1.0, 0.0),
+            radius: 28.0,
+            tan_angle: 0.0,
+        };
+        let cover = pair_cover(&first, &second, 1e-2).unwrap();
+        // the centre is the middle of its enclosure, whose size the radius takes in
+        let off = (cover.centre - Vec3::new(22.0, -2.0, 12.0)).length();
+        assert!(off < 1e-12, "{cover:?}");
+        let exact = (26.0_f64 * 26.0 + 28.0 * 28.0).sqrt();
+        assert!(
+            cover.radius >= exact + off && cover.radius < exact + 1e-9,
+            "{cover:?}"
+        );
+        assert_eq!(cover.within, None);
+        let parallel = Implicit::Cone {
+            origin: Vec3::new(0.0, 5.0, 12.0),
+            axis: Vec3::new(1.0, 0.0, 0.0),
+            radius: 28.0,
+            tan_angle: 0.0,
+        };
+        assert_eq!(pair_cover(&first, &parallel, 1e-2), None);
+    }
+
     fn box_face(brep: &Brep, n: Vec3) -> (FaceId, FaceuseId) {
         for f in bp1::faces(brep, None).unwrap() {
             let surface = brep.face(f).unwrap().surface.as_ref().unwrap();

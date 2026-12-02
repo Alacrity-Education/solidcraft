@@ -2660,6 +2660,205 @@ fn half_a_cylinders_side_moves_in_under_a_step() {
     moved_to(&b, &[[50.0, 0.0, 75.0]], -4.0, v, [5, 7, 4]);
 }
 
+/// A block 100 x 60 x 40 whose four top edges are rounded 28: the rounds' axes lie at
+/// z = 12, the top is left 44 x 4, and two rounds meet along a quarter ellipse from a corner
+/// of the top to a corner of the sides at z = 12.
+fn block_with_four_top_rounds() -> Body {
+    let b = make_box([-50.0, -30.0, 0.0], [100.0, 60.0, 40.0]).unwrap();
+    let edges = [
+        edge_at(&b, [-50.0, 0.0, 40.0]),
+        edge_at(&b, [0.0, -30.0, 40.0]),
+        edge_at(&b, [50.0, 0.0, 40.0]),
+        edge_at(&b, [0.0, 30.0, 40.0]),
+    ];
+    blend(&b, Blend::Round, &edges, &[28.0; 4], &[], Corners::Filled).unwrap();
+    b
+}
+
+/// The round along y = -30 of [`block_with_four_top_rounds`] moved in 2 (solidcraft#23043):
+/// its cylinder r 28 about the line y = -2, z = 12 becomes the cylinder r 26 about the same
+/// line, which reaches neither the top (z = 40, it stops at z = 38) nor the side (y = -30,
+/// it stops at y = -28). The round was tangent to both, so each gap is closed by the wall
+/// along the old tangent line's normals: the strip y = -2, 38 <= z <= 40 under the top's
+/// edge and the strip z = 12, -30 <= y <= -28 over the side's edge. The rounds beside it
+/// keep their cylinders r 28 about x = +-22, z = 12, and run on to the new one.
+///
+/// With h = z - 12 and s(h) = sqrt(28² - h²), the body's section at height h in (0, 28) was
+/// the rectangle |x| <= 22 + s, |y| <= 2 + s, so
+/// V0 = 100 60 12 + 4 (44 28 + 24 (pi/4) 28² + (2/3) 28³).
+/// The move takes away the points with y < -2, h > 0 and 26² < (y + 2)² + h² <= 28²: at
+/// height h a strip s(h) - sqrt(26² - h²) wide (s(h) wide above h = 26) and 2 (22 + s(h))
+/// long, so it takes
+/// 44 (pi/4)(28² - 26²) + 2 ((2/3) 28³ - I), I the integral over (0, 26) of
+/// sqrt((28² - h²)(26² - h²)).
+///
+/// Two walls more than the 10 faces; the new round ends at 4 new vertices, where its two
+/// straight edges meet the rounds beside it, (+-(22 + sqrt(108)), -2, 38) and
+/// (+-50, -28, 12): 16; the two edges under the walls, the walls' two arcs on the rounds
+/// beside the top and their two ends on the sides x = +-50: 26 edges.
+#[test]
+#[allow(clippy::disallowed_methods)] // closed-form oracle and face pick, not ops geometry
+fn a_round_moved_in_stops_short_of_the_faces_it_was_tangent_to() {
+    all_fixes();
+    let b = block_with_four_top_rounds();
+    let cube = 28.0_f64.powi(3) * 2.0 / 3.0;
+    let before = 72000.0 + 4.0 * (44.0 * 28.0 + 24.0 * PI / 4.0 * 784.0 + cube);
+    assert!(rel(volume(&b), before) < 1e-9, "{} vs {before}", volume(&b));
+    assert_eq!(b.counts().unwrap(), [10, 20, 12]);
+    let both = integral(0.0, 26.0, |h| ((784.0 - h * h) * (676.0 - h * h)).sqrt());
+    let taken = 44.0 * PI / 4.0 * (784.0 - 676.0) + 2.0 * (cube - both);
+    // on the round, 45 degrees round its axis
+    let on_round = 28.0 * det::sin(PI / 4.0);
+    let at = [0.0, -2.0 - on_round, 12.0 + on_round];
+    moved_to(&b, &[at], -2.0, before - taken, [12, 26, 16]);
+}
+
+/// [`a_round_moved_in_stops_short_of_the_faces_it_was_tangent_to`] on the body read back from
+/// its record, as an application holds it: its straight edges are then lines by definition,
+/// not B-splines, and its tolerance the record's. The round's tangent edge with the side
+/// beside it must still be taken as the line it is. Same volume and counts.
+#[test]
+#[allow(clippy::disallowed_methods)] // closed-form oracle and face pick, not ops geometry
+fn a_round_moved_in_on_a_body_read_from_its_record_stops_short_the_same() {
+    all_fixes();
+    let (record, _) = block_with_four_top_rounds().to_record().unwrap();
+    let (b, _) = Body::from_record(&record, true).unwrap();
+    let cube = 28.0_f64.powi(3) * 2.0 / 3.0;
+    let before = 72000.0 + 4.0 * (44.0 * 28.0 + 24.0 * PI / 4.0 * 784.0 + cube);
+    let both = integral(0.0, 26.0, |h| ((784.0 - h * h) * (676.0 - h * h)).sqrt());
+    let taken = 44.0 * PI / 4.0 * (784.0 - 676.0) + 2.0 * (cube - both);
+    let on_round = 28.0 * det::sin(PI / 4.0);
+    let at = [0.0, -2.0 - on_round, 12.0 + on_round];
+    moved_to(&b, &[at], -2.0, before - taken, [12, 26, 16]);
+}
+
+/// A block 80 x 50 x 30 with a corner at the origin, its top split along `axis` (0: by the
+/// plane x = 30, 1: by the plane y = 25).
+fn block_with_a_split_top(axis: usize) -> Body {
+    let b = make_box([0.0; 3], [80.0, 50.0, 30.0]).unwrap();
+    let plane = if axis == 0 {
+        ([30.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0])
+    } else {
+        ([0.0, 25.0, 0.0], [0.0, 0.0, 1.0], [1.0, 0.0, 0.0])
+    };
+    split_by_plane(&b, [10.0, 10.0, 30.0], plane)
+}
+
+/// One piece of a split top and the side the step between the pieces ends on, moved out 3
+/// together: the piece x > 30 rises to z = 33 and the side y = 50 goes to y = 53. The step
+/// x = 30 between the two pieces of the top now ends on the moved side, and both of its
+/// long edges (on the low piece and on the raised one) run on to y = 53: there is no curve
+/// of the side between their ends but the straight segment the step already has.
+/// V = 80 50 30 + 50 50 3 (the piece's slab) + 80 3 30 (the side's) + 50 3 3 (where both
+/// reach) = 135150. The split block has 7 faces, 15 edges, 10 vertices. The step adds a
+/// face, its upper edge and its two ends, and that edge's two vertices: 8, 18, 12. The
+/// kernel builds the step between the two edges as they stood, up to y = 50, and closes the
+/// stretch from there to y = 53 with a face of its own on the same plane (the vertex's cap,
+/// `cap_vertex_gaps`): one face more, its three other edges and two more vertices, 9, 21, 14.
+/// (Guards solidcraft#23043's own change: this built before it.)
+#[test]
+fn a_split_tops_piece_and_the_side_its_step_ends_on_move_out_together() {
+    all_fixes();
+    let b = block_with_a_split_top(0);
+    assert_eq!(b.counts().unwrap(), [7, 15, 10]);
+    let both = [[60.0, 25.0, 30.0], [40.0, 50.0, 15.0]];
+    moved_to(&b, &both, 3.0, 135_150.0, [9, 21, 14]);
+}
+
+/// The same with the top split along the other way: the piece y > 25 and the side x = 80,
+/// which the step y = 25 ends on. V = 120000 + 80 25 3 + 50 3 30 + 3 25 3 = 130725, with the
+/// same counts.
+#[test]
+fn a_split_tops_piece_and_the_end_side_of_its_step_move_out_together() {
+    all_fixes();
+    let b = block_with_a_split_top(1);
+    let both = [[40.0, 40.0, 30.0], [80.0, 10.0, 15.0]];
+    moved_to(&b, &both, 3.0, 130_725.0, [9, 21, 14]);
+}
+
+/// A block 100 x 60 x 40 with two blind holes of radius 4 whose mouths cross on its top: one
+/// upright about the line x = 5, y = 0, and one leaning 7 in 24 towards +x about the line
+/// through (1, 0, 10). The top moved up 5: both holes run on to the new top, and the corner
+/// the top shares with the two cylinders moves with it.
+///
+/// At height z the upright hole's section is the disc of radius 4 about x = 5 and the leaning
+/// one's the ellipse about x = 1 + (z - 10) 7/24 with half axes 4 (25/24) along x and 4 along
+/// y. Their centres are 4.75 apart at z = 40 and 6.21 at z = 45, less than 8, so the mouths
+/// cross all the way and the body keeps its faces, edges and vertices. The move adds, over
+/// 40 < z < 45, the top's 6000 less the two sections' union: pi 16 (1 + 25/24) less what
+/// they share, the integral over |y| < 4 of the overlap of the two chords, each
+/// `w = sqrt(16 - y²)` (the ellipse's `25 w / 24`) either side of its centre. The oracle is a
+/// quadrature in y and in z of an integrand with a corner, so it is held to 1e-6.
+/// (Guards solidcraft#23043's own change: this built before it.)
+#[test]
+#[allow(clippy::disallowed_methods)] // closed-form oracle and tool placement, not ops geometry
+fn a_top_shared_by_an_upright_and_a_leaning_hole_moves_up_with_both() {
+    all_fixes();
+    let block = make_box([-50.0, -30.0, 0.0], [100.0, 60.0, 40.0]).unwrap();
+    let upright = make_cylinder([5.0, 0.0, 10.0], 4.0, 60.0).unwrap();
+    let leaning = make_cylinder([0.0; 3], 4.0, 60.0).unwrap();
+    // turned about y so that its axis runs along (7/25, 0, 24/25), its base at (1, 0, 10)
+    let (c, s) = (0.96, 0.28);
+    leaning
+        .transform(&[
+            [c, 0.0, -s, 0.0],
+            [0.0, 1.0, 0.0, 0.0],
+            [s, 0.0, c, 0.0],
+            [1.0, 0.0, 10.0, 1.0],
+        ])
+        .unwrap();
+    let b = crate::boolean::boolean(block, upright, crate::BooleanOp::Subtract)
+        .unwrap()
+        .unwrap();
+    let b = crate::boolean::boolean(b, leaning, crate::BooleanOp::Subtract)
+        .unwrap()
+        .unwrap();
+    let (before, counts) = (volume(&b), b.counts().unwrap());
+    let o = order(&b);
+    offset_faces(&b, &o, &[through(&b, &o, [-40.0, 0.0, 40.0])], 5.0).unwrap();
+    let shared = |z: f64| {
+        let centre = 1.0 + (z - 10.0) * 7.0 / 24.0;
+        integral(-4.0, 4.0, |y| {
+            let w = (16.0 - y * y).max(0.0).sqrt();
+            let wide = w * 25.0 / 24.0;
+            ((5.0 + w).min(centre + wide) - (5.0 - w).max(centre - wide)).max(0.0)
+        })
+    };
+    let union = |z: f64| PI * 16.0 * (1.0 + 25.0 / 24.0) - shared(z);
+    let added = integral(40.0, 45.0, |z| 6000.0 - union(z));
+    let measured = volume(&b) - before;
+    assert!(rel(measured, added) < 1e-6, "{measured} vs {added}");
+    assert_eq!(b.counts().unwrap(), counts);
+    assert!(b.is_manifold_solid().unwrap());
+    b.check_solid().unwrap();
+    let report = b.check(crate::CheckLevel::All).unwrap();
+    assert_eq!(report.failures, 0, "{}", report.text);
+}
+
+/// A block 100 x 60 x 40 with the one top edge along y = -30 rounded 28, the round moved in
+/// 2: the cylinder r 26 about the round's axis y = -2, z = 12, the strip y = -2 under the
+/// top's edge and the strip z = 12 over the side's edge, each 2 wide and 100 long, ending
+/// square on the block's ends x = +-50. The move takes away a quarter of the ring between
+/// the two cylinders, 100 long: V = 240000 - (28² - (pi/4) 28²) 100 - (pi/4)(28² - 26²) 100.
+/// Two walls more than the 7 faces. The round's two tangent edges are now the walls' edges
+/// on the top and on the side; each wall adds its edge on the new round and its two ends on
+/// x = +-50 to the 15 edges, and that edge's two ends to the 10 vertices: 9 faces, 21 edges,
+/// 14 vertices.
+#[test]
+#[allow(clippy::disallowed_methods)] // closed-form oracle and face pick, not ops geometry
+fn a_round_with_square_ends_moved_in_stops_short_of_the_faces_it_was_tangent_to() {
+    all_fixes();
+    let b = make_box([-50.0, -30.0, 0.0], [100.0, 60.0, 40.0]).unwrap();
+    let edge = edge_at(&b, [0.0, -30.0, 40.0]);
+    blend(&b, Blend::Round, &[edge], &[28.0], &[], Corners::Filled).unwrap();
+    assert_eq!(b.counts().unwrap(), [7, 15, 10]);
+    let before = 240_000.0 - (784.0 - PI / 4.0 * 784.0) * 100.0;
+    let v = before - PI / 4.0 * (784.0 - 676.0) * 100.0;
+    let on_round = 28.0 * det::sin(PI / 4.0);
+    let at = [0.0, -2.0 - on_round, 12.0 + on_round];
+    moved_to(&b, &[at], -2.0, v, [9, 21, 14]);
+}
+
 /// A cylinder's side split along its rulings (a round stored as two halves, the half at
 /// x > 0 in two by the seam) moved out 4 whole: one cylinder r 54, V = 2916 pi 100, with
 /// the split's 5 faces, 9 edges (three arcs on each cap, three rulings), 6 vertices.

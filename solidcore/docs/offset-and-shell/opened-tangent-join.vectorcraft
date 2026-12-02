@@ -1,0 +1,4395 @@
+{
+  "format": "vectorcraft",
+  "version": 4,
+  "generator": "VectorCraft 0.25.1",
+  "pdfCompatible": true,
+  "pdf": {
+    "mime": "application/pdf",
+    "blob": [
+      0,
+      19588
+    ]
+  },
+  "document": {
+    "version": 3,
+    "title": "opened-tangent-join",
+    "units": "Points",
+    "rulers": "artboard",
+    "color_mode": "Rgb",
+    "artboards": [
+      {
+        "id": 1,
+        "name": "Artboard 1",
+        "rect": {
+          "x0": 0.0,
+          "y0": 0.0,
+          "x1": 1000.0,
+          "y1": 560.0
+        },
+        "show_center_mark": false,
+        "show_cross_hairs": false
+      }
+    ],
+    "layers": [
+      {
+        "id": 1,
+        "name": "Layer 1",
+        "kind": {
+          "type": "layer",
+          "color": {
+            "Preset": 0
+          },
+          "template": false,
+          "printable": true,
+          "children": [
+            {
+              "id": 2,
+              "appearance": {
+                "items": [
+                  {
+                    "kind": "fill",
+                    "paint": {
+                      "type": "solid",
+                      "color": {
+                        "model": "rgb",
+                        "r": 1.0,
+                        "g": 1.0,
+                        "b": 1.0
+                      }
+                    }
+                  },
+                  {
+                    "kind": "stroke",
+                    "paint": {
+                      "type": "none"
+                    },
+                    "width": 0.0
+                  }
+                ]
+              },
+              "kind": {
+                "type": "path",
+                "path": {
+                  "subpaths": [
+                    {
+                      "anchors": [
+                        {
+                          "p": [
+                            0.0,
+                            0.0
+                          ]
+                        },
+                        {
+                          "p": [
+                            1000.0,
+                            0.0
+                          ]
+                        },
+                        {
+                          "p": [
+                            1000.0,
+                            560.0
+                          ]
+                        },
+                        {
+                          "p": [
+                            0.0,
+                            560.0
+                          ]
+                        }
+                      ],
+                      "closed": true
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": 3,
+              "kind": {
+                "type": "text",
+                "kind": {
+                  "kind": "point"
+                },
+                "xf": [
+                  1.0,
+                  0.0,
+                  0.0,
+                  1.0,
+                  40.0,
+                  40.0
+                ],
+                "runs": [
+                  {
+                    "text": "Across the edge",
+                    "style": {
+                      "font_family": "Helvetica",
+                      "font_style": "Bold",
+                      "size": 20.0,
+                      "tracking": 0.0,
+                      "baseline_shift": 0.0,
+                      "h_scale": 100.0,
+                      "v_scale": 100.0,
+                      "rotation": 0.0,
+                      "fill": {
+                        "type": "solid",
+                        "color": {
+                          "model": "rgb",
+                          "r": 0.0,
+                          "g": 0.0,
+                          "b": 0.0
+                        }
+                      },
+                      "stroke": {
+                        "type": "none"
+                      },
+                      "stroke_width": 0.0,
+                      "underline": false,
+                      "strikethrough": false,
+                      "all_caps": false
+                    }
+                  }
+                ],
+                "para": {
+                  "justify": "Left",
+                  "justify_auto": true,
+                  "left_indent": 0.0,
+                  "right_indent": 0.0,
+                  "first_line_indent": 0.0,
+                  "space_before": 0.0,
+                  "space_after": 0.0,
+                  "hyphenate": false,
+                  "mojikumi": "lineEndHalf",
+                  "burasagari": "standard",
+                  "korean_line_break_anywhere": false
+                }
+              }
+            },
+            {
+              "id": 4,
+              "appearance": {
+                "items": [
+                  {
+                    "kind": "fill",
+                    "paint": {
+                      "type": "solid",
+                      "color": {
+                        "model": "rgb",
+                        "r": 0.9411765,
+                        "g": 0.9411765,
+                        "b": 0.9411765
+                      }
+                    }
+                  },
+                  {
+                    "kind": "stroke",
+                    "paint": {
+                      "type": "none"
+                    },
+                    "width": 0.0
+                  }
+                ]
+              },
+              "kind": {
+                "type": "path",
+                "path": {
+                  "subpaths": [
+                    {
+                      "anchors": [
+                        {
+                          "p": [
+                            50.0,
+                            252.0
+                          ]
+                        },
+                        {
+                          "p": [
+                            190.0,
+                            252.0
+                          ]
+                        },
+                        {
+                          "p": [
+                            190.0,
+                            288.0
+                          ],
+                          "out": [
+                            262.90158697766475,
+                            288.0
+                          ]
+                        },
+                        {
+                          "p": [
+                            322.0,
+                            420.0
+                          ],
+                          "in": [
+                            322.0,
+                            347.0984130223353
+                          ]
+                        },
+                        {
+                          "p": [
+                            358.0,
+                            420.0
+                          ]
+                        },
+                        {
+                          "p": [
+                            358.0,
+                            520.0
+                          ]
+                        },
+                        {
+                          "p": [
+                            50.0,
+                            520.0
+                          ]
+                        }
+                      ],
+                      "closed": true
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": 5,
+              "appearance": {
+                "items": [
+                  {
+                    "kind": "fill",
+                    "paint": {
+                      "type": "none"
+                    }
+                  },
+                  {
+                    "kind": "stroke",
+                    "paint": {
+                      "type": "solid",
+                      "color": {
+                        "model": "rgb",
+                        "r": 0.6,
+                        "g": 0.6,
+                        "b": 0.6
+                      }
+                    },
+                    "width": 1.5,
+                    "cap": "Round",
+                    "join": "Round",
+                    "dash": {
+                      "pattern": [
+                        6.0,
+                        4.0
+                      ],
+                      "offset": 0.0,
+                      "align_corners": false
+                    }
+                  }
+                ]
+              },
+              "kind": {
+                "type": "path",
+                "path": {
+                  "subpaths": [
+                    {
+                      "anchors": [
+                        {
+                          "p": [
+                            190.0,
+                            252.0
+                          ],
+                          "out": [
+                            282.7838379715733,
+                            252.0
+                          ]
+                        },
+                        {
+                          "p": [
+                            358.0,
+                            420.0
+                          ],
+                          "in": [
+                            358.0,
+                            327.2161620284267
+                          ]
+                        }
+                      ],
+                      "closed": false
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": 6,
+              "appearance": {
+                "items": [
+                  {
+                    "kind": "fill",
+                    "paint": {
+                      "type": "none"
+                    }
+                  },
+                  {
+                    "kind": "stroke",
+                    "paint": {
+                      "type": "solid",
+                      "color": {
+                        "model": "rgb",
+                        "r": 0.0,
+                        "g": 0.0,
+                        "b": 0.0
+                      }
+                    },
+                    "width": 1.5,
+                    "cap": "Round",
+                    "join": "Round"
+                  }
+                ]
+              },
+              "kind": {
+                "type": "path",
+                "path": {
+                  "subpaths": [
+                    {
+                      "anchors": [
+                        {
+                          "p": [
+                            50.0,
+                            252.0
+                          ]
+                        },
+                        {
+                          "p": [
+                            190.0,
+                            252.0
+                          ]
+                        }
+                      ],
+                      "closed": false
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": 7,
+              "appearance": {
+                "items": [
+                  {
+                    "kind": "fill",
+                    "paint": {
+                      "type": "none"
+                    }
+                  },
+                  {
+                    "kind": "stroke",
+                    "paint": {
+                      "type": "solid",
+                      "color": {
+                        "model": "rgb",
+                        "r": 0.0,
+                        "g": 0.0,
+                        "b": 0.0
+                      }
+                    },
+                    "width": 1.5,
+                    "cap": "Round",
+                    "join": "Round"
+                  }
+                ]
+              },
+              "kind": {
+                "type": "path",
+                "path": {
+                  "subpaths": [
+                    {
+                      "anchors": [
+                        {
+                          "p": [
+                            358.0,
+                            420.0
+                          ]
+                        },
+                        {
+                          "p": [
+                            358.0,
+                            520.0
+                          ]
+                        }
+                      ],
+                      "closed": false
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": 8,
+              "appearance": {
+                "items": [
+                  {
+                    "kind": "fill",
+                    "paint": {
+                      "type": "none"
+                    }
+                  },
+                  {
+                    "kind": "stroke",
+                    "paint": {
+                      "type": "solid",
+                      "color": {
+                        "model": "rgb",
+                        "r": 0.33333334,
+                        "g": 0.33333334,
+                        "b": 0.33333334
+                      }
+                    },
+                    "width": 1.5,
+                    "cap": "Round",
+                    "join": "Round"
+                  }
+                ]
+              },
+              "kind": {
+                "type": "path",
+                "path": {
+                  "subpaths": [
+                    {
+                      "anchors": [
+                        {
+                          "p": [
+                            190.0,
+                            288.0
+                          ],
+                          "out": [
+                            262.90158697766475,
+                            288.0
+                          ]
+                        },
+                        {
+                          "p": [
+                            322.0,
+                            420.0
+                          ],
+                          "in": [
+                            322.0,
+                            347.0984130223353
+                          ]
+                        }
+                      ],
+                      "closed": false
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": 9,
+              "appearance": {
+                "items": [
+                  {
+                    "kind": "fill",
+                    "paint": {
+                      "type": "none"
+                    }
+                  },
+                  {
+                    "kind": "stroke",
+                    "paint": {
+                      "type": "solid",
+                      "color": {
+                        "model": "rgb",
+                        "r": 0.6,
+                        "g": 0.6,
+                        "b": 0.6
+                      }
+                    },
+                    "width": 1.5,
+                    "cap": "Round",
+                    "join": "Round",
+                    "dash": {
+                      "pattern": [
+                        6.0,
+                        4.0
+                      ],
+                      "offset": 0.0,
+                      "align_corners": false
+                    }
+                  }
+                ]
+              },
+              "kind": {
+                "type": "path",
+                "path": {
+                  "subpaths": [
+                    {
+                      "anchors": [
+                        {
+                          "p": [
+                            190.0,
+                            252.0
+                          ]
+                        },
+                        {
+                          "p": [
+                            190.0,
+                            202.0
+                          ]
+                        }
+                      ],
+                      "closed": false
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": 10,
+              "appearance": {
+                "items": [
+                  {
+                    "kind": "fill",
+                    "paint": {
+                      "type": "none"
+                    }
+                  },
+                  {
+                    "kind": "stroke",
+                    "paint": {
+                      "type": "solid",
+                      "color": {
+                        "model": "rgb",
+                        "r": 0.6,
+                        "g": 0.6,
+                        "b": 0.6
+                      }
+                    },
+                    "width": 1.5,
+                    "cap": "Round",
+                    "join": "Round",
+                    "dash": {
+                      "pattern": [
+                        6.0,
+                        4.0
+                      ],
+                      "offset": 0.0,
+                      "align_corners": false
+                    }
+                  }
+                ]
+              },
+              "kind": {
+                "type": "path",
+                "path": {
+                  "subpaths": [
+                    {
+                      "anchors": [
+                        {
+                          "p": [
+                            358.0,
+                            420.0
+                          ]
+                        },
+                        {
+                          "p": [
+                            408.0,
+                            420.0
+                          ]
+                        }
+                      ],
+                      "closed": false
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": 11,
+              "appearance": {
+                "items": [
+                  {
+                    "kind": "fill",
+                    "paint": {
+                      "type": "none"
+                    }
+                  },
+                  {
+                    "kind": "stroke",
+                    "paint": {
+                      "type": "solid",
+                      "color": {
+                        "model": "rgb",
+                        "r": 0.6,
+                        "g": 0.6,
+                        "b": 0.6
+                      }
+                    },
+                    "width": 1.5,
+                    "cap": "Round",
+                    "join": "Round"
+                  }
+                ]
+              },
+              "kind": {
+                "type": "path",
+                "path": {
+                  "subpaths": [
+                    {
+                      "anchors": [
+                        {
+                          "p": [
+                            184.0,
+                            420.0
+                          ]
+                        },
+                        {
+                          "p": [
+                            196.0,
+                            420.0
+                          ]
+                        }
+                      ],
+                      "closed": false
+                    },
+                    {
+                      "anchors": [
+                        {
+                          "p": [
+                            190.0,
+                            414.0
+                          ]
+                        },
+                        {
+                          "p": [
+                            190.0,
+                            426.0
+                          ]
+                        }
+                      ],
+                      "closed": false
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": 12,
+              "appearance": {
+                "items": [
+                  {
+                    "kind": "fill",
+                    "paint": {
+                      "type": "none"
+                    }
+                  },
+                  {
+                    "kind": "stroke",
+                    "paint": {
+                      "type": "solid",
+                      "color": {
+                        "model": "rgb",
+                        "r": 0.6,
+                        "g": 0.6,
+                        "b": 0.6
+                      }
+                    },
+                    "width": 1.5,
+                    "cap": "Round",
+                    "join": "Round",
+                    "dash": {
+                      "pattern": [
+                        6.0,
+                        4.0
+                      ],
+                      "offset": 0.0,
+                      "align_corners": false
+                    }
+                  }
+                ]
+              },
+              "kind": {
+                "type": "path",
+                "path": {
+                  "subpaths": [
+                    {
+                      "anchors": [
+                        {
+                          "p": [
+                            190.0,
+                            420.0
+                          ]
+                        },
+                        {
+                          "p": [
+                            291.1178664917051,
+                            335.15203552137683
+                          ]
+                        }
+                      ],
+                      "closed": false
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": 13,
+              "appearance": {
+                "items": [
+                  {
+                    "kind": "fill",
+                    "paint": {
+                      "type": "none"
+                    }
+                  },
+                  {
+                    "kind": "stroke",
+                    "paint": {
+                      "type": "solid",
+                      "color": {
+                        "model": "rgb",
+                        "r": 0.12156863,
+                        "g": 0.43529412,
+                        "b": 0.69803923
+                      }
+                    },
+                    "width": 3.0,
+                    "cap": "Round",
+                    "join": "Round"
+                  }
+                ]
+              },
+              "kind": {
+                "type": "path",
+                "path": {
+                  "subpaths": [
+                    {
+                      "anchors": [
+                        {
+                          "p": [
+                            190.0,
+                            252.0
+                          ]
+                        },
+                        {
+                          "p": [
+                            190.0,
+                            288.0
+                          ]
+                        }
+                      ],
+                      "closed": false
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": 14,
+              "appearance": {
+                "items": [
+                  {
+                    "kind": "fill",
+                    "paint": {
+                      "type": "none"
+                    }
+                  },
+                  {
+                    "kind": "stroke",
+                    "paint": {
+                      "type": "solid",
+                      "color": {
+                        "model": "rgb",
+                        "r": 0.12156863,
+                        "g": 0.43529412,
+                        "b": 0.69803923
+                      }
+                    },
+                    "width": 3.0,
+                    "cap": "Round",
+                    "join": "Round"
+                  }
+                ]
+              },
+              "kind": {
+                "type": "path",
+                "path": {
+                  "subpaths": [
+                    {
+                      "anchors": [
+                        {
+                          "p": [
+                            322.0,
+                            420.0
+                          ]
+                        },
+                        {
+                          "p": [
+                            358.0,
+                            420.0
+                          ]
+                        }
+                      ],
+                      "closed": false
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": 15,
+              "kind": {
+                "type": "text",
+                "kind": {
+                  "kind": "point"
+                },
+                "xf": [
+                  1.0,
+                  0.0,
+                  0.0,
+                  1.0,
+                  60.0,
+                  242.0
+                ],
+                "runs": [
+                  {
+                    "text": "kept face G",
+                    "style": {
+                      "font_family": "Helvetica",
+                      "font_style": "Regular",
+                      "size": 14.0,
+                      "tracking": 0.0,
+                      "baseline_shift": 0.0,
+                      "h_scale": 100.0,
+                      "v_scale": 100.0,
+                      "rotation": 0.0,
+                      "fill": {
+                        "type": "solid",
+                        "color": {
+                          "model": "rgb",
+                          "r": 0.0,
+                          "g": 0.0,
+                          "b": 0.0
+                        }
+                      },
+                      "stroke": {
+                        "type": "none"
+                      },
+                      "stroke_width": 0.0,
+                      "underline": false,
+                      "strikethrough": false,
+                      "all_caps": false
+                    }
+                  }
+                ],
+                "para": {
+                  "justify": "Left",
+                  "justify_auto": true,
+                  "left_indent": 0.0,
+                  "right_indent": 0.0,
+                  "first_line_indent": 0.0,
+                  "space_before": 0.0,
+                  "space_after": 0.0,
+                  "hyphenate": false,
+                  "mojikumi": "lineEndHalf",
+                  "burasagari": "standard",
+                  "korean_line_break_anywhere": false
+                }
+              }
+            },
+            {
+              "id": 16,
+              "kind": {
+                "type": "text",
+                "kind": {
+                  "kind": "point"
+                },
+                "xf": [
+                  1.0,
+                  0.0,
+                  0.0,
+                  1.0,
+                  172.0,
+                  242.0
+                ],
+                "runs": [
+                  {
+                    "text": "E",
+                    "style": {
+                      "font_family": "Helvetica",
+                      "font_style": "Regular",
+                      "size": 14.0,
+                      "tracking": 0.0,
+                      "baseline_shift": 0.0,
+                      "h_scale": 100.0,
+                      "v_scale": 100.0,
+                      "rotation": 0.0,
+                      "fill": {
+                        "type": "solid",
+                        "color": {
+                          "model": "rgb",
+                          "r": 0.0,
+                          "g": 0.0,
+                          "b": 0.0
+                        }
+                      },
+                      "stroke": {
+                        "type": "none"
+                      },
+                      "stroke_width": 0.0,
+                      "underline": false,
+                      "strikethrough": false,
+                      "all_caps": false
+                    }
+                  }
+                ],
+                "para": {
+                  "justify": "Left",
+                  "justify_auto": true,
+                  "left_indent": 0.0,
+                  "right_indent": 0.0,
+                  "first_line_indent": 0.0,
+                  "space_before": 0.0,
+                  "space_after": 0.0,
+                  "hyphenate": false,
+                  "mojikumi": "lineEndHalf",
+                  "burasagari": "standard",
+                  "korean_line_break_anywhere": false
+                }
+              }
+            },
+            {
+              "id": 17,
+              "kind": {
+                "type": "text",
+                "kind": {
+                  "kind": "point"
+                },
+                "xf": [
+                  1.0,
+                  0.0,
+                  0.0,
+                  1.0,
+                  198.0,
+                  218.0
+                ],
+                "runs": [
+                  {
+                    "text": "n",
+                    "style": {
+                      "font_family": "Helvetica",
+                      "font_style": "Regular",
+                      "size": 14.0,
+                      "tracking": 0.0,
+                      "baseline_shift": 0.0,
+                      "h_scale": 100.0,
+                      "v_scale": 100.0,
+                      "rotation": 0.0,
+                      "fill": {
+                        "type": "solid",
+                        "color": {
+                          "model": "rgb",
+                          "r": 0.0,
+                          "g": 0.0,
+                          "b": 0.0
+                        }
+                      },
+                      "stroke": {
+                        "type": "none"
+                      },
+                      "stroke_width": 0.0,
+                      "underline": false,
+                      "strikethrough": false,
+                      "all_caps": false
+                    }
+                  }
+                ],
+                "para": {
+                  "justify": "Left",
+                  "justify_auto": true,
+                  "left_indent": 0.0,
+                  "right_indent": 0.0,
+                  "first_line_indent": 0.0,
+                  "space_before": 0.0,
+                  "space_after": 0.0,
+                  "hyphenate": false,
+                  "mojikumi": "lineEndHalf",
+                  "burasagari": "standard",
+                  "korean_line_break_anywhere": false
+                }
+              }
+            },
+            {
+              "id": 18,
+              "kind": {
+                "type": "text",
+                "kind": {
+                  "kind": "point"
+                },
+                "xf": [
+                  1.0,
+                  0.0,
+                  0.0,
+                  1.0,
+                  124.0,
+                  306.0
+                ],
+                "runs": [
+                  {
+                    "text": "E + d n",
+                    "style": {
+                      "font_family": "Helvetica",
+                      "font_style": "Regular",
+                      "size": 14.0,
+                      "tracking": 0.0,
+                      "baseline_shift": 0.0,
+                      "h_scale": 100.0,
+                      "v_scale": 100.0,
+                      "rotation": 0.0,
+                      "fill": {
+                        "type": "solid",
+                        "color": {
+                          "model": "rgb",
+                          "r": 0.0,
+                          "g": 0.0,
+                          "b": 0.0
+                        }
+                      },
+                      "stroke": {
+                        "type": "none"
+                      },
+                      "stroke_width": 0.0,
+                      "underline": false,
+                      "strikethrough": false,
+                      "all_caps": false
+                    }
+                  }
+                ],
+                "para": {
+                  "justify": "Left",
+                  "justify_auto": true,
+                  "left_indent": 0.0,
+                  "right_indent": 0.0,
+                  "first_line_indent": 0.0,
+                  "space_before": 0.0,
+                  "space_after": 0.0,
+                  "hyphenate": false,
+                  "mojikumi": "lineEndHalf",
+                  "burasagari": "standard",
+                  "korean_line_break_anywhere": false
+                }
+              }
+            },
+            {
+              "id": 19,
+              "kind": {
+                "type": "text",
+                "kind": {
+                  "kind": "point"
+                },
+                "xf": [
+                  1.0,
+                  0.0,
+                  0.0,
+                  1.0,
+                  206.0,
+                  276.0
+                ],
+                "runs": [
+                  {
+                    "text": "wall W",
+                    "style": {
+                      "font_family": "Helvetica",
+                      "font_style": "Regular",
+                      "size": 14.0,
+                      "tracking": 0.0,
+                      "baseline_shift": 0.0,
+                      "h_scale": 100.0,
+                      "v_scale": 100.0,
+                      "rotation": 0.0,
+                      "fill": {
+                        "type": "solid",
+                        "color": {
+                          "model": "rgb",
+                          "r": 0.0,
+                          "g": 0.0,
+                          "b": 0.0
+                        }
+                      },
+                      "stroke": {
+                        "type": "none"
+                      },
+                      "stroke_width": 0.0,
+                      "underline": false,
+                      "strikethrough": false,
+                      "all_caps": false
+                    }
+                  }
+                ],
+                "para": {
+                  "justify": "Left",
+                  "justify_auto": true,
+                  "left_indent": 0.0,
+                  "right_indent": 0.0,
+                  "first_line_indent": 0.0,
+                  "space_before": 0.0,
+                  "space_after": 0.0,
+                  "hyphenate": false,
+                  "mojikumi": "lineEndHalf",
+                  "burasagari": "standard",
+                  "korean_line_break_anywhere": false
+                }
+              }
+            },
+            {
+              "id": 20,
+              "appearance": {
+                "items": [
+                  {
+                    "kind": "fill",
+                    "paint": {
+                      "type": "none"
+                    }
+                  },
+                  {
+                    "kind": "stroke",
+                    "paint": {
+                      "type": "solid",
+                      "color": {
+                        "model": "rgb",
+                        "r": 0.33333334,
+                        "g": 0.33333334,
+                        "b": 0.33333334
+                      }
+                    },
+                    "width": 0.75,
+                    "cap": "Round",
+                    "join": "Round"
+                  }
+                ]
+              },
+              "kind": {
+                "type": "path",
+                "path": {
+                  "subpaths": [
+                    {
+                      "anchors": [
+                        {
+                          "p": [
+                            203.0,
+                            271.0
+                          ]
+                        },
+                        {
+                          "p": [
+                            193.0,
+                            271.0
+                          ]
+                        }
+                      ],
+                      "closed": false
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": 21,
+              "kind": {
+                "type": "text",
+                "kind": {
+                  "kind": "point"
+                },
+                "xf": [
+                  1.0,
+                  0.0,
+                  0.0,
+                  1.0,
+                  326.3608413069758,
+                  264.38245655944934
+                ],
+                "runs": [
+                  {
+                    "text": "face F before the move",
+                    "style": {
+                      "font_family": "Helvetica",
+                      "font_style": "Regular",
+                      "size": 14.0,
+                      "tracking": 0.0,
+                      "baseline_shift": 0.0,
+                      "h_scale": 100.0,
+                      "v_scale": 100.0,
+                      "rotation": 0.0,
+                      "fill": {
+                        "type": "solid",
+                        "color": {
+                          "model": "rgb",
+                          "r": 0.0,
+                          "g": 0.0,
+                          "b": 0.0
+                        }
+                      },
+                      "stroke": {
+                        "type": "none"
+                      },
+                      "stroke_width": 0.0,
+                      "underline": false,
+                      "strikethrough": false,
+                      "all_caps": false
+                    }
+                  }
+                ],
+                "para": {
+                  "justify": "Left",
+                  "justify_auto": true,
+                  "left_indent": 0.0,
+                  "right_indent": 0.0,
+                  "first_line_indent": 0.0,
+                  "space_before": 0.0,
+                  "space_after": 0.0,
+                  "hyphenate": false,
+                  "mojikumi": "lineEndHalf",
+                  "burasagari": "standard",
+                  "korean_line_break_anywhere": false
+                }
+              }
+            },
+            {
+              "id": 22,
+              "appearance": {
+                "items": [
+                  {
+                    "kind": "fill",
+                    "paint": {
+                      "type": "none"
+                    }
+                  },
+                  {
+                    "kind": "stroke",
+                    "paint": {
+                      "type": "solid",
+                      "color": {
+                        "model": "rgb",
+                        "r": 0.33333334,
+                        "g": 0.33333334,
+                        "b": 0.33333334
+                      }
+                    },
+                    "width": 0.75,
+                    "cap": "Round",
+                    "join": "Round"
+                  }
+                ]
+              },
+              "kind": {
+                "type": "path",
+                "path": {
+                  "subpaths": [
+                    {
+                      "anchors": [
+                        {
+                          "p": [
+                            323.3608413069758,
+                            260.38245655944934
+                          ]
+                        },
+                        {
+                          "p": [
+                            289.3608413069758,
+                            280.38245655944934
+                          ]
+                        }
+                      ],
+                      "closed": false
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": 23,
+              "kind": {
+                "type": "text",
+                "kind": {
+                  "kind": "point"
+                },
+                "xf": [
+                  1.0,
+                  0.0,
+                  0.0,
+                  1.0,
+                  418.0,
+                  322.54061592128767
+                ],
+                "runs": [
+                  {
+                    "text": "F moved by d",
+                    "style": {
+                      "font_family": "Helvetica",
+                      "font_style": "Regular",
+                      "size": 14.0,
+                      "tracking": 0.0,
+                      "baseline_shift": 0.0,
+                      "h_scale": 100.0,
+                      "v_scale": 100.0,
+                      "rotation": 0.0,
+                      "fill": {
+                        "type": "solid",
+                        "color": {
+                          "model": "rgb",
+                          "r": 0.0,
+                          "g": 0.0,
+                          "b": 0.0
+                        }
+                      },
+                      "stroke": {
+                        "type": "none"
+                      },
+                      "stroke_width": 0.0,
+                      "underline": false,
+                      "strikethrough": false,
+                      "all_caps": false
+                    }
+                  }
+                ],
+                "para": {
+                  "justify": "Left",
+                  "justify_auto": true,
+                  "left_indent": 0.0,
+                  "right_indent": 0.0,
+                  "first_line_indent": 0.0,
+                  "space_before": 0.0,
+                  "space_after": 0.0,
+                  "hyphenate": false,
+                  "mojikumi": "lineEndHalf",
+                  "burasagari": "standard",
+                  "korean_line_break_anywhere": false
+                }
+              }
+            },
+            {
+              "id": 24,
+              "appearance": {
+                "items": [
+                  {
+                    "kind": "fill",
+                    "paint": {
+                      "type": "none"
+                    }
+                  },
+                  {
+                    "kind": "stroke",
+                    "paint": {
+                      "type": "solid",
+                      "color": {
+                        "model": "rgb",
+                        "r": 0.33333334,
+                        "g": 0.33333334,
+                        "b": 0.33333334
+                      }
+                    },
+                    "width": 0.75,
+                    "cap": "Round",
+                    "join": "Round"
+                  }
+                ]
+              },
+              "kind": {
+                "type": "path",
+                "path": {
+                  "subpaths": [
+                    {
+                      "anchors": [
+                        {
+                          "p": [
+                            415.0,
+                            318.54061592128767
+                          ]
+                        },
+                        {
+                          "p": [
+                            317.0394259437399,
+                            372.8533410810117
+                          ]
+                        }
+                      ],
+                      "closed": false
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": 25,
+              "kind": {
+                "type": "text",
+                "kind": {
+                  "kind": "point"
+                },
+                "xf": [
+                  1.0,
+                  0.0,
+                  0.0,
+                  1.0,
+                  220.0,
+                  412.0
+                ],
+                "runs": [
+                  {
+                    "text": "new radius",
+                    "style": {
+                      "font_family": "Helvetica",
+                      "font_style": "Regular",
+                      "size": 12.0,
+                      "tracking": 0.0,
+                      "baseline_shift": 0.0,
+                      "h_scale": 100.0,
+                      "v_scale": 100.0,
+                      "rotation": 0.0,
+                      "fill": {
+                        "type": "solid",
+                        "color": {
+                          "model": "rgb",
+                          "r": 0.0,
+                          "g": 0.0,
+                          "b": 0.0
+                        }
+                      },
+                      "stroke": {
+                        "type": "none"
+                      },
+                      "stroke_width": 0.0,
+                      "underline": false,
+                      "strikethrough": false,
+                      "all_caps": false
+                    }
+                  }
+                ],
+                "para": {
+                  "justify": "Left",
+                  "justify_auto": true,
+                  "left_indent": 0.0,
+                  "right_indent": 0.0,
+                  "first_line_indent": 0.0,
+                  "space_before": 0.0,
+                  "space_after": 0.0,
+                  "hyphenate": false,
+                  "mojikumi": "lineEndHalf",
+                  "burasagari": "standard",
+                  "korean_line_break_anywhere": false
+                }
+              }
+            },
+            {
+              "id": 26,
+              "kind": {
+                "type": "text",
+                "kind": {
+                  "kind": "point"
+                },
+                "xf": [
+                  1.0,
+                  0.0,
+                  0.0,
+                  1.0,
+                  156.0,
+                  440.0
+                ],
+                "runs": [
+                  {
+                    "text": "axis",
+                    "style": {
+                      "font_family": "Helvetica",
+                      "font_style": "Regular",
+                      "size": 12.0,
+                      "tracking": 0.0,
+                      "baseline_shift": 0.0,
+                      "h_scale": 100.0,
+                      "v_scale": 100.0,
+                      "rotation": 0.0,
+                      "fill": {
+                        "type": "solid",
+                        "color": {
+                          "model": "rgb",
+                          "r": 0.0,
+                          "g": 0.0,
+                          "b": 0.0
+                        }
+                      },
+                      "stroke": {
+                        "type": "none"
+                      },
+                      "stroke_width": 0.0,
+                      "underline": false,
+                      "strikethrough": false,
+                      "all_caps": false
+                    }
+                  }
+                ],
+                "para": {
+                  "justify": "Left",
+                  "justify_auto": true,
+                  "left_indent": 0.0,
+                  "right_indent": 0.0,
+                  "first_line_indent": 0.0,
+                  "space_before": 0.0,
+                  "space_after": 0.0,
+                  "hyphenate": false,
+                  "mojikumi": "lineEndHalf",
+                  "burasagari": "standard",
+                  "korean_line_break_anywhere": false
+                }
+              }
+            },
+            {
+              "id": 27,
+              "kind": {
+                "type": "text",
+                "kind": {
+                  "kind": "point"
+                },
+                "xf": [
+                  1.0,
+                  0.0,
+                  0.0,
+                  1.0,
+                  370.0,
+                  480.0
+                ],
+                "runs": [
+                  {
+                    "text": "kept face",
+                    "style": {
+                      "font_family": "Helvetica",
+                      "font_style": "Regular",
+                      "size": 12.0,
+                      "tracking": 0.0,
+                      "baseline_shift": 0.0,
+                      "h_scale": 100.0,
+                      "v_scale": 100.0,
+                      "rotation": 0.0,
+                      "fill": {
+                        "type": "solid",
+                        "color": {
+                          "model": "rgb",
+                          "r": 0.0,
+                          "g": 0.0,
+                          "b": 0.0
+                        }
+                      },
+                      "stroke": {
+                        "type": "none"
+                      },
+                      "stroke_width": 0.0,
+                      "underline": false,
+                      "strikethrough": false,
+                      "all_caps": false
+                    }
+                  }
+                ],
+                "para": {
+                  "justify": "Left",
+                  "justify_auto": true,
+                  "left_indent": 0.0,
+                  "right_indent": 0.0,
+                  "first_line_indent": 0.0,
+                  "space_before": 0.0,
+                  "space_after": 0.0,
+                  "hyphenate": false,
+                  "mojikumi": "lineEndHalf",
+                  "burasagari": "standard",
+                  "korean_line_break_anywhere": false
+                }
+              }
+            },
+            {
+              "id": 28,
+              "kind": {
+                "type": "text",
+                "kind": {
+                  "kind": "point"
+                },
+                "xf": [
+                  1.0,
+                  0.0,
+                  0.0,
+                  1.0,
+                  392.0,
+                  410.0
+                ],
+                "runs": [
+                  {
+                    "text": "n",
+                    "style": {
+                      "font_family": "Helvetica",
+                      "font_style": "Regular",
+                      "size": 14.0,
+                      "tracking": 0.0,
+                      "baseline_shift": 0.0,
+                      "h_scale": 100.0,
+                      "v_scale": 100.0,
+                      "rotation": 0.0,
+                      "fill": {
+                        "type": "solid",
+                        "color": {
+                          "model": "rgb",
+                          "r": 0.0,
+                          "g": 0.0,
+                          "b": 0.0
+                        }
+                      },
+                      "stroke": {
+                        "type": "none"
+                      },
+                      "stroke_width": 0.0,
+                      "underline": false,
+                      "strikethrough": false,
+                      "all_caps": false
+                    }
+                  }
+                ],
+                "para": {
+                  "justify": "Left",
+                  "justify_auto": true,
+                  "left_indent": 0.0,
+                  "right_indent": 0.0,
+                  "first_line_indent": 0.0,
+                  "space_before": 0.0,
+                  "space_after": 0.0,
+                  "hyphenate": false,
+                  "mojikumi": "lineEndHalf",
+                  "burasagari": "standard",
+                  "korean_line_break_anywhere": false
+                }
+              }
+            },
+            {
+              "id": 29,
+              "kind": {
+                "type": "text",
+                "kind": {
+                  "kind": "point"
+                },
+                "xf": [
+                  1.0,
+                  0.0,
+                  0.0,
+                  1.0,
+                  60.0,
+                  490.0
+                ],
+                "runs": [
+                  {
+                    "text": "material",
+                    "style": {
+                      "font_family": "Helvetica",
+                      "font_style": "Regular",
+                      "size": 14.0,
+                      "tracking": 0.0,
+                      "baseline_shift": 0.0,
+                      "h_scale": 100.0,
+                      "v_scale": 100.0,
+                      "rotation": 0.0,
+                      "fill": {
+                        "type": "solid",
+                        "color": {
+                          "model": "rgb",
+                          "r": 0.0,
+                          "g": 0.0,
+                          "b": 0.0
+                        }
+                      },
+                      "stroke": {
+                        "type": "none"
+                      },
+                      "stroke_width": 0.0,
+                      "underline": false,
+                      "strikethrough": false,
+                      "all_caps": false
+                    }
+                  }
+                ],
+                "para": {
+                  "justify": "Left",
+                  "justify_auto": true,
+                  "left_indent": 0.0,
+                  "right_indent": 0.0,
+                  "first_line_indent": 0.0,
+                  "space_before": 0.0,
+                  "space_after": 0.0,
+                  "hyphenate": false,
+                  "mojikumi": "lineEndHalf",
+                  "burasagari": "standard",
+                  "korean_line_break_anywhere": false
+                }
+              }
+            },
+            {
+              "id": 30,
+              "kind": {
+                "type": "text",
+                "kind": {
+                  "kind": "point"
+                },
+                "xf": [
+                  1.0,
+                  0.0,
+                  0.0,
+                  1.0,
+                  540.0,
+                  40.0
+                ],
+                "runs": [
+                  {
+                    "text": "In the wall's plane, at the end of E",
+                    "style": {
+                      "font_family": "Helvetica",
+                      "font_style": "Bold",
+                      "size": 20.0,
+                      "tracking": 0.0,
+                      "baseline_shift": 0.0,
+                      "h_scale": 100.0,
+                      "v_scale": 100.0,
+                      "rotation": 0.0,
+                      "fill": {
+                        "type": "solid",
+                        "color": {
+                          "model": "rgb",
+                          "r": 0.0,
+                          "g": 0.0,
+                          "b": 0.0
+                        }
+                      },
+                      "stroke": {
+                        "type": "none"
+                      },
+                      "stroke_width": 0.0,
+                      "underline": false,
+                      "strikethrough": false,
+                      "all_caps": false
+                    }
+                  }
+                ],
+                "para": {
+                  "justify": "Left",
+                  "justify_auto": true,
+                  "left_indent": 0.0,
+                  "right_indent": 0.0,
+                  "first_line_indent": 0.0,
+                  "space_before": 0.0,
+                  "space_after": 0.0,
+                  "hyphenate": false,
+                  "mojikumi": "lineEndHalf",
+                  "burasagari": "standard",
+                  "korean_line_break_anywhere": false
+                }
+              }
+            },
+            {
+              "id": 31,
+              "appearance": {
+                "items": [
+                  {
+                    "kind": "fill",
+                    "paint": {
+                      "type": "solid",
+                      "color": {
+                        "model": "rgb",
+                        "r": 0.9411765,
+                        "g": 0.9411765,
+                        "b": 0.9411765
+                      }
+                    }
+                  },
+                  {
+                    "kind": "stroke",
+                    "paint": {
+                      "type": "none"
+                    },
+                    "width": 0.0
+                  }
+                ]
+              },
+              "kind": {
+                "type": "path",
+                "path": {
+                  "subpaths": [
+                    {
+                      "anchors": [
+                        {
+                          "p": [
+                            545.0,
+                            230.0
+                          ]
+                        },
+                        {
+                          "p": [
+                            713.0,
+                            230.0
+                          ],
+                          "out": [
+                            788.3980045753825,
+                            230.0
+                          ]
+                        },
+                        {
+                          "p": [
+                            920.8460969082653,
+                            301.99999999999994
+                          ],
+                          "in": [
+                            861.6048075990361,
+                            255.35958045933097
+                          ]
+                        },
+                        {
+                          "p": [
+                            545.0,
+                            302.0
+                          ]
+                        }
+                      ],
+                      "closed": true
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": 32,
+              "appearance": {
+                "items": [
+                  {
+                    "kind": "fill",
+                    "paint": {
+                      "type": "none"
+                    }
+                  },
+                  {
+                    "kind": "stroke",
+                    "paint": {
+                      "type": "solid",
+                      "color": {
+                        "model": "rgb",
+                        "r": 0.6,
+                        "g": 0.6,
+                        "b": 0.6
+                      }
+                    },
+                    "width": 1.5,
+                    "cap": "Round",
+                    "join": "Round",
+                    "dash": {
+                      "pattern": [
+                        6.0,
+                        4.0
+                      ],
+                      "offset": 0.0,
+                      "align_corners": false
+                    }
+                  }
+                ]
+              },
+              "kind": {
+                "type": "path",
+                "path": {
+                  "subpaths": [
+                    {
+                      "anchors": [
+                        {
+                          "p": [
+                            920.8460969082653,
+                            302.0
+                          ],
+                          "out": [
+                            938.9652835845447,
+                            316.2651599614277
+                          ]
+                        },
+                        {
+                          "p": [
+                            970.3909328879765,
+                            350.0233631453227
+                          ],
+                          "in": [
+                            955.567747278564,
+                            332.3577784416145
+                          ]
+                        }
+                      ],
+                      "closed": false
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": 33,
+              "appearance": {
+                "items": [
+                  {
+                    "kind": "fill",
+                    "paint": {
+                      "type": "none"
+                    }
+                  },
+                  {
+                    "kind": "stroke",
+                    "paint": {
+                      "type": "solid",
+                      "color": {
+                        "model": "rgb",
+                        "r": 0.6,
+                        "g": 0.6,
+                        "b": 0.6
+                      }
+                    },
+                    "width": 1.5,
+                    "cap": "Round",
+                    "join": "Round",
+                    "dash": {
+                      "pattern": [
+                        6.0,
+                        4.0
+                      ],
+                      "offset": 0.0,
+                      "align_corners": false
+                    }
+                  }
+                ]
+              },
+              "kind": {
+                "type": "path",
+                "path": {
+                  "subpaths": [
+                    {
+                      "anchors": [
+                        {
+                          "p": [
+                            713.0,
+                            230.0
+                          ]
+                        },
+                        {
+                          "p": [
+                            713.0,
+                            302.0
+                          ]
+                        }
+                      ],
+                      "closed": false
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": 34,
+              "appearance": {
+                "items": [
+                  {
+                    "kind": "fill",
+                    "paint": {
+                      "type": "none"
+                    }
+                  },
+                  {
+                    "kind": "stroke",
+                    "paint": {
+                      "type": "solid",
+                      "color": {
+                        "model": "rgb",
+                        "r": 0.0,
+                        "g": 0.0,
+                        "b": 0.0
+                      }
+                    },
+                    "width": 1.5,
+                    "cap": "Round",
+                    "join": "Round"
+                  }
+                ]
+              },
+              "kind": {
+                "type": "path",
+                "path": {
+                  "subpaths": [
+                    {
+                      "anchors": [
+                        {
+                          "p": [
+                            545.0,
+                            230.0
+                          ]
+                        },
+                        {
+                          "p": [
+                            713.0,
+                            230.0
+                          ]
+                        }
+                      ],
+                      "closed": false
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": 35,
+              "appearance": {
+                "items": [
+                  {
+                    "kind": "fill",
+                    "paint": {
+                      "type": "none"
+                    }
+                  },
+                  {
+                    "kind": "stroke",
+                    "paint": {
+                      "type": "solid",
+                      "color": {
+                        "model": "rgb",
+                        "r": 0.33333334,
+                        "g": 0.33333334,
+                        "b": 0.33333334
+                      }
+                    },
+                    "width": 1.5,
+                    "cap": "Round",
+                    "join": "Round"
+                  }
+                ]
+              },
+              "kind": {
+                "type": "path",
+                "path": {
+                  "subpaths": [
+                    {
+                      "anchors": [
+                        {
+                          "p": [
+                            545.0,
+                            302.0
+                          ]
+                        },
+                        {
+                          "p": [
+                            713.0,
+                            302.0
+                          ]
+                        }
+                      ],
+                      "closed": false
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": 36,
+              "appearance": {
+                "items": [
+                  {
+                    "kind": "fill",
+                    "paint": {
+                      "type": "none"
+                    }
+                  },
+                  {
+                    "kind": "stroke",
+                    "paint": {
+                      "type": "solid",
+                      "color": {
+                        "model": "rgb",
+                        "r": 0.12156863,
+                        "g": 0.43529412,
+                        "b": 0.69803923
+                      }
+                    },
+                    "width": 3.0,
+                    "cap": "Round",
+                    "join": "Round"
+                  }
+                ]
+              },
+              "kind": {
+                "type": "path",
+                "path": {
+                  "subpaths": [
+                    {
+                      "anchors": [
+                        {
+                          "p": [
+                            713.0,
+                            302.0
+                          ]
+                        },
+                        {
+                          "p": [
+                            920.8460969082653,
+                            302.0
+                          ]
+                        }
+                      ],
+                      "closed": false
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": 37,
+              "appearance": {
+                "items": [
+                  {
+                    "kind": "fill",
+                    "paint": {
+                      "type": "none"
+                    }
+                  },
+                  {
+                    "kind": "stroke",
+                    "paint": {
+                      "type": "solid",
+                      "color": {
+                        "model": "rgb",
+                        "r": 0.12156863,
+                        "g": 0.43529412,
+                        "b": 0.69803923
+                      }
+                    },
+                    "width": 3.0,
+                    "cap": "Round",
+                    "join": "Round"
+                  }
+                ]
+              },
+              "kind": {
+                "type": "path",
+                "path": {
+                  "subpaths": [
+                    {
+                      "anchors": [
+                        {
+                          "p": [
+                            713.0,
+                            230.0
+                          ],
+                          "out": [
+                            788.3980045753825,
+                            230.0
+                          ]
+                        },
+                        {
+                          "p": [
+                            920.8460969082653,
+                            301.99999999999994
+                          ],
+                          "in": [
+                            861.6048075990361,
+                            255.35958045933097
+                          ]
+                        }
+                      ],
+                      "closed": false
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": 38,
+              "appearance": {
+                "items": [
+                  {
+                    "kind": "fill",
+                    "paint": {
+                      "type": "solid",
+                      "color": {
+                        "model": "rgb",
+                        "r": 0.33333334,
+                        "g": 0.33333334,
+                        "b": 0.33333334
+                      }
+                    }
+                  },
+                  {
+                    "kind": "stroke",
+                    "paint": {
+                      "type": "none"
+                    },
+                    "width": 0.0
+                  }
+                ]
+              },
+              "kind": {
+                "type": "path",
+                "path": {
+                  "subpaths": [
+                    {
+                      "anchors": [
+                        {
+                          "p": [
+                            710.0,
+                            230.0
+                          ],
+                          "in": [
+                            710.0,
+                            228.34314575050763
+                          ],
+                          "out": [
+                            710.0,
+                            231.65685424949237
+                          ],
+                          "kind": "Smooth"
+                        },
+                        {
+                          "p": [
+                            713.0,
+                            233.0
+                          ],
+                          "in": [
+                            711.3431457505076,
+                            233.0
+                          ],
+                          "out": [
+                            714.6568542494924,
+                            233.0
+                          ],
+                          "kind": "Smooth"
+                        },
+                        {
+                          "p": [
+                            716.0,
+                            230.0
+                          ],
+                          "in": [
+                            716.0,
+                            231.65685424949237
+                          ],
+                          "out": [
+                            716.0,
+                            228.34314575050763
+                          ],
+                          "kind": "Smooth"
+                        },
+                        {
+                          "p": [
+                            713.0,
+                            227.0
+                          ],
+                          "in": [
+                            714.6568542494924,
+                            227.0
+                          ],
+                          "out": [
+                            711.3431457505076,
+                            227.0
+                          ],
+                          "kind": "Smooth"
+                        }
+                      ],
+                      "closed": true
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": 39,
+              "appearance": {
+                "items": [
+                  {
+                    "kind": "fill",
+                    "paint": {
+                      "type": "solid",
+                      "color": {
+                        "model": "rgb",
+                        "r": 0.33333334,
+                        "g": 0.33333334,
+                        "b": 0.33333334
+                      }
+                    }
+                  },
+                  {
+                    "kind": "stroke",
+                    "paint": {
+                      "type": "none"
+                    },
+                    "width": 0.0
+                  }
+                ]
+              },
+              "kind": {
+                "type": "path",
+                "path": {
+                  "subpaths": [
+                    {
+                      "anchors": [
+                        {
+                          "p": [
+                            917.8460969082653,
+                            302.0
+                          ],
+                          "in": [
+                            917.8460969082653,
+                            300.34314575050763
+                          ],
+                          "out": [
+                            917.8460969082653,
+                            303.65685424949237
+                          ],
+                          "kind": "Smooth"
+                        },
+                        {
+                          "p": [
+                            920.8460969082653,
+                            305.0
+                          ],
+                          "in": [
+                            919.1892426587729,
+                            305.0
+                          ],
+                          "out": [
+                            922.5029511577577,
+                            305.0
+                          ],
+                          "kind": "Smooth"
+                        },
+                        {
+                          "p": [
+                            923.8460969082653,
+                            302.0
+                          ],
+                          "in": [
+                            923.8460969082653,
+                            303.65685424949237
+                          ],
+                          "out": [
+                            923.8460969082653,
+                            300.34314575050763
+                          ],
+                          "kind": "Smooth"
+                        },
+                        {
+                          "p": [
+                            920.8460969082653,
+                            299.0
+                          ],
+                          "in": [
+                            922.5029511577577,
+                            299.0
+                          ],
+                          "out": [
+                            919.1892426587729,
+                            299.0
+                          ],
+                          "kind": "Smooth"
+                        }
+                      ],
+                      "closed": true
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": 40,
+              "appearance": {
+                "items": [
+                  {
+                    "kind": "fill",
+                    "paint": {
+                      "type": "solid",
+                      "color": {
+                        "model": "rgb",
+                        "r": 0.33333334,
+                        "g": 0.33333334,
+                        "b": 0.33333334
+                      }
+                    }
+                  },
+                  {
+                    "kind": "stroke",
+                    "paint": {
+                      "type": "none"
+                    },
+                    "width": 0.0
+                  }
+                ]
+              },
+              "kind": {
+                "type": "path",
+                "path": {
+                  "subpaths": [
+                    {
+                      "anchors": [
+                        {
+                          "p": [
+                            710.0,
+                            302.0
+                          ],
+                          "in": [
+                            710.0,
+                            300.34314575050763
+                          ],
+                          "out": [
+                            710.0,
+                            303.65685424949237
+                          ],
+                          "kind": "Smooth"
+                        },
+                        {
+                          "p": [
+                            713.0,
+                            305.0
+                          ],
+                          "in": [
+                            711.3431457505076,
+                            305.0
+                          ],
+                          "out": [
+                            714.6568542494924,
+                            305.0
+                          ],
+                          "kind": "Smooth"
+                        },
+                        {
+                          "p": [
+                            716.0,
+                            302.0
+                          ],
+                          "in": [
+                            716.0,
+                            303.65685424949237
+                          ],
+                          "out": [
+                            716.0,
+                            300.34314575050763
+                          ],
+                          "kind": "Smooth"
+                        },
+                        {
+                          "p": [
+                            713.0,
+                            299.0
+                          ],
+                          "in": [
+                            714.6568542494924,
+                            299.0
+                          ],
+                          "out": [
+                            711.3431457505076,
+                            299.0
+                          ],
+                          "kind": "Smooth"
+                        }
+                      ],
+                      "closed": true
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": 41,
+              "kind": {
+                "type": "text",
+                "kind": {
+                  "kind": "point"
+                },
+                "xf": [
+                  1.0,
+                  0.0,
+                  0.0,
+                  1.0,
+                  557.0,
+                  220.0
+                ],
+                "runs": [
+                  {
+                    "text": "E",
+                    "style": {
+                      "font_family": "Helvetica",
+                      "font_style": "Regular",
+                      "size": 14.0,
+                      "tracking": 0.0,
+                      "baseline_shift": 0.0,
+                      "h_scale": 100.0,
+                      "v_scale": 100.0,
+                      "rotation": 0.0,
+                      "fill": {
+                        "type": "solid",
+                        "color": {
+                          "model": "rgb",
+                          "r": 0.0,
+                          "g": 0.0,
+                          "b": 0.0
+                        }
+                      },
+                      "stroke": {
+                        "type": "none"
+                      },
+                      "stroke_width": 0.0,
+                      "underline": false,
+                      "strikethrough": false,
+                      "all_caps": false
+                    }
+                  }
+                ],
+                "para": {
+                  "justify": "Left",
+                  "justify_auto": true,
+                  "left_indent": 0.0,
+                  "right_indent": 0.0,
+                  "first_line_indent": 0.0,
+                  "space_before": 0.0,
+                  "space_after": 0.0,
+                  "hyphenate": false,
+                  "mojikumi": "lineEndHalf",
+                  "burasagari": "standard",
+                  "korean_line_break_anywhere": false
+                }
+              }
+            },
+            {
+              "id": 42,
+              "kind": {
+                "type": "text",
+                "kind": {
+                  "kind": "point"
+                },
+                "xf": [
+                  1.0,
+                  0.0,
+                  0.0,
+                  1.0,
+                  708.0,
+                  218.0
+                ],
+                "runs": [
+                  {
+                    "text": "V",
+                    "style": {
+                      "font_family": "Helvetica",
+                      "font_style": "Regular",
+                      "size": 14.0,
+                      "tracking": 0.0,
+                      "baseline_shift": 0.0,
+                      "h_scale": 100.0,
+                      "v_scale": 100.0,
+                      "rotation": 0.0,
+                      "fill": {
+                        "type": "solid",
+                        "color": {
+                          "model": "rgb",
+                          "r": 0.0,
+                          "g": 0.0,
+                          "b": 0.0
+                        }
+                      },
+                      "stroke": {
+                        "type": "none"
+                      },
+                      "stroke_width": 0.0,
+                      "underline": false,
+                      "strikethrough": false,
+                      "all_caps": false
+                    }
+                  }
+                ],
+                "para": {
+                  "justify": "Left",
+                  "justify_auto": true,
+                  "left_indent": 0.0,
+                  "right_indent": 0.0,
+                  "first_line_indent": 0.0,
+                  "space_before": 0.0,
+                  "space_after": 0.0,
+                  "hyphenate": false,
+                  "mojikumi": "lineEndHalf",
+                  "burasagari": "standard",
+                  "korean_line_break_anywhere": false
+                }
+              }
+            },
+            {
+              "id": 43,
+              "kind": {
+                "type": "text",
+                "kind": {
+                  "kind": "point"
+                },
+                "xf": [
+                  1.0,
+                  0.0,
+                  0.0,
+                  1.0,
+                  930.8460969082653,
+                  296.0
+                ],
+                "runs": [
+                  {
+                    "text": "P",
+                    "style": {
+                      "font_family": "Helvetica",
+                      "font_style": "Regular",
+                      "size": 14.0,
+                      "tracking": 0.0,
+                      "baseline_shift": 0.0,
+                      "h_scale": 100.0,
+                      "v_scale": 100.0,
+                      "rotation": 0.0,
+                      "fill": {
+                        "type": "solid",
+                        "color": {
+                          "model": "rgb",
+                          "r": 0.0,
+                          "g": 0.0,
+                          "b": 0.0
+                        }
+                      },
+                      "stroke": {
+                        "type": "none"
+                      },
+                      "stroke_width": 0.0,
+                      "underline": false,
+                      "strikethrough": false,
+                      "all_caps": false
+                    }
+                  }
+                ],
+                "para": {
+                  "justify": "Left",
+                  "justify_auto": true,
+                  "left_indent": 0.0,
+                  "right_indent": 0.0,
+                  "first_line_indent": 0.0,
+                  "space_before": 0.0,
+                  "space_after": 0.0,
+                  "hyphenate": false,
+                  "mojikumi": "lineEndHalf",
+                  "burasagari": "standard",
+                  "korean_line_break_anywhere": false
+                }
+              }
+            },
+            {
+              "id": 44,
+              "kind": {
+                "type": "text",
+                "kind": {
+                  "kind": "point"
+                },
+                "xf": [
+                  1.0,
+                  0.0,
+                  0.0,
+                  1.0,
+                  557.0,
+                  324.0
+                ],
+                "runs": [
+                  {
+                    "text": "E + d n",
+                    "style": {
+                      "font_family": "Helvetica",
+                      "font_style": "Regular",
+                      "size": 14.0,
+                      "tracking": 0.0,
+                      "baseline_shift": 0.0,
+                      "h_scale": 100.0,
+                      "v_scale": 100.0,
+                      "rotation": 0.0,
+                      "fill": {
+                        "type": "solid",
+                        "color": {
+                          "model": "rgb",
+                          "r": 0.0,
+                          "g": 0.0,
+                          "b": 0.0
+                        }
+                      },
+                      "stroke": {
+                        "type": "none"
+                      },
+                      "stroke_width": 0.0,
+                      "underline": false,
+                      "strikethrough": false,
+                      "all_caps": false
+                    }
+                  }
+                ],
+                "para": {
+                  "justify": "Left",
+                  "justify_auto": true,
+                  "left_indent": 0.0,
+                  "right_indent": 0.0,
+                  "first_line_indent": 0.0,
+                  "space_before": 0.0,
+                  "space_after": 0.0,
+                  "hyphenate": false,
+                  "mojikumi": "lineEndHalf",
+                  "burasagari": "standard",
+                  "korean_line_break_anywhere": false
+                }
+              }
+            },
+            {
+              "id": 45,
+              "kind": {
+                "type": "text",
+                "kind": {
+                  "kind": "point"
+                },
+                "xf": [
+                  1.0,
+                  0.0,
+                  0.0,
+                  1.0,
+                  581.0,
+                  271.0
+                ],
+                "runs": [
+                  {
+                    "text": "wall W",
+                    "style": {
+                      "font_family": "Helvetica",
+                      "font_style": "Regular",
+                      "size": 14.0,
+                      "tracking": 0.0,
+                      "baseline_shift": 0.0,
+                      "h_scale": 100.0,
+                      "v_scale": 100.0,
+                      "rotation": 0.0,
+                      "fill": {
+                        "type": "solid",
+                        "color": {
+                          "model": "rgb",
+                          "r": 0.0,
+                          "g": 0.0,
+                          "b": 0.0
+                        }
+                      },
+                      "stroke": {
+                        "type": "none"
+                      },
+                      "stroke_width": 0.0,
+                      "underline": false,
+                      "strikethrough": false,
+                      "all_caps": false
+                    }
+                  }
+                ],
+                "para": {
+                  "justify": "Left",
+                  "justify_auto": true,
+                  "left_indent": 0.0,
+                  "right_indent": 0.0,
+                  "first_line_indent": 0.0,
+                  "space_before": 0.0,
+                  "space_after": 0.0,
+                  "hyphenate": false,
+                  "mojikumi": "lineEndHalf",
+                  "burasagari": "standard",
+                  "korean_line_break_anywhere": false
+                }
+              }
+            },
+            {
+              "id": 46,
+              "kind": {
+                "type": "text",
+                "kind": {
+                  "kind": "point"
+                },
+                "xf": [
+                  1.0,
+                  0.0,
+                  0.0,
+                  1.0,
+                  743.0,
+                  324.0
+                ],
+                "runs": [
+                  {
+                    "text": "run straight on",
+                    "style": {
+                      "font_family": "Helvetica",
+                      "font_style": "Regular",
+                      "size": 14.0,
+                      "tracking": 0.0,
+                      "baseline_shift": 0.0,
+                      "h_scale": 100.0,
+                      "v_scale": 100.0,
+                      "rotation": 0.0,
+                      "fill": {
+                        "type": "solid",
+                        "color": {
+                          "model": "rgb",
+                          "r": 0.0,
+                          "g": 0.0,
+                          "b": 0.0
+                        }
+                      },
+                      "stroke": {
+                        "type": "none"
+                      },
+                      "stroke_width": 0.0,
+                      "underline": false,
+                      "strikethrough": false,
+                      "all_caps": false
+                    }
+                  }
+                ],
+                "para": {
+                  "justify": "Left",
+                  "justify_auto": true,
+                  "left_indent": 0.0,
+                  "right_indent": 0.0,
+                  "first_line_indent": 0.0,
+                  "space_before": 0.0,
+                  "space_after": 0.0,
+                  "hyphenate": false,
+                  "mojikumi": "lineEndHalf",
+                  "burasagari": "standard",
+                  "korean_line_break_anywhere": false
+                }
+              }
+            },
+            {
+              "id": 47,
+              "kind": {
+                "type": "text",
+                "kind": {
+                  "kind": "point"
+                },
+                "xf": [
+                  1.0,
+                  0.0,
+                  0.0,
+                  1.0,
+                  773.0,
+                  166.0
+                ],
+                "runs": [
+                  {
+                    "text": "the wall's end:",
+                    "style": {
+                      "font_family": "Helvetica",
+                      "font_style": "Regular",
+                      "size": 14.0,
+                      "tracking": 0.0,
+                      "baseline_shift": 0.0,
+                      "h_scale": 100.0,
+                      "v_scale": 100.0,
+                      "rotation": 0.0,
+                      "fill": {
+                        "type": "solid",
+                        "color": {
+                          "model": "rgb",
+                          "r": 0.0,
+                          "g": 0.0,
+                          "b": 0.0
+                        }
+                      },
+                      "stroke": {
+                        "type": "none"
+                      },
+                      "stroke_width": 0.0,
+                      "underline": false,
+                      "strikethrough": false,
+                      "all_caps": false
+                    }
+                  }
+                ],
+                "para": {
+                  "justify": "Left",
+                  "justify_auto": true,
+                  "left_indent": 0.0,
+                  "right_indent": 0.0,
+                  "first_line_indent": 0.0,
+                  "space_before": 0.0,
+                  "space_after": 0.0,
+                  "hyphenate": false,
+                  "mojikumi": "lineEndHalf",
+                  "burasagari": "standard",
+                  "korean_line_break_anywhere": false
+                }
+              }
+            },
+            {
+              "id": 48,
+              "kind": {
+                "type": "text",
+                "kind": {
+                  "kind": "point"
+                },
+                "xf": [
+                  1.0,
+                  0.0,
+                  0.0,
+                  1.0,
+                  773.0,
+                  184.0
+                ],
+                "runs": [
+                  {
+                    "text": "N cut by the wall's plane",
+                    "style": {
+                      "font_family": "Helvetica",
+                      "font_style": "Regular",
+                      "size": 14.0,
+                      "tracking": 0.0,
+                      "baseline_shift": 0.0,
+                      "h_scale": 100.0,
+                      "v_scale": 100.0,
+                      "rotation": 0.0,
+                      "fill": {
+                        "type": "solid",
+                        "color": {
+                          "model": "rgb",
+                          "r": 0.0,
+                          "g": 0.0,
+                          "b": 0.0
+                        }
+                      },
+                      "stroke": {
+                        "type": "none"
+                      },
+                      "stroke_width": 0.0,
+                      "underline": false,
+                      "strikethrough": false,
+                      "all_caps": false
+                    }
+                  }
+                ],
+                "para": {
+                  "justify": "Left",
+                  "justify_auto": true,
+                  "left_indent": 0.0,
+                  "right_indent": 0.0,
+                  "first_line_indent": 0.0,
+                  "space_before": 0.0,
+                  "space_after": 0.0,
+                  "hyphenate": false,
+                  "mojikumi": "lineEndHalf",
+                  "burasagari": "standard",
+                  "korean_line_break_anywhere": false
+                }
+              }
+            },
+            {
+              "id": 49,
+              "appearance": {
+                "items": [
+                  {
+                    "kind": "fill",
+                    "paint": {
+                      "type": "none"
+                    }
+                  },
+                  {
+                    "kind": "stroke",
+                    "paint": {
+                      "type": "solid",
+                      "color": {
+                        "model": "rgb",
+                        "r": 0.33333334,
+                        "g": 0.33333334,
+                        "b": 0.33333334
+                      }
+                    },
+                    "width": 0.75,
+                    "cap": "Round",
+                    "join": "Round"
+                  }
+                ]
+              },
+              "kind": {
+                "type": "path",
+                "path": {
+                  "subpaths": [
+                    {
+                      "anchors": [
+                        {
+                          "p": [
+                            809.0,
+                            190.0
+                          ]
+                        },
+                        {
+                          "p": [
+                            809.0,
+                            240.79999999999998
+                          ]
+                        }
+                      ],
+                      "closed": false
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": 50,
+              "kind": {
+                "type": "text",
+                "kind": {
+                  "kind": "point"
+                },
+                "xf": [
+                  1.0,
+                  0.0,
+                  0.0,
+                  1.0,
+                  899.0,
+                  362.0
+                ],
+                "runs": [
+                  {
+                    "text": "third face N",
+                    "style": {
+                      "font_family": "Helvetica",
+                      "font_style": "Regular",
+                      "size": 14.0,
+                      "tracking": 0.0,
+                      "baseline_shift": 0.0,
+                      "h_scale": 100.0,
+                      "v_scale": 100.0,
+                      "rotation": 0.0,
+                      "fill": {
+                        "type": "solid",
+                        "color": {
+                          "model": "rgb",
+                          "r": 0.0,
+                          "g": 0.0,
+                          "b": 0.0
+                        }
+                      },
+                      "stroke": {
+                        "type": "none"
+                      },
+                      "stroke_width": 0.0,
+                      "underline": false,
+                      "strikethrough": false,
+                      "all_caps": false
+                    }
+                  }
+                ],
+                "para": {
+                  "justify": "Left",
+                  "justify_auto": true,
+                  "left_indent": 0.0,
+                  "right_indent": 0.0,
+                  "first_line_indent": 0.0,
+                  "space_before": 0.0,
+                  "space_after": 0.0,
+                  "hyphenate": false,
+                  "mojikumi": "lineEndHalf",
+                  "burasagari": "standard",
+                  "korean_line_break_anywhere": false
+                }
+              }
+            },
+            {
+              "id": 51,
+              "kind": {
+                "type": "text",
+                "kind": {
+                  "kind": "point"
+                },
+                "xf": [
+                  1.0,
+                  0.0,
+                  0.0,
+                  1.0,
+                  545.0,
+                  422.0
+                ],
+                "runs": [
+                  {
+                    "text": "The ruled wall stopped at the dashed line under V.",
+                    "style": {
+                      "font_family": "Helvetica",
+                      "font_style": "Regular",
+                      "size": 12.0,
+                      "tracking": 0.0,
+                      "baseline_shift": 0.0,
+                      "h_scale": 100.0,
+                      "v_scale": 100.0,
+                      "rotation": 0.0,
+                      "fill": {
+                        "type": "solid",
+                        "color": {
+                          "model": "rgb",
+                          "r": 0.0,
+                          "g": 0.0,
+                          "b": 0.0
+                        }
+                      },
+                      "stroke": {
+                        "type": "none"
+                      },
+                      "stroke_width": 0.0,
+                      "underline": false,
+                      "strikethrough": false,
+                      "all_caps": false
+                    }
+                  }
+                ],
+                "para": {
+                  "justify": "Left",
+                  "justify_auto": true,
+                  "left_indent": 0.0,
+                  "right_indent": 0.0,
+                  "first_line_indent": 0.0,
+                  "space_before": 0.0,
+                  "space_after": 0.0,
+                  "hyphenate": false,
+                  "mojikumi": "lineEndHalf",
+                  "burasagari": "standard",
+                  "korean_line_break_anywhere": false
+                }
+              }
+            },
+            {
+              "id": 52,
+              "kind": {
+                "type": "text",
+                "kind": {
+                  "kind": "point"
+                },
+                "xf": [
+                  1.0,
+                  0.0,
+                  0.0,
+                  1.0,
+                  545.0,
+                  440.0
+                ],
+                "runs": [
+                  {
+                    "text": "N meets the moved face from P on, so the wall runs to P.",
+                    "style": {
+                      "font_family": "Helvetica",
+                      "font_style": "Regular",
+                      "size": 12.0,
+                      "tracking": 0.0,
+                      "baseline_shift": 0.0,
+                      "h_scale": 100.0,
+                      "v_scale": 100.0,
+                      "rotation": 0.0,
+                      "fill": {
+                        "type": "solid",
+                        "color": {
+                          "model": "rgb",
+                          "r": 0.0,
+                          "g": 0.0,
+                          "b": 0.0
+                        }
+                      },
+                      "stroke": {
+                        "type": "none"
+                      },
+                      "stroke_width": 0.0,
+                      "underline": false,
+                      "strikethrough": false,
+                      "all_caps": false
+                    }
+                  }
+                ],
+                "para": {
+                  "justify": "Left",
+                  "justify_auto": true,
+                  "left_indent": 0.0,
+                  "right_indent": 0.0,
+                  "first_line_indent": 0.0,
+                  "space_before": 0.0,
+                  "space_after": 0.0,
+                  "hyphenate": false,
+                  "mojikumi": "lineEndHalf",
+                  "burasagari": "standard",
+                  "korean_line_break_anywhere": false
+                }
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "swatches": [
+      {
+        "name": "[None]",
+        "paint": {
+          "type": "none"
+        },
+        "global": false,
+        "spot": false
+      },
+      {
+        "name": "White",
+        "paint": {
+          "type": "solid",
+          "color": {
+            "model": "rgb",
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0
+          }
+        },
+        "global": false,
+        "spot": false
+      },
+      {
+        "name": "Black",
+        "paint": {
+          "type": "solid",
+          "color": {
+            "model": "rgb",
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          }
+        },
+        "global": false,
+        "spot": false
+      },
+      {
+        "name": "Red",
+        "paint": {
+          "type": "solid",
+          "color": {
+            "model": "rgb",
+            "r": 0.92941177,
+            "g": 0.10980392,
+            "b": 0.14117648
+          }
+        },
+        "global": false,
+        "spot": false
+      },
+      {
+        "name": "Orange Red",
+        "paint": {
+          "type": "solid",
+          "color": {
+            "model": "rgb",
+            "r": 0.94509804,
+            "g": 0.3529412,
+            "b": 0.14117648
+          }
+        },
+        "global": false,
+        "spot": false
+      },
+      {
+        "name": "Orange",
+        "paint": {
+          "type": "solid",
+          "color": {
+            "model": "rgb",
+            "r": 0.96862745,
+            "g": 0.5764706,
+            "b": 0.11764706
+          }
+        },
+        "global": false,
+        "spot": false
+      },
+      {
+        "name": "Amber",
+        "paint": {
+          "type": "solid",
+          "color": {
+            "model": "rgb",
+            "r": 0.9843137,
+            "g": 0.6901961,
+            "b": 0.23137255
+          }
+        },
+        "global": false,
+        "spot": false
+      },
+      {
+        "name": "Yellow",
+        "paint": {
+          "type": "solid",
+          "color": {
+            "model": "rgb",
+            "r": 0.9882353,
+            "g": 0.93333334,
+            "b": 0.12941177
+          }
+        },
+        "global": false,
+        "spot": false
+      },
+      {
+        "name": "Yellow Green",
+        "paint": {
+          "type": "solid",
+          "color": {
+            "model": "rgb",
+            "r": 0.8509804,
+            "g": 0.8784314,
+            "b": 0.12941177
+          }
+        },
+        "global": false,
+        "spot": false
+      },
+      {
+        "name": "Lime",
+        "paint": {
+          "type": "solid",
+          "color": {
+            "model": "rgb",
+            "r": 0.54901963,
+            "g": 0.7764706,
+            "b": 0.24705882
+          }
+        },
+        "global": false,
+        "spot": false
+      },
+      {
+        "name": "Green",
+        "paint": {
+          "type": "solid",
+          "color": {
+            "model": "rgb",
+            "r": 0.22352941,
+            "g": 0.70980394,
+            "b": 0.2901961
+          }
+        },
+        "global": false,
+        "spot": false
+      },
+      {
+        "name": "Emerald",
+        "paint": {
+          "type": "solid",
+          "color": {
+            "model": "rgb",
+            "r": 0.0,
+            "g": 0.57254905,
+            "b": 0.27058825
+          }
+        },
+        "global": false,
+        "spot": false
+      },
+      {
+        "name": "Teal",
+        "paint": {
+          "type": "solid",
+          "color": {
+            "model": "rgb",
+            "r": 0.0,
+            "g": 0.40784314,
+            "b": 0.21568628
+          }
+        },
+        "global": false,
+        "spot": false
+      },
+      {
+        "name": "Aqua",
+        "paint": {
+          "type": "solid",
+          "color": {
+            "model": "rgb",
+            "r": 0.13333334,
+            "g": 0.70980394,
+            "b": 0.4509804
+          }
+        },
+        "global": false,
+        "spot": false
+      },
+      {
+        "name": "Cyan Green",
+        "paint": {
+          "type": "solid",
+          "color": {
+            "model": "rgb",
+            "r": 0.0,
+            "g": 0.6627451,
+            "b": 0.6156863
+          }
+        },
+        "global": false,
+        "spot": false
+      },
+      {
+        "name": "Cyan",
+        "paint": {
+          "type": "solid",
+          "color": {
+            "model": "rgb",
+            "r": 0.16078432,
+            "g": 0.67058825,
+            "b": 0.8862745
+          }
+        },
+        "global": false,
+        "spot": false
+      },
+      {
+        "name": "Azure",
+        "paint": {
+          "type": "solid",
+          "color": {
+            "model": "rgb",
+            "r": 0.0,
+            "g": 0.44313726,
+            "b": 0.7372549
+          }
+        },
+        "global": false,
+        "spot": false
+      },
+      {
+        "name": "Blue",
+        "paint": {
+          "type": "solid",
+          "color": {
+            "model": "rgb",
+            "r": 0.18039216,
+            "g": 0.19215687,
+            "b": 0.57254905
+          }
+        },
+        "global": false,
+        "spot": false
+      },
+      {
+        "name": "Indigo",
+        "paint": {
+          "type": "solid",
+          "color": {
+            "model": "rgb",
+            "r": 0.105882354,
+            "g": 0.078431375,
+            "b": 0.39215687
+          }
+        },
+        "global": false,
+        "spot": false
+      },
+      {
+        "name": "Violet",
+        "paint": {
+          "type": "solid",
+          "color": {
+            "model": "rgb",
+            "r": 0.4,
+            "g": 0.1764706,
+            "b": 0.5686275
+          }
+        },
+        "global": false,
+        "spot": false
+      },
+      {
+        "name": "Purple",
+        "paint": {
+          "type": "solid",
+          "color": {
+            "model": "rgb",
+            "r": 0.5764706,
+            "g": 0.15294118,
+            "b": 0.56078434
+          }
+        },
+        "global": false,
+        "spot": false
+      },
+      {
+        "name": "Magenta",
+        "paint": {
+          "type": "solid",
+          "color": {
+            "model": "rgb",
+            "r": 0.61960787,
+            "g": 0.0,
+            "b": 0.3647059
+          }
+        },
+        "global": false,
+        "spot": false
+      },
+      {
+        "name": "Rose",
+        "paint": {
+          "type": "solid",
+          "color": {
+            "model": "rgb",
+            "r": 0.83137256,
+            "g": 0.078431375,
+            "b": 0.3529412
+          }
+        },
+        "global": false,
+        "spot": false
+      },
+      {
+        "name": "Pink",
+        "paint": {
+          "type": "solid",
+          "color": {
+            "model": "rgb",
+            "r": 0.92941177,
+            "g": 0.11764706,
+            "b": 0.4745098
+          }
+        },
+        "global": false,
+        "spot": false
+      },
+      {
+        "name": "Brown",
+        "paint": {
+          "type": "solid",
+          "color": {
+            "model": "rgb",
+            "r": 0.78039217,
+            "g": 0.69803923,
+            "b": 0.6
+          }
+        },
+        "global": false,
+        "spot": false
+      },
+      {
+        "name": "Tan",
+        "paint": {
+          "type": "solid",
+          "color": {
+            "model": "rgb",
+            "r": 0.6,
+            "g": 0.5254902,
+            "b": 0.45882353
+          }
+        },
+        "global": false,
+        "spot": false
+      },
+      {
+        "name": "Coffee",
+        "paint": {
+          "type": "solid",
+          "color": {
+            "model": "rgb",
+            "r": 0.4509804,
+            "g": 0.3882353,
+            "b": 0.34117648
+          }
+        },
+        "global": false,
+        "spot": false
+      },
+      {
+        "name": "Chocolate",
+        "paint": {
+          "type": "solid",
+          "color": {
+            "model": "rgb",
+            "r": 0.3254902,
+            "g": 0.2784314,
+            "b": 0.25490198
+          }
+        },
+        "global": false,
+        "spot": false
+      },
+      {
+        "name": "Sand",
+        "paint": {
+          "type": "solid",
+          "color": {
+            "model": "rgb",
+            "r": 0.7764706,
+            "g": 0.6117647,
+            "b": 0.42745098
+          }
+        },
+        "global": false,
+        "spot": false
+      },
+      {
+        "name": "Copper",
+        "paint": {
+          "type": "solid",
+          "color": {
+            "model": "rgb",
+            "r": 0.6509804,
+            "g": 0.4862745,
+            "b": 0.32156864
+          }
+        },
+        "global": false,
+        "spot": false
+      },
+      {
+        "name": "Rust",
+        "paint": {
+          "type": "solid",
+          "color": {
+            "model": "rgb",
+            "r": 0.54901963,
+            "g": 0.38431373,
+            "b": 0.22352941
+          }
+        },
+        "global": false,
+        "spot": false
+      },
+      {
+        "name": "Walnut",
+        "paint": {
+          "type": "solid",
+          "color": {
+            "model": "rgb",
+            "r": 0.45882353,
+            "g": 0.29803923,
+            "b": 0.14117648
+          }
+        },
+        "global": false,
+        "spot": false
+      },
+      {
+        "name": "Espresso",
+        "paint": {
+          "type": "solid",
+          "color": {
+            "model": "rgb",
+            "r": 0.3764706,
+            "g": 0.21960784,
+            "b": 0.07450981
+          }
+        },
+        "global": false,
+        "spot": false
+      },
+      {
+        "name": "White, Black",
+        "paint": {
+          "type": "gradient",
+          "gradient": {
+            "kind": "Linear",
+            "stops": [
+              {
+                "offset": 0.0,
+                "color": {
+                  "model": "rgb",
+                  "r": 1.0,
+                  "g": 1.0,
+                  "b": 1.0
+                },
+                "opacity": 1.0,
+                "midpoint": 0.5
+              },
+              {
+                "offset": 1.0,
+                "color": {
+                  "model": "rgb",
+                  "r": 0.0,
+                  "g": 0.0,
+                  "b": 0.0
+                },
+                "opacity": 1.0,
+                "midpoint": 0.5
+              }
+            ]
+          },
+          "angle": 0.0
+        },
+        "global": false,
+        "spot": false
+      },
+      {
+        "name": "Radial White, Black",
+        "paint": {
+          "type": "gradient",
+          "gradient": {
+            "kind": "Radial",
+            "stops": [
+              {
+                "offset": 0.0,
+                "color": {
+                  "model": "rgb",
+                  "r": 1.0,
+                  "g": 1.0,
+                  "b": 1.0
+                },
+                "opacity": 1.0,
+                "midpoint": 0.5
+              },
+              {
+                "offset": 1.0,
+                "color": {
+                  "model": "rgb",
+                  "r": 0.0,
+                  "g": 0.0,
+                  "b": 0.0
+                },
+                "opacity": 1.0,
+                "midpoint": 0.5
+              }
+            ]
+          },
+          "angle": 0.0
+        },
+        "global": false,
+        "spot": false
+      },
+      {
+        "name": "Sunset",
+        "paint": {
+          "type": "gradient",
+          "gradient": {
+            "kind": "Linear",
+            "stops": [
+              {
+                "offset": 0.0,
+                "color": {
+                  "model": "rgb",
+                  "r": 0.9843137,
+                  "g": 0.6901961,
+                  "b": 0.23137255
+                },
+                "opacity": 1.0,
+                "midpoint": 0.5
+              },
+              {
+                "offset": 1.0,
+                "color": {
+                  "model": "rgb",
+                  "r": 0.83137256,
+                  "g": 0.078431375,
+                  "b": 0.3529412
+                },
+                "opacity": 1.0,
+                "midpoint": 0.5
+              }
+            ]
+          },
+          "angle": 0.0
+        },
+        "global": false,
+        "spot": false
+      },
+      {
+        "name": "Ocean",
+        "paint": {
+          "type": "gradient",
+          "gradient": {
+            "kind": "Linear",
+            "stops": [
+              {
+                "offset": 0.0,
+                "color": {
+                  "model": "rgb",
+                  "r": 0.16078432,
+                  "g": 0.67058825,
+                  "b": 0.8862745
+                },
+                "opacity": 1.0,
+                "midpoint": 0.5
+              },
+              {
+                "offset": 1.0,
+                "color": {
+                  "model": "rgb",
+                  "r": 0.18039216,
+                  "g": 0.19215687,
+                  "b": 0.57254905
+                },
+                "opacity": 1.0,
+                "midpoint": 0.5
+              }
+            ]
+          },
+          "angle": 0.0
+        },
+        "global": false,
+        "spot": false
+      }
+    ],
+    "swatch_groups": [
+      {
+        "name": "Grays",
+        "swatches": [
+          {
+            "name": "K=90",
+            "paint": {
+              "type": "solid",
+              "color": {
+                "model": "gray",
+                "k": 0.9
+              }
+            },
+            "global": false,
+            "spot": false
+          },
+          {
+            "name": "K=80",
+            "paint": {
+              "type": "solid",
+              "color": {
+                "model": "gray",
+                "k": 0.8
+              }
+            },
+            "global": false,
+            "spot": false
+          },
+          {
+            "name": "K=70",
+            "paint": {
+              "type": "solid",
+              "color": {
+                "model": "gray",
+                "k": 0.7
+              }
+            },
+            "global": false,
+            "spot": false
+          },
+          {
+            "name": "K=60",
+            "paint": {
+              "type": "solid",
+              "color": {
+                "model": "gray",
+                "k": 0.6
+              }
+            },
+            "global": false,
+            "spot": false
+          },
+          {
+            "name": "K=50",
+            "paint": {
+              "type": "solid",
+              "color": {
+                "model": "gray",
+                "k": 0.5
+              }
+            },
+            "global": false,
+            "spot": false
+          },
+          {
+            "name": "K=40",
+            "paint": {
+              "type": "solid",
+              "color": {
+                "model": "gray",
+                "k": 0.4
+              }
+            },
+            "global": false,
+            "spot": false
+          },
+          {
+            "name": "K=30",
+            "paint": {
+              "type": "solid",
+              "color": {
+                "model": "gray",
+                "k": 0.3
+              }
+            },
+            "global": false,
+            "spot": false
+          },
+          {
+            "name": "K=20",
+            "paint": {
+              "type": "solid",
+              "color": {
+                "model": "gray",
+                "k": 0.2
+              }
+            },
+            "global": false,
+            "spot": false
+          },
+          {
+            "name": "K=10",
+            "paint": {
+              "type": "solid",
+              "color": {
+                "model": "gray",
+                "k": 0.1
+              }
+            },
+            "global": false,
+            "spot": false
+          }
+        ]
+      },
+      {
+        "name": "Brights",
+        "swatches": [
+          {
+            "name": "Bright Red",
+            "paint": {
+              "type": "solid",
+              "color": {
+                "model": "rgb",
+                "r": 1.0,
+                "g": 0.11372549,
+                "b": 0.14509805
+              }
+            },
+            "global": false,
+            "spot": false
+          },
+          {
+            "name": "Bright Yellow",
+            "paint": {
+              "type": "solid",
+              "color": {
+                "model": "rgb",
+                "r": 1.0,
+                "g": 0.9019608,
+                "b": 0.0
+              }
+            },
+            "global": false,
+            "spot": false
+          },
+          {
+            "name": "Bright Green",
+            "paint": {
+              "type": "solid",
+              "color": {
+                "model": "rgb",
+                "r": 0.0,
+                "g": 0.9019608,
+                "b": 0.4627451
+              }
+            },
+            "global": false,
+            "spot": false
+          },
+          {
+            "name": "Bright Blue",
+            "paint": {
+              "type": "solid",
+              "color": {
+                "model": "rgb",
+                "r": 0.16078432,
+                "g": 0.4745098,
+                "b": 1.0
+              }
+            },
+            "global": false,
+            "spot": false
+          },
+          {
+            "name": "Bright Violet",
+            "paint": {
+              "type": "solid",
+              "color": {
+                "model": "rgb",
+                "r": 0.8352941,
+                "g": 0.0,
+                "b": 0.9764706
+              }
+            },
+            "global": false,
+            "spot": false
+          }
+        ]
+      }
+    ],
+    "graphic_styles": [
+      {
+        "name": "Default Graphic Style",
+        "appearance": {
+          "items": [
+            {
+              "kind": "fill",
+              "paint": {
+                "type": "solid",
+                "color": {
+                  "model": "rgb",
+                  "r": 1.0,
+                  "g": 1.0,
+                  "b": 1.0
+                }
+              }
+            },
+            {
+              "kind": "stroke",
+              "paint": {
+                "type": "solid",
+                "color": {
+                  "model": "rgb",
+                  "r": 0.0,
+                  "g": 0.0,
+                  "b": 0.0
+                }
+              },
+              "width": 1.0
+            }
+          ]
+        },
+        "id": 1,
+        "unit_box": true
+      },
+      {
+        "name": "Black Outline",
+        "appearance": {
+          "items": [
+            {
+              "kind": "fill",
+              "paint": {
+                "type": "none"
+              }
+            },
+            {
+              "kind": "stroke",
+              "paint": {
+                "type": "solid",
+                "color": {
+                  "model": "rgb",
+                  "r": 0.0,
+                  "g": 0.0,
+                  "b": 0.0
+                }
+              },
+              "width": 1.0
+            }
+          ]
+        },
+        "id": 2,
+        "unit_box": true
+      },
+      {
+        "name": "Heavy Ink",
+        "appearance": {
+          "items": [
+            {
+              "kind": "fill",
+              "paint": {
+                "type": "solid",
+                "color": {
+                  "model": "rgb",
+                  "r": 0.105882354,
+                  "g": 0.078431375,
+                  "b": 0.39215687
+                }
+              }
+            },
+            {
+              "kind": "stroke",
+              "paint": {
+                "type": "solid",
+                "color": {
+                  "model": "rgb",
+                  "r": 0.0,
+                  "g": 0.0,
+                  "b": 0.0
+                }
+              },
+              "width": 4.0
+            }
+          ]
+        },
+        "id": 3,
+        "unit_box": true
+      },
+      {
+        "name": "Sunshine",
+        "appearance": {
+          "items": [
+            {
+              "kind": "fill",
+              "paint": {
+                "type": "solid",
+                "color": {
+                  "model": "rgb",
+                  "r": 0.9843137,
+                  "g": 0.6901961,
+                  "b": 0.23137255
+                }
+              }
+            },
+            {
+              "kind": "stroke",
+              "paint": {
+                "type": "solid",
+                "color": {
+                  "model": "rgb",
+                  "r": 0.94509804,
+                  "g": 0.3529412,
+                  "b": 0.14117648
+                }
+              },
+              "width": 2.0
+            }
+          ]
+        },
+        "id": 4,
+        "unit_box": true
+      }
+    ],
+    "symbols": [],
+    "guides": [],
+    "grid": {
+      "spacing": 72.0,
+      "subdivisions": 8
+    },
+    "raster_effects_ppi": 72.0,
+    "images": {},
+    "next_id": 53,
+    "setup": {
+      "bleed": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "outlineImages": false,
+      "highlightSubstitutedFonts": true,
+      "highlightSubstitutedGlyphs": false,
+      "gridSize": "medium",
+      "gridColors": [
+        {
+          "model": "rgb",
+          "r": 1.0,
+          "g": 1.0,
+          "b": 1.0
+        },
+        {
+          "model": "rgb",
+          "r": 0.8,
+          "g": 0.8,
+          "b": 0.8
+        }
+      ],
+      "simulatePaper": false,
+      "flattenerPreset": null,
+      "discardWhiteOverprint": true,
+      "language": "English: USA",
+      "quotes": {
+        "double": [
+          "‚Äú",
+          "‚Äù"
+        ],
+        "single": [
+          "‚Äò",
+          "‚Äô"
+        ]
+      },
+      "typographersQuotes": true,
+      "superscript": {
+        "size": 58.3,
+        "position": 33.3
+      },
+      "subscript": {
+        "size": 58.3,
+        "position": 33.3
+      },
+      "smallCapsSize": 70.0,
+      "exportText": "editable",
+      "background": "white"
+    },
+    "metadata": {
+      "author": "",
+      "authorTitle": "",
+      "description": "",
+      "keywords": [],
+      "rating": 0,
+      "copyrightStatus": "unknown",
+      "copyrightNotice": "",
+      "copyrightUrl": "",
+      "created": 1796188150,
+      "modified": null
+    }
+  },
+  "images": {}
+}
+ VCBLOBS %PDF-1.7
+%ÄÄÄÄ
+
+1 0 obj
+<</Type/Pages/Count 1/Kids[9 0 R]>>
+endobj
+2 0 obj
+<</ProcSet[/PDF/Text/ImageC/ImageB]/Font<</f0 3 0 R/f1 6 0 R>>>>
+endobj
+3 0 obj
+<</Type/Font/Subtype/Type0/BaseFont/KBMGRM+SourceSans3-Bold/Encoding/Identity-H/DescendantFonts[4 0 R]/ToUnicode 11 0 R>>
+endobj
+4 0 obj
+<</Type/Font/Subtype/CIDFontType2/BaseFont/KBMGRM+SourceSans3-Bold/CIDSystemInfo<</Registry(Adobe)/Ordering(Identity)/Supplement 0>>/FontDescriptor 5 0 R/DW 0/CIDToGIDMap/Identity/W[0 0 690 1 1 573 2 2 467 3 3 398 4 4 555 5 5 443 6 6 200 7 7 383 8 8 571 9 9 518 10 10 573 11 11 534 12 12 301 13 13 572 14 14 776 15 15 527 16 16 286 17 17 300 18 18 573 19 19 300 20 20 341 21 21 548]>>
+endobj
+5 0 obj
+<</Type/FontDescriptor/FontName/KBMGRM+SourceSans3-Bold/Flags 131076/FontBBox[-6 -211 752 713]/ItalicAngle 0/Ascent 1000/Descent -326/CapHeight 660/StemV 168.6/CIDSet 10 0 R/FontFile2 12 0 R>>
+endobj
+6 0 obj
+<</Type/Font/Subtype/Type0/BaseFont/QVCMLF+SourceSans3-Regular/Encoding/Identity-H/DescendantFonts[7 0 R]/ToUnicode 14 0 R>>
+endobj
+7 0 obj
+<</Type/Font/Subtype/CIDFontType2/BaseFont/QVCMLF+SourceSans3-Regular/CIDSystemInfo<</Registry(Adobe)/Ordering(Identity)/Supplement 0>>/FontDescriptor 8 0 R/DW 0/CIDToGIDMap/Identity/W[0 0 653 1 1 495 2 2 496 3 3 555 4 4 338 5 5 200 6 6 292 7 7 504 8 8 456 9 9 617 10 10 527 11 11 547 12 12 497 13 13 555 14 14 719 15 15 255 16 16 786 17 17 494 18 18 553 19 19 542 20 20 347 21 21 544 22 22 829 23 24 467 25 25 246 26 26 544 27 27 419 28 28 446 29 29 515 30 30 566 31 31 504 32 33 249 34 34 647 35 35 536 36 37 249]>>
+endobj
+8 0 obj
+<</Type/FontDescriptor/FontName/QVCMLF+SourceSans3-Regular/Flags 131076/FontBBox[-55 -224 763 724]/ItalicAngle 0/Ascent 1000/Descent -326/CapHeight 660/StemV 95.4/CIDSet 13 0 R/FontFile2 15 0 R>>
+endobj
+9 0 obj
+<</Type/Page/Resources 2 0 R/MediaBox[0 0 1000 560]/BleedBox[0 0 1000 560]/TrimBox[0 0 1000 560]/Parent 1 0 R/Contents 16 0 R>>
+endobj
+10 0 obj
+<</Length 11/Filter/FlateDecode>>
+stream
+xú˚ˇˇ ˙˚
+endstream
+endobj
+11 0 obj
+<</Length 443/Type/CMap/Filter/FlateDecode/WMode 0>>
+stream
+xúmìMo‚0ÜÔ˘≥KÙ¿∆	_-BHm R˝P©∂Á`‘±-«9ÔWˆ8¥ZÌ!Dèﬂ◊ÃºˆÑ˝z;L•9‚tˆõ√;ˆfpß’sk3∆vFjˇÇ(QéjøÎåË—C’Ï≠|∆X£≈eê8z˛gy¬≥“ﬂÜP™°˜¶À˚P˛Çkò–ƒû†ë®ΩÚW‡wc–ı Ë5c{-+”ÖÊ˙,O5 sF–√IiÈR%8Ü∫YQÇT¬'äø¢km‹|∏ˆªFüÃ»%õú  ˘;ûUÔ›&±±;êx"Â’ItJüa26˚C<÷^04	<Æ¢ñÒùá/máêß¿∑’îäÔ•è´≈Ù˘Á≥ë#‘¢0{€
+t≠>c∂·úÛ-lÍ∫Æ∑°‚?zô∂O‚´u—^la√˘ºÿF*#-gD≥H´íhNZM¥ -9óëJN¥"mNtO˚ÓâàDèD…˘D¥"™®≥¢i{¢=UHŒö4 PÑ‡|YQæíúÂ[QüÂ+ì3Â[Qæ˘"c:Øp†ann7(ÁP˚86Ò∫¬›(ç∑˘≥∆Ü]ÒâÉ;~Å^Îø'? ¢
+endstream
+endobj
+12 0 obj
+<</Length 5733/Filter/FlateDecode>>
+stream
+xú≠Z{l€«}ˇ‹˝§(R≈ó$JÚQ?ëîƒ)[‘+∂dS§$[÷ãñÏòt&ı∞≠∆∂\[≤ù&Y≥Ê±DqªG≤,hãvÿ£hám8 ÌÊvK‡CX6tKÅuPd¨Ë3
+w:GÓ~î,9q⁄£aﬂ˜Ó˚π˚æøw¥¿âÁ° 5=€Ÿı¸XÓ
+ÄwÊØÆ∞„˛ŒWbdÔôKg/ÃuVæ –«Å*ÁŸÛOü©˛¸]Psp}ı‹bq!¸áÔ}hÆ–{Ó‹b±‚⁄ÔÕG ¥ûª∞rΩÌÂüÄÊÛ rÁóÁãmÔÑ4ˇÄƒÖ‚ıK‰ü´_öÔ`ãÔˆˇ´ÿ„ÙÛóñØ¨–˙} ¸<Ä©Kó/˝Àü˚<˛>@4(¥ù˛54ÄÆ—Äqk$O¢ã¥¥“Æ(™B©˙>Ë&¿î?C√Èi0∞ÕMÂ'ﬂîüêQÚe¡#wËBqÓˇ√Á˜{xO”Ä6nﬁ≈õx◊pçﬁíÄÕ#Ù≠Õª‰ﬁÊ›ÕÉ+yõwÈ€‰ŒÊ›Õi¡•ﬂì¸i,a	3òQFÈﬂêk¯©rí~è,„Œ}B
+@kÑ§Õª€¯(π∂Ωßì,oÔ€°ãê∑•}O ¿ú˚ÒÓÊ(~∏π˚º∫ÌÛ~Æ‘mü˜sìqú»ç‰øÖ™c„\ü=ï„›Aﬁñ/úak'rúÜãﬂ¥√é˘yc.
+q‰92∆:2Ötúì≥¬ô8ß¶2BqÆòl·¶‚ı!ù·û+“%ÍÕ§Ka%√iÊ¯u∆ùßôLqÅ´ŸÎÎî“L!ÕCãç!±∫^Â#ÈF∆i∆HØ{à'SHŸ‹b~›O2ŒUì+1ÓÀ‰Ñ<Óœd Ä [`¸vñ´ëSÎmƒïô·˙H.ƒïp~Ê±\»◊råg≥πOÂÉå˜™?üg%]\‡mŸ\®<c|Ø‡Ô»€Ÿ;√÷÷äå;≤πBêq&xAı
+™∑,‰Û˘ ßaÓÃÃsÃ‰8∆8ƒùô‡8oTÛxÒVÊ‚ñÜπ|~°òÁ$ñœó-»≥ÓœÈ|úk&a\∑e≤9n3“‹n§É°PûìBúÎ“›\â±Öím.ÕSò¥‘ˇÚä¬»<◊:Bå€3lç≠q+Ì’¬\çÀ≤¡‚L>g‰Cy∆S≥9NbA·ó≤*qn3yE&∂jÖŸnÚ
+#m0#]‰tÓ'Ûú∏≠#Œ+L&¥≠ ÃﬂR1«ƒ	<U»HaXjÎ0◊+™êIwÑ∂ß“‹ùHNÎ382\ÿ»öQAïŒFPÑ≥ Om;å+a£8lâp=d;oÕÊƒÊ‘Gm™˘o§o∫úPF≤πP–Â;Bq^mñ(·≈·8Ø19)0∆´3G≈åWÈ<Ø≥ô„52^nìÒÈvK≈¸öQ‰ÓLÅ≠wi#ŒkÕÒ„πí∫0úoÂÆE„zú{ÃÒcπÒYk1 ∑rè\˜ö%‘fN‰JµµNäiÓéâí„4ú.Uãjh8Õâﬂ`\	gs%·>ÆÜ”kkLà≠Èú∑Ë†≈[hXÆ‰yuÊ0Ø….p∫;X	a	√úd8ÆBd¥|&J†#«sº÷H≥^e§πÀ‡Ö4+¸e]Å§”i·ØëÊ§XÚ⁄c¸µX∞%Á~≥_,Œfâà±Œ,Q1÷õ%EåfIc–,ibl4K∫õÃíMåÕf….∆=f©Bå1”ÿÚ?◊„«sKpÚÑ®ñ87w0˝€ÃOZÃ¯fdõyŸb2º:ˆP;9)~√2Uÿπ”æêYã≈yãY"b4Ãc´YRƒ6K™#fIc‘,Èbl3K61∂õ%ª;ÃRÖ&ê	€i≤Ø+∞å¡IA‰DQaB‰Ï^ìw∆xgGúÔ3;ÃM£ÿoà∆˛±à†∞æk+ƒ•*}Ddﬂ◊Q“ào$∑7/≠LÓpœ√0›&Îëö˜ò(cF>,ììÿGÍ"÷·ˇ∫ºóá˝•n‚∂ˆölÄ~à˛ôbú˜ôâ¿@ú˜ˇ2('ô˘˛8ƒ,Q¯√,¡ãñ¿ixlmÌ∞qÿ(≤‹\Pt]#ΩﬁOàœ€Á˚M?iÆÜπñ∞íi^ôâ-Æ%∆÷˙„¸¿nKXÁq›Ho°/àûí:ñª©2ço™≠!üù÷ëakÜ‹aå∏ûy∞\¢€Y∑íö),\À≤9ÆfäAÆe
+¢”=∏ßh0∆’à1ZÏ‹ë7ñ##•ÿG	1¨û™g
+"Z∏»µù ’àP",îP¬ÖÖr'Ω/+Á[æ`åq-RˆÖ1–ÁÉ€,Óê¸Q„∞*¢xp€Ö¬À”«s	6`Ñ‰}[^dBØr(∏ÊZxlÁ€≈
+‚Ge{9ZÜH˘C;4…lÖ´ 8öº‚îi∞Ñ‚(drŸ‡L>«Úâ“^‚ç≈˘–.ÓL0ªãõ˛»Ω∑#cÚ˝±è8lÚ±5∆Dé≠ı? ıLÇÔç≈˘à4Y‰gƒÚ|ë;ç¥e∫HPÉ∞Ñ—_>‘,9‘pzkÀˇ2•ˇe±∞IÙ±£?⁄ë/°|Yœ√f	˚c[^9bñp 1äñ≠Ÿv¡ò…·≥ ~¢¬=	ﬁ€ÁG≤>nñ@ºﬁ◊Á&§#Œ'ÖGñ`£kFqÀ[S¶Hh>ãÛisç≈y÷\ƒ1sù»ïsù»ïYÅ9ãÛ„#à#àGF'Õõ 2±8œô7≈”)ÁyÛ&±÷Nô7âµˆò¿A=.pízB‡$ı§¿IÍ¥ê9ãÛÇê)à¢ê)à9!SÛs$Á#àEÅƒÅƒY©◊p,ŒœIΩµ$ı‘'§^ÇzJÍ%®ÛR/A]êz	Í¢‘KPÀf	€º$g<ãÛOZ‰P,Œ/ßÀY:ÁWÃ)cV,R`V%Üî1WÕ∑OΩ&gr«uã;û∂HˇîY"e¿3) œZ§ <gñpp˚º_ì3	ˇ¥E
+¯Û)‡ønñHãÄ,R ^4K8¥}ﬁKr&·/[§ÄˇÜE
+¯+fâîØZ§ ¨Y§ ºfÆW ó-◊ÉÎ*UFrF( Á”1n_‰Jkˆ˙÷eáÜ,@ÁËPPÅj‘¬áﬁT“Áı‘∫kl6™ê	 
+Örîzîí”*!îLU.MÖ≈≠ÈÅX“ráì—®aÎKˆı•/J‹∂,≠›¯„?ä∂´ÌÌj{kœßNü&ìO“7>8ˇÿ‰‹‹ù>p`„Kﬂ¸÷∆g…ïo…/≈õø hÜﬁ@‹à•⁄t≤≠√9≤2©©î“U:Âp8‹∑€]Ô÷]1è-çD¢ÜÆ+û§«à∂◊ºVÌ
+∫Tg˝/ﬁ-Ω˚≈∂Ô¥ë£˚.&ª/lºDo|∞ÚÖ/Ä†uÛ.yõ‹C˙R›ïÑíÄì*¥é@Q&Ñ±EÚ‹$Eï œ`ä¿Ô≠©™∞°Å4h.LkâDz∫{{ì]˛Ä-1Ztü◊üÏÍË:i˝‰–ë´√â±ÜÛwßÌ€›øÁ∏spufve∞©Ó± ™â°‘dË±∆Ü Úõ‰jÒ‘8˜es©jÖP∏+©BÈÑÉ‡h0UÌ  €´ Dﬁ÷ÇR	ÆM™DQVï©` 1ΩoDôëO9‘¢6‹Í÷\ı±§;HÓTﬂÊ∫ÓPÉ_££—Â´iÙí;'ªˆi⁄sä“ﬁµÒ>@Öﬂ®ç‹C5Çàß:†(e)™î}ÂÆ!¯jÇÓ`Ö’§ZﬂÌ/øœ´Î—ÆﬁûÓ≤€àˇ–ÚÚ°Cáá/ä'ÒD<^ˆ÷‡ ÏÃÍ‡µ…‘–Ñ|õw…ó…=DDÏD°u*%ä"<4E°EP˙‹$Ÿª∆ü«Æ#B""vÅñH¥œÔOJ¢	⁄”Ω;å©‚{˚ŒF∂dˆÑöi3√K'zOÌ9Ïmhjåw>í=Áå¥Œ}O}Cµ´Ìë»»£F„å∑∆Ôˆ◊U{Ffûˇ]˜Êœ»2}§RÉ:!äóhƒG†…4[ôT	! i( µIhÊÙ-Ökk\ŒJGÖ]S õÂ¿û£ßØ/ÈK˙ôlΩ2€¯ÙÑ˚S◊ÆMŒzGùÁë O<˙›˙[o]˘vGXUœ⁄E‡≠<£†o√ã|™J!*QàáPEôÁF6ó
+ ∏:π#¶Âí¶˜Eπûﬁ‚‰S. ^xO´¨«§;È≥… ˚‹Ü[∆◊Êz›÷8ﬁulÏı&÷ÿVGﬂ˛”|}Ï©'6ﬁ%°ﬁ∂˙¿F… +ÚÔ‰tÏA&ïj$ö⁄D®F'@†jD=+£°(œ	G—¢çP˙ù≤€ÇıMïmè}è™@'∫›Âèë›ñÏé(ªìŒAóNs7ı9x§˘ÂtÊ¸Å√O&T∫ÒCÁ—éæûΩ·”‰µh2ö‹X\ù9∂rË–S√ûpÂ~ìùjh∆#*˛Oêæﬁ±
+—SIuç‘®™’®ÍDC´ä™nUn(Ω*,){’FTEEß2¸A+°@Pî’2≤ú'¡ThõRôJ`Ú˘T¿Á%‡e>V]Âr⁄uxàG∏)–≤›√¢=I∑!i_Wo_œV%¸ÙÒÂßª€˚Îı◊Ø;‘ÜQZ≠ıƒºFoßÛµßè≠l¨õ¯⁄ô}∆uo˝ﬂ◊VeèçàÆçñÕ∏Ïù8Ä£§.Â4\T’GuZ°—âqÓ ÊRf%—°j∫∫d’[§D°iETT<3È$v;ä|ZzD∏≠w{l∂Ì-ø ÓP6'˝Œ›[>•ßAÈµáÓMÌ€ﬁÊ$vÅãªøb*üœßå¡Å}{	ÜáéÌÎŸ{`ﬂÅéhk®Ø¯ΩË$ù.Àˇëûn·ÓûnÈu+Q‡≤K-QyØàÇÚÍ∫≤£iz,⁄hâH»O˜?ŸÿduÌ˚üÏ1CﬂòıvÁ˙öˆ‘∂¥g/?{¥)mjäF€ªR—p≤>‰æ◊–o¥©Æ∂=¡Æµv860›Ê|Jm˜èµ:™˝û⁄ô‰±˘^G{[[[[{«∆Î≠ıÅE©´olÅhÔ”PP//ùïIÑU2%3@q+.Ò<H∫'_◊ÓéDÓ¡ãc)áBà˛#2BVëºo≠ÎlgÔë˜Ÿá∫“GıûÚç∂≥˜\w®lrª˘ê;áö„ªzA@Ôê;!öjm¨—dÇZVCﬁû BπÎ≠WGRI¸~!¨Øo•Â∑àÕˆ∆≥Øw⁄öjsŸª_Ó≥WŸTõ›÷˘ÍµRáÕ©´™”÷NÓ¸ÿko?⁄Úc9é?ﬁ®˘vÀH<>“Úm˘&B«Ê]Úrı0¢Â!∑ã⁄‹$é ~Uô>∞¶®€ØÉ:Ræu´ΩhÂˆíjºœí√‚kÂÜëÚå†·Û∫´v‘ìz€v∑Ë≥^—-Oo˜]§·;√Ÿ_ß≠m{R·ÓŒßˆü>#¸?j´èx¶ˆ8O û¨føØ–‘zÒ ∆$ç+~œqG[S@Ñô`hÛg§ñæçj˝ÜãÄíÚ’‰% œÉê´ì V˜€πåby9ür»õ≥öT´eΩ›I˜ˆç˘›âØª™MØuÜ+OM–ñ~XWK»yÕ&uò sxü˛94˛ÖJÑÄ	´8E~„¥∏%…T0ÂÜêzRÏ9M	ôŒß 4hµ"˜=—h“fªÿ§Ω°5ëπÔºÙ“w¨∏m°~r4„ì‚±ß°1HUÕM®*ÆbÎ~–¥≠R›\ÎôIù( ”‚ë≤äb◊˝±ìOy}^†°Œ€ÏkÜûp´€Ó™èÓWâÏ/ëh¿'[â—bÛ˘˝¢^ö∆¢ßŒúÓe⁄t§˜—Xá∑Ì˝Íæ„’+'Æ
+÷Oˇ6iùx9˛˜µU Hl$¿ü°Åîóå…` X≈TÎ0u’≈—ﬁﬁhKã!Û«í<—‹øüPïΩΩëÆÓ«ˇv ;éµEGáfÆãw@VË˜Páb ·$
+u"˚ÑHÜ¶≠Wﬁ≥ì"eÂ7"¸§Î´˙T0ÖB®≤Ù‹|™@Í‹¬!nª´1ñt=}<Â≈À}jl¨5õŸ”]”‰¨wõÛyÚ‹-ÿÛh∑S_RïP§˘ ∆V$ˇIo†ù)SàV©rÂLYôÑ™jßu¢i´öh#ï®tãèÕ_û|!˘ö˘&…[ˇ˝£ëjz„ŸûyÛY´_äk˙˜˚˛dÒtı¿œ`S~"ñﬂ‰∫èç≠}Ï∆ﬂŸ/(ˇ¥¸sMÒVí?;µøı¡≥¶˝Ç<iÁ«O◊ë•Éõø Ô°ï|C4ÜVÚW·ª ˘4‹Ù Ü®éV:à(ı£Öƒ1I0§ÿQG´—Aö1DLL–A9&»	∏i´ºé‡y|õ4í'…◊…◊…/Ë˙%eØ⁄¢®/´ˇ¨Mhü”ﬁ—#zVˇä˛É≤ç~¸úX@(é‡E|¿?T9!æf.¸µ¿y∑ö†7 4Ö_)”
+“¯Û2≠¢w ¥ÜÒñiåú/”6ºI∂Œ±√A[ tÍ®Y¶+—EáÀ¥KaÙjôÆB∑ˆ&æÜ.ÏEí`¬ñ1áE0¥·V∞ÇKÿèNtäüÁ‚(ncò«2.†Ì0¡pKX¡90Ã`W∞àÀ∏äE,ÄaÀ∏à0L°àB´√,ñ±äÀò«"´ﬂ9√,ä∏à+`H"çeú«íH`/z–Ö¬0“ò∆Å]˚∂v%ﬂﬁeaßë∆»«»`€¯G•ÊW∞$ufª§û√2V§›q˚êê˜‚ .†àß∞(g∞àÎRFËïà_¶Án›ñ§^E0¨‡≤Ù˙¢îpOÅagà◊í‘U¯_ÃN‡¢åÜÂ˝Y¨†(g÷ô±ÄN,„≤<…⁄#ha◊™å”e,Itbáå,äX≈y0#Ü#eÏØû'+xó∞à„8W∂Ô~^Îœ`◊§ç˜=pK“#¬[ñ5BÍBY„-{g1Ü	0LÀÛ/Ó:yb◊	"SåVŸÕvÀΩè´(b	ÁQƒŒKŒ˝º—≈éIz˚¡ŒÃKﬂ^¬äÙÆ–·<2g—âiåb‚M~πè‰hEm´€q∑¨Ò’6ÑY0åañ’ÀlÛ1ÃJèúƒé„¶q«Â|H˛Ü∆¶pc≤rÑwg¿ê¡4¶0,wåI⁄‚ç åúB„ìqˆbŸ?VƒD]\í⁄_ë∫[Y∏Ñ∏$}.4ˆœbQZ¯øè0√ôÚ©[{Ø»=ÛX¬â—^9ãUq∂ús§/∑r„~ΩX!∏V-›Áü≈≤ÏsóeÕâSû.◊≤»VK'´bW~Ö®&˛O9Sæ?7ˇ]˘˚B‚[N+Fq3x
+NbGpGa‚N…È¿,™1Ü6Ò;O∑›ô\âêœÂ9±~<u©[:U˘ªxÓ¬«FzPÅπ‚]≥FΩlü≥?™’˜€M[´Z·(≥~Gô~JˇÑ˛∏öU”zRk£íUì™lπÕn7ﬁÆªÌª]{ªÍve™"Ö
+TvîPü™DÍCÛõ‚V.µíWéÂxÍïúò/ó⁄ƒ¸ñ÷ÜÛ¡RT,}À˛<àöze˛¯C|Rﬁ˙ãtE_–sÍÑ:†'¥≠®Í∏E6_‚ÍgK√7µ√√ ˛Wf/∫
+endstream
+endobj
+13 0 obj
+<</Length 13/Filter/FlateDecode>>
+stream
+xú˚ˇˇˇˇˇ ˆ¸
+endstream
+endobj
+14 0 obj
+<</Length 511/Type/CMap/Filter/FlateDecode/WMode 0>>
+stream
+xúmìMo‚0ÜÔ˘≥áHÙ¿Êã$-BHàƒ°*’Ó9ƒâÿëì¯˜´¯⁄jµ@ègÏô«å˝o«˘Fôœìü!ΩsoF[ÛºxÆ:œ˜w¶[÷√≥buèˆKÍ¨©{®8Ï∫<ﬂ?Ë˙:*æÁ¸/eÀóF%L5®˚¡¥ûÔ4√ïó4√πûË†XÕp£¡Û˝_l˚∆Ë%EûÔÔµ*L;5◊{Å‘†‡Õö˙»ù≠¨T¢”T◊ãbRM=πÔ∫≠:∑˘xÎn˙l(Añ;…$"
+ﬁ˘“ÙÉΩ—Ã5ˆ@äœàºZ≈∂—ö›õ˝<é]wÂ©I
+›*kÂ~ÉI˛•jô˛\Käæñ>nÀ¡Ôg£Ó°≈⁄(Óª™f[È{´0√5≠ ≤,◊S≈‚Iémßs˝ß≤.=Z”*≥Ì⁄QJAâ£<-@PÍ(ñXÜ}(E†GPzr¥»Aê‘€"s*PA:€!&’˜ËEN)+E”ÑaäXø:ãƒ/¡/+A‚'1¯eè Ò€Å‡óÀôÀü@ÀÑ‡ó√/Ç_éõà‡óK¯•r&¸R‹n$~0ä·¡/ŸÄ‡∑¿∆Kqg1¸bâ…ˇW∏1ëyòfzüZè÷≤‹≥p„8Õ^£˘Û}u¶õvπè{ò˜7>—k˘‹	,B
+endstream
+endobj
+15 0 obj
+<</Length 7089/Filter/FlateDecode>>
+stream
+xú≠zp[◊yÊwŒ}  $Ä 	>.x	Åí"¯íHë  æƒß@RdY¯%Îiäí¸àcoÏÿg’m∂ìI<q¶…¥õvw| µäwZoºÕ*;©3ùx◊…n&„ÏÏ®Ó6”m¥j'πsÓ(Rñl7[p»Ûﬂs˛ˇ?ˇ˚?Á  lx¢”≥≠ÌO{ÁW |@fÒ‚ö≤ˇèµﬂàê∂cÁVN/¥ZüËa¿a[9ı¯±¶´œO%«Ô_Œ.æ˝Éç% ∫é_ŒZnK
+4é®?~zÌ±ëüöÄ∆S ærÍÏbˆπ?˙‰†… y:˚ÿ9Úøä_ö2 î3Ÿ”ÀWãΩ@”3Ä|Ë‹ŸÛk_+ﬁ;¥˛¿ÁVóœΩÛ S_⁄R ë Pπ	†Î4`‹…¥†VIDÅRÒ]–M@êˇ&b”àBŸ‹ﬁ€¯ ºGÜêW˘πI?œ•·|ˇ>p √¶2@K7ocÛH A/ÛùÄÕ}eÛ6πµy{≥ıÓ⁄ÊmzÉ‹‹ºΩ9…WÈ€˙˙$0Ä"¬a˙=Ú!¬a˙6yø∫ªﬂ†2ﬂiÛˆ~/yiã&Nû›¢€&˝ãª“–ø–˜k@?˙9=˛ÎÊ4~∫ﬂ‚ßmÒ≠¿èö¬0üJ+ ¯u8ˆè3yˆPäu¯Xc:sLYüO1»~”3’üﬂœêfà´â+ àgbaF4¶déÖ’TøÍ3ASñÆ
+nbqÊä+ôL,G›ÒX. ƒçœ=¶0õ h<û]b‚ÃcW(•ÒLå˘ó´¸|ˆä√CbU
+£q5v≈E\ÒLLeòI-ßØîéf¢∆ÑÛƒS|?VèÁ| í¬ﬁòab–ïFbè-1y(ÂgB ù|(ÂW˝æıî¬ffR~M˚÷√°ûtZ…ÿŸ%÷8ìÚÁü÷∆◊€8Ê3)Âò≤æûUX—L*„Sò¬◊ä8‘≈°Æå/ìNß}åò-æ»êL1åsd?≥≈}„¨ÜC5„ŸÎ%X‰◊%,§”KŸ4#°t:ØAZYbeq5ñ3ISÜ&≤K
+3≈gRÃ§∆òYç˘¸˛4#ô0ìus3!§,ÂL1Ö/ru}Ü¯¸/≥dÜô‘ÏWò9Æ¨+ÎåÑrmRÄâ¡˝©Ãå/õLß‘¥?≠∞Ëläëêè€%/Jòô4fâáÆÄn6kÃ¢∆TÖAçe]8∆»"#fj3ã¶piÒ≈Î"ŒÅE3iéíIË“iW,ƒábÕ˛≠¿±j;…fp!!ï!Œƒ@FZW≥‹©∫±·„aäèE∑∆ÑÄöM[ÿ@ŒÍgRú8z?"è5v’nÉ04ìÚ˚T∫Ÿf≈Zé“!∂îMÑYâ∆HFQXq|g†∞b5ñf%¸)ôRXâÓ/ß¶∞›( uãÎjñ9„e=£0ßS√¨TüKÂƒ•D∫ûŸó’«¬Ã•çÔOçœì>∫ûπÙy∑ñCi|>ï+-ç3íç1gàß£ÅXÆòˇ)°Å#e™¬Ñ¿L*«Õ«ƒ@l}]·€ñ4˚UF≤ÿg¨s–g“¨8>¬J‚#Fw:Î.Ã.5¡Hú°ˇ
+!D˜ñGCth.≈J’ò2ƒjåŸUf…ƒîÃ7 À	úp!ãq∏’#Ÿú€b/Ö|uÈ0+”rÑ¬Ã´ÂÀµÂcÖñ¯X©ÂD>˙¥úƒ«*-'Û±ZÀô¯X£ÂÃ|¨’r>Ü4µ`&g∆ÁR™“¬»√<[¬L€∂X∂µ¯®±ﬁ∂‹Z\5¨8Ù@=…˛©°*◊sª~~-%fuZéQ’rîèıZN‡c@Àâ|j9âèZNÊc£ñ3Ò±IÀô˘ÿ¨Â,|l—î>=`[5%√ 3J\e$√c"Àì∞Ö«lõ∆ZC¨µ9Ãviä2¢<¿õj∂GÂÖ˝C1|\˚ˆÇãsyàG€’úìàg(’ñ÷µål3œÉp:4•SóºSCgËÉ{2∫Ø,|e¢˜ÂDø⁄ìÎ Ækó¶Ù)#êü!ûÌ	≥n≠≈€f=Ö H|±'Ãvk9ä≤Ä“¢åí¿h`l}}DQ≥Jj¡«´Æª“Cà«›f{4Ü2ÊUcL01†£Âlà1k<¥ºﬁ¢*JﬂzOòıÓDSZ~LVclÖexMâÓO]IÒ]ÉRe:∆+mQ\YWu
+u8√‰¯ΩÈö·’ŒËJb<≥§2)û]öI11ûı1)û·ïÓ^ö¨™(L™√Ÿü ä‚√ºc≈ı]2 ˝6Qçö*«3‹R À§pebê‡BÅÃRæíﬁ›+f}[(ä¬§`ﬁj_OòÌ›ZbE˙˙∞:¬7Â^Ïﬂ2!W∆∞4√\™EÈS˝zøÕO*\Æº+ò`R`l˚Ÿ≈p‚˝¢=Ô-ïá¸¿6I‚we¯Á^ï.éj™“¬≠8ÃºÒ‘å/ôN)}Èñ\qá¬lp«j“7≥c5v_⁄£àklOË√6Lh¨7¥Æ(}<∆÷{å ‰xkÖŸêÆ2èœ†a˘,≥©1Cu†™“ß¥®=y˛√ZÆHƒ
+$ˇÃê˘óäbÆØc}jèœø-^¸Èºú#Z{B´åj9ÙÜ¸‹g\–º6[&”<F⁄_œpWÎj≥}ò◊r nÎn≥	çÌn≥In≈!UiQÜ◊’l¡ZSh6
+≥iÌ
+0
+≥Ì
+ˆkWà>ì‘Æ}fñ„åÑ¬lé„p`û„p‡ «·¿AÌ*Äx(ÃR⁄U~t
+ÖYZªJåπC⁄UbÃ=ƒÒás<zò„È–éßCG˘ûC°0À=9êÂ{r`ÅÔ…ÅEé3
+≥%é√Åeé√Åcá+∫\âPò◊Â‚–	].=¢À≈°ì∫\:•À≈°”∫\:£À≈°≥Z}[<ß?±h(Ã5¿¡Pò≠r£ÎO±Pòù◊r$è≥fÄÁÇéCÚ8µˆnqΩ§?Èè ßx‹ 9˙Zé‰û4@é	‰Oi9ÙoÒ˚§˛§£?mÄ˝‰ËˇJÀë<¬ßê#<kÄ·9-áÅ-~ü÷ütÙÁê£ø`Ä˝E-GÚü1@é∞nÄ·%ÌäU?Ÿ2ŸwE§¬PJı˚¸Èt,ƒÃÀL®üy¨–¨√êêh'˝<XPåRx–çx‹ÆRgâ…D2@†V@	°A)9*B…4‡∞K"NIˆÜ"Nø3‡ohPM›ëÓn’+t7ß)M~ºqôê±±´K‹˚ªÿ„O?MRü§üøsjœs++y‰“•çóoæ∑—Nﬁzè_Îë‘Ôˆ7`Cs¥¡ZdDJt!.NÇêKì¸MΩ@ßÙ$∂RóS≤WÑ"Œà3“1π‘ì'ô§o˛˝Îá>wàﬁÿ®›¸O?˘ﬂè<√/‹oﬁ&ˇÖ‹Ç	
+‚—h5ëƒB%:Q"‚äL !AxjíD≥&BÈìt b&UxÀú≈f≈¢H"Lƒd∂óÖHù,õ"A°.ÏÏËÍä¥óy‹≤…_ViÔÍˆ 2)™Ÿ›d∫”<Ÿ?∞‹sdë“ç◊Âá˜™{+jîiÚZu¥cdﬂ∆Pﬂ˘ôÈ’˛O∑ó€ísngWYï˛Ç …Õ˘5π¸«h±@$‘TSQr*
+„Ã2ìäVCíê%∏4i"¢H≥†Ù…Iô¬„¬îoúYgRQ?¯2$âdA»S˜Gt}4∑è¡(ùNG›7‡´p+.∏ıN≥Ω"‰uFºëÇëdµ.ÿ‡ı∏⁄ª:;ÇjùlÚîï%&¡?:≤–{¥ß.^G/ıM˜’‘˚˚ˇä^Ì©j|·—‰≈˛ö ˘ØyÂ–Ãbù≤YÂ’c¶|Ûü»0˝º8-rôxd:1ŒT]%AXõî!Ù®H(Ω4	Y∆Çâ Ob «◊©È≠ß£Ç“ªÕZd1õdIÑóxπÔΩu¡Nß⁄Ÿ›ÒD<™”]p˘ﬂMÌù(zˆY≥Ω ·tµZ“c§®_zÂï¯∆mmód⁄Sd’e» }d£EV"P!óŸõóY7Î≈Iâ z∆ÓYæ O˘¢>PÑ
+'Ó≥öé¿„,≠WùN≥Ω*·Çvvp”{MAµŒ£ãúÛ6óî÷T$VV»W˚•…}-¶>Àë…¯∆√<˛"õ∑Ié‹B%¯QáÉZ[„µÀíHh>¸ Aà.ÈSì2EdâÜ5"ØÍÓ:·Bâãm‡∏>î«áìÛPÛT˘|Å™@ôß¥ƒjA%©4ÂΩ”—’›‘c´¡à:ß⁄† rC{WwßÉz‹eﬂﬁõº¸Ji®±y_µR∑∏'=ì0	ı”^5™&3MÌ∂—XrŒY€•*•=ﬁ∆”m¸∑=’M	•ˆYã“¢4™‹á-õ∑…k‰™–Ì∞J*lT†ïÇ0¡•ë#dECdØßƒa1°äTIˆ≤êt∑rxM∫∞≤g+îàkxﬂ‡…˛∂°ä&W´júã˚˜î’◊L€˙Vgí´}JEª≥¨uægv•“›^≠Íπ–±yõÈ+PçÓµY©Dk*® “	HI\)ˆÑ!ò\¨∫ WôN!äÈCÖÎT;#NY&á<?1ı‚¡ƒ√U-±ˆÿBÁ£'‘®Î•wjOÿˆ·‰#_H∂◊vT÷^L~‚w<•<¥Ò3àÀx ?°óaEkT„°,RaÑ‡(ÄµIà¢tT&ítA‚eﬁ
+´ìLvo2?è^èﬂsà<±Ò£˜ﬂ'ªËÂ·∑F˛~[˝„rn|ÊöK†ºÉëÍ“’5Jõ$M$§ºä\‚Ê»{l€≤ÎAî$‚Qi‡Ü[u’;e{%oOÖ ÁTùFΩsÚjßNµOé$µ∂@oÄ‹V[≥o|è4%˙ÉÅçØÄ†«…˜©+¥h(ëËAÅë@"‡~‘≠D•È{å§ªßSØKû^ª6xÌ⁄Ò7˚ﬂ|≥ˇMû”≠õ∑…èËΩß¸e¥§àHƒ[FEâNîëåö
+/=;À<≤Çº#µ˝˜ È	j`ÊÉj´©|(∑è¡à€‘Îqì|S)vÿmf.‚*T‚|î6tF
+Iﬁ›π±ø|ËLo∂ªπ_g&°j¢"⁄Wªª¶a 8l˚Ù„”Á˚k*g_ø”≥ª™i(æQÂmùÌ9∏hƒR9@øAn¬èÜh}Uâ, î–| ¬Å®~gEÖ·i!‚*+„ŒÓvmÉUπ\&·’åò≤h.6è≥îòD≥√42ÛÏ…Aã√,öä-É‰Ê∆ﬂ¯c1?©ÿU±.
+%¸ø—„|ÛüCz.õùÄí	rqî"+í⁄bñD8àC,t¨»Vß˙zKS“Q$ödk©ew]∫Û{ÆB˙Õ Ù◊ÙÚ}Ù^˚Ìı~1/*5ã÷2[zÓÄ≠‹*öùECÛü9yƒÏ0ãr±9C/o|©Ûëûûìdy„K'ËŒ9≤Ö∆Çµ„mz4EÉ¨≈"óŒO#ˇÚU√©◊å_˝ä^˛…∆7ŒX∑…Øç| 6#˙ããà$Ë-Å@&ÚÒæ}ö”Æ˚a 1ùNﬂìV˘3¶„‰iU8àÚiunÉ—=iÂ∞ÒN!≠§∫`ÉjRùèiÎ–÷∞˝∏FöÍ∆¡KRˇt„—Öﬁ£√˙y-™*6u;ΩÒÌTu√ÛèŒ^Ï⁄~\’˚Ê?ê[(Ü·hÛ∂JxÙÊ{•≥DÔñ>ßœbB1)ñw∂§ùy‹e§∏we``•∑Ôÿ¿¿±æÅ……Å˛©©|ßÏ[MŒ¨ˆ%VfÁéüõ]…˜â#‰ú¯Æ·[Ië îLXˆÂ}a≥cû¸Ωo' ñßKı44ZÜHÙÑ…≥,3⁄∆÷È‡Ó™Ît"·ﬁ„ˇ°u¬Y__∏}&ﬂÆç&S>⁄\Ì-µ∫äk„‰f™•´hX⁄˚7n‹ÌóÙ‹hâÜ\¢ﬁ0ç€÷:€öZ!2∂5µ§†Nnı4z„€K˛ùM≠∞'˝9π?æµ(ÂEÇ(àÖ6]fÒÚU÷líÑÌ÷´‘M¡QHñ.‹v◊á–)∑$ˇﬂ∏~µTu’◊;-ˆÍm]€ªCM”÷»≠´LÑzäÉS⁄¯XRkÈJ$µ÷ÆÑﬁÃwiM›«7æí∏˛6Ä¸grv¯£52° ÜÀR0¥ˆ
+ßh/ﬂYYÖ◊_õ?lıZE´∑Ë˛Onn¸¨~TUGÎâ{ÉÎ«yo∂Íº+—óâ¸ö@@ËÁ}â,{ú∑á2èÕjí¯°ôFΩu¡ÜnΩ;tÔÿ‘AïT€JKùM]≈÷7Á≠V—Í.:8ÛgÎ–_ÀbTÓ◊ìøŸ¯øµ£u˛QÖÿÔ‹jõon"‡
+ΩFÉh  #¯$óp|Û6yã‹Ñ/_s⁄(øﬁÁOhÇ~è·)∞ ÓºFxÛK¢x¡XﬂyÉ∏/Ââ∏ªù%≈{Ôèn‚ñÔÌèŒ¸A‚›…—ŸP[∞∑é˚∫n¬ñ}òtlºìËoëÙFÂDcõaı™Õ€‰YrMËàÓ*'≠ÅﬂÁ
+9Ω¸nªT˚ ‹fM§ÈÆÂ˘∆ù¡`C›∫¨Âkõ∑ÜÚr˜◊ùGÍÇ P∏≠MiØ™è5•ß√SU¡änKhO88jö∂¸mïU·⁄
+ø∑»Æv6ˆN◊ñ∑ñ∫õ´¸u%ˆ˙n≠!÷»Âu Ñëõ®@0™∫&"ﬁ¬moX*PQZQ™óñÓÜà7›ìWm»7vì„’ﬂMZÀÌ¢µÃ⁄{‡wøú±W:D{π-∂ÒﬁIW≥€›Ï:˘Û|¥LÛxBﬁG¡øŸ*–À˜Fˇ⁄GGˇ[o•óù5N—YUzz˛mzy„ÀΩãΩΩãΩd·Œ9£≥‚ﬂ'—onÑ¢ç¿√¢∏u>»Ô·.uÿ¯©9‡ó˘>Œ|GQUß”pÉ™z}ﬂô˛ÁOùZ80{¿zπ~~tei„7dtpx§õÔ' º©êüë[hG?¶H jÿ©(è…‘"n»]V"CîdÒL¶BÈ—ãkî$ÀQX,&mƒlF∂à Oo~«NÍ¬˘òÖûÕ§u˝Ï¸€m ≥JçtDFS—©==ë˛é˛ps}ùØ≤¢ºÃçv“nø{7ÔnÙhÁ˜£≠´u∆]3Ó∂µ˘¸+#˛˛H«˘E˙\–_ZQÁ*ohü€ÂÆ∑}ŸYﬁ6”ﬁPg/Ï:2?ﬂwf¢yo_(‘∑∑kx.“:ÁóTñèøõ®›]&Z´j[Ï¢;Íúj6IbIõ?2—‰¥˙‹ﬁöÓΩ·âVíËÏÏÎÎÏÿxqo∞ÆR]ÕûÜ#Ôg»k¯wÙ
+$ÏΩ&J¿kYÄü∏âıòªH¶|Q'x˙‰4G)! ”Èh 	R©`˜Ü\ìi±DH	%‰µ?<|¯lnbpÛ6ÆìˇAPêDÊ#,9êÎ‰Î,‹¶iò^ÜıQ©LÔ&‘∂Lˆ¬Î¨(Ùî
+Í’Œ8†óïyúá˙[óZ"ä¶ôá˛÷U_"J2Ωºq‹?Zy$BÊÔú#_è÷Ô:ﬁπÒu^Ô Úz&û√T	B÷
+G &òúŒ¸Üjßﬂ£:ˇÁw»ªﬂ°˚ÜáÔ\”mßÎÜUXQıÍ’ë™£IÇïXÖ≠`1¬‡©
+U≠(WUõÍ´V’j·Ç÷Õ¯VQäÍh•H@tı«té .`™>HÌÂ!oCWWÉ\ßn„wá⁄ïiπZ_°Üˇ®Õ5–H™´|µ·h õﬂ•˚–MØ¡äÜúºî‡Ô£ í.HK∞ª∞9	Á6ˆÂµµÂÂµµt_uEyMMyEu·ÙÉØëõPë?⁄ÒXπ@∏’¯Àt¸Öv2In]ùSÇ}˙ıW^8x¥∏Ôa¯€rº;æ˚E}‹?∂~Áã?2ü˛\ÁBÛﬂk„Ô≥ıÔŒôøpÁã{Ãgç˙ªÌ”H_Fö¸$…? LCHí$ q ı('øDÑ‹@=ÅZåCTEí¸u4ÑV˙}îcI°^Ú˜8Dõê§5h!!I$ÖΩHí¿∆Ò$®ÇqÚUTë?áÉ
+ Ì¬!ÚKÑÒ>f>È8DÀQ≈aºèV`Ûª¯Ön≠Q\ƒ[dÅ¸˘3Í†_¶Ô	{Ñ„¬[¬/≈œâ?ñä§îÙåºG˛Ñ	¶=¶oôﬁ3∑òwõøj˛µe∑e≈Új—´Eﬂ/˙©’g›kÕZˇµıõ÷‰ÌŸàœ¬ÜX@1äÁ2Äørÿ¿ˇ•¡[–ÔÛÓ!Z |V∑)á	*ÒŸ<L·¿‰a£¯ì<,n√ëê¬oÚ∞å ôÀ√&¸y"õQDKÚ∞Â¥2[—N€Û∞]PËRv†Cz_áÇv¥°(ƒŒbÀP–à„X√ŒaZ—äK˙O≤[8-XƒYúF+ö†A¡%ú¿éCAÀ8èe¨‚"ñ±√8ã3XÉÇ)dqöÔ†îcgq´Xƒ≤R±˝	
+fë≈úáÇàŒop
+Y¨"Ç¥°ÌË≈ àaΩ;®¥ÑÔ°5(¶√Ëû«	]6eﬂ„8ã5]ø3∏ª–¢ˇ∂°ßë≈I,Î«∞å«ty€—Ç.„„I≤S€∫¶Y(X√™n„e}üUúÑÇ≥8vèwNËskÛßyú—moÿzk»ÍOœ3XB+ŒbUÁd–pòkwA˜ *NËÿ-€ˆòAVóUA-P0ö«˝¯Q±Ü«qÀò√Òº~w£Äkk∏§Îx◊ßpB∑∑ô°ﬂu)/qAﬂYåa
+¶u˛gvpûÿ¡Å«ÂΩ~.¯RŸ&ŸŒ}Ô˙„"≤8°{lßÙïªQŒΩ5åAÏ◊·5ÏÅrèuŒcQ∑Ì9¨È÷Â2úBãÓã¥b√ò∏Gíè∂—í>^[¿Ö-ø⁄qÛ‹ƒ,åaV©ÄÇò˛<ÜY›"1Ü9åbÛò”üëDÉò¬∆0§”N#…ˇ√âiL!°SåÈ∞±6¨G‰“P0é1áÛ^Œ€«œés∫ÙÁuŸç(<Å”8ß€úKŒıü≈≤Æ·?ﬂ√
+éÂπhœÎ4ã8Åc:&˜.∑
+œΩ,VÚQ¡qVqZ∑e!6ÓÊã|’»•ªÎ+8´WµU=Á8WèÁsôG´!ìë±k√´-øUÃ[ä˛Ÿ|Ì˜˝.z#Ä)åb!`	£çÿFp”ÿÉ&!âyåci∆R8Äá∞ÏC™±›p¢òPºc∫pÊD[§ç_Y∆Ø„F2ï#‰siFåØIùÀ¡ãZˇ-û:˝˛°NX–¨œ∏◊ÕüWÕÊÚ>yèY3’ãñ¢¸“øëüßO»è»á≈1&G§F™/ïƒ≠uo(oTΩQ˛ÜÁç“7oX£ñ(,∞6ÁP¥"˙Åæ¯MﬁqπzÚ‚˛ãæò‚œKâ\#ænÜ1ÅD⁄ók‡Sﬂ2?"F_\ú+,O‘˝Y˘9∫&/…)qBÏì[§ µ8öØìÕO3ÒÂE‚™¥$#¡_J¸?˛∫p
+endstream
+endobj
+16 0 obj
+<</Length 1335/Filter/FlateDecode>>
+stream
+xú≈YKè€6æ˚WL”®aÁ¡Áµ@Q ∑∂æ%πƒ≈nÿƒ–ø_ê")âíÏµÏ Yd9§§y|Û á˚ﬁ∆¡XÑ√	(˝úü”Éb$é=ﬂ9¬0"wˇÓûvÓæ¨4Ç·ƒ+. úüwøÌa˛ı	ÅˆOcπ˚”˚_> ‚D #ÁQ:¬ÚLw¶ê¶m]?•ﬂ_'œ˙ŸKøF“ëÔy}Ì>ÓﬂÌ~ﬂOM®h†
+ö»Y≥Hùü¡ ∞·TË©cOyG`À* üÊ¬¢ù¬‡5ßôé0Åü®c¢"t«»∂âÎÊëé∂˛ˇÎ e‡? xüﬂ[–˛©ÍùÄ=+Á≈Î4è"Öùb≤d´*á›ﬂk¬“O+fÜ[9—ßÖuJ˙zÖúq/>9ΩŒ'$ﬂÑu¢"Øa8`£1« &Ü@^gFl∫®£&ùµ’lÔ’∂gÖp E‰º£»0ÍãÃâ…XoPi14q<J`â•ıÈ sÃ∏áÒ.ë–G„"‚A»/ó9“À\≠?ìRÁj©kÎ[«µÊ◊1µÃÖäFéoV∑Áˇ“Ì?œŸ¢yªX|ór¨Gzú/Ûü&≥ÛHíEp-∞ﬂ$…é∂®ﬁ7HÕXƒ3^€mÆ◊5Tnú—åÏ(%AOÕUÿ*±~0 í3f[‘ﬁÖ»‘ÃÀÛ2épc…£aŸ+9¡fE^>∞t∫∞uïD~8Ú¬R`µ®ƒ≥6iwe’ó’ôG4y`qJõ €*»›+÷/%s}Apö5KìâÂGç6Vl!ßPÇ« ô√ƒå@z æîñ9§êª∑ÂÿH∂@w¨ßù!íØ‰ ìÂ∫A∆≠uØ(XjÖËF‰≤(q~£§Ô6À˙2¯∏¡"8‹ñµË®∫WèËå7»’{—B≥ΩØyö§ﬂıfe≤©îMÑ±i‰¶¶*≈∂ºõyú«≤J—≠2›(L‹çç’y≤€Y«V∞Æ
+ö{˚.mÄ%–I¢é‡ºWbiEñîEÌÅçQbÇqï◊2ãH+≥ªª¨©àÒ*X# d[CÇ1 XÁà∞„<áJÉ
+Y‚ûpﬂº`“£ìåºπ£õ¸¿~¨`ˇ*o<ªéß∆èïê±π)‰∂x~GX)R6™éHâ“¿"Y5Å8“˘ç~›Næâ≥x˘ê(ˆô√Ëv=/vÈ≠*#≠„‰õ^Ø√≈‰πn_ 7Õù—\≤VÅÇ"¢Õ\Ã  á¸PÊ_è÷bœ1[Sôp#	qvƒßá#˝Í◊ÓE$"[íGvﬁàñˆ·º◊Ø€…76[›S8˜xΩ«ì©#èßuú|Ékˆ„@4>™Õt∏πÕ≥ƒ0Hı®’õÿ⁄%∂—l˚}∫W„)∂ﬂ´{uZ∂⁄>¡∏9µgë"£3é^=µáÁrVjö∆jÇ\D“9	€ÓÆıß◊ëÜ¡Vip¿)>).~X7¡mÒ∆õâ»OS«ÃÄ\Ìø1“ƒ¶õµ{èn]=Üt¡xJkTç>ƒó6ﬁ6Äï`›Ü4Ö‡ñõò7+Õå∫p˜∞ﬁO˛xŸª≥åvóÆ n)?”Z0¥sµèi«Eâ”¶¶»=75Gﬂn-l*‘®çu>oUÎ€¶≥}kı”∫{7]LL´¿–K◊€ª…‰h5OÔº≠ª7ÍGù¶^∏g¥úÌ≈P›&‚¯sáM‹=¨Ó]»¢,kÛBT£:"nÇ‰⁄‹b˛
+endstream
+endobj
+17 0 obj
+<</Title(opened-tangent-join)/Creator(VectorCraft)/Producer(VectorCraft)/ModDate(D:20261202050910Z)/CreationDate(D:20261202050910Z)>>
+endobj
+18 0 obj
+<</Length 1137/Type/Metadata/Subtype/XML>>
+stream
+<?xpacket begin="Ôªø" id="W5M0MpCehiHzreSzNTczkc9d"?><x:xmpmeta xmlns:x="adobe:ns:meta/" x:xmptk="xmp-writer"><rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"><rdf:Description rdf:about="" xmlns:dc="http://purl.org/dc/elements/1.1/"  xmlns:xmp="http://ns.adobe.com/xap/1.0/"  xmlns:xmpMM="http://ns.adobe.com/xap/1.0/mm/"  xmlns:xmpTPg="http://ns.adobe.com/xap/1.0/t/pg/"  xmlns:pdf="http://ns.adobe.com/pdf/1.3/" ><dc:title><rdf:Alt><rdf:li xml:lang="x-default">opened-tangent-join</rdf:li></rdf:Alt></dc:title><xmp:CreatorTool>VectorCraft</xmp:CreatorTool><pdf:Producer>VectorCraft</pdf:Producer><dc:language><rdf:Bag><rdf:li>en-US</rdf:li></rdf:Bag></dc:language><xmp:ModifyDate>2026-12-02T05:09:10+00:00</xmp:ModifyDate><xmp:CreateDate>2026-12-02T05:09:10+00:00</xmp:CreateDate><xmpTPg:NPages>1</xmpTPg:NPages><dc:format>application/pdf</dc:format><xmpMM:InstanceID>VNM4EC2FIinKXyN2rjpKmg==</xmpMM:InstanceID><xmpMM:DocumentID>VNM4EC2FIinKXyN2rjpKmg==</xmpMM:DocumentID><xmpMM:RenditionClass>default</xmpMM:RenditionClass><pdf:PDFVersion>1.7</pdf:PDFVersion></rdf:Description></rdf:RDF></x:xmpmeta><?xpacket end="r"?>
+endstream
+endobj
+19 0 obj
+<</ViewerPreferences<</DisplayDocTitle true>>/Type/Catalog/Pages 1 0 R/Metadata 18 0 R/Lang(en-US)>>
+endobj
+xref
+0 20
+0000000000 65535 f
+0000000016 00000 n
+0000000067 00000 n
+0000000147 00000 n
+0000000284 00000 n
+0000000684 00000 n
+0000000892 00000 n
+0000001032 00000 n
+0000001565 00000 n
+0000001776 00000 n
+0000001919 00000 n
+0000001998 00000 n
+0000002528 00000 n
+0000008331 00000 n
+0000008412 00000 n
+0000009010 00000 n
+0000016169 00000 n
+0000017574 00000 n
+0000017724 00000 n
+0000018938 00000 n
+trailer
+<</Size 20/Root 19 0 R/Info 17 0 R/ID[(VNM4EC2FIinKXyN2rjpKmg==)(VNM4EC2FIinKXyN2rjpKmg==)]>>
+startxref
+19055
+%%EOF
