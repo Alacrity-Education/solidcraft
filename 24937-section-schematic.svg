@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 360" font-family="sans-serif" font-size="13">
+  <rect width="760" height="360" fill="#fff"/>
+  <text x="20" y="24" font-size="15" font-weight="bold">Wall's section by the plane x = 0 (Base's end face), seen along -x</text>
+  <!-- before -->
+  <text x="40" y="56" font-weight="bold">Before: 6 curves</text>
+  <rect x="80" y="80" width="80" height="240" fill="#eef" stroke="none"/>
+  <line x1="80" y1="80" x2="80" y2="320" stroke="#333" stroke-width="3"/>
+  <line x1="160" y1="80" x2="160" y2="320" stroke="#333" stroke-width="3"/>
+  <line x1="80" y1="320" x2="160" y2="320" stroke="#333" stroke-width="3"/>
+  <line x1="80" y1="80" x2="160" y2="80" stroke="#333" stroke-width="3"/>
+  <line x1="80" y1="326" x2="160" y2="326" stroke="#c00" stroke-width="3" stroke-dasharray="6 4"/>
+  <line x1="80" y1="74" x2="160" y2="74" stroke="#c00" stroke-width="3" stroke-dasharray="6 4"/>
+  <text x="170" y="84" fill="#c00">z = 34 edge again (top cap)</text>
+  <text x="170" y="330" fill="#c00">z = 4 edge again (bottom cap)</text>
+  <text x="170" y="200">end face in the plane: its 4 edges</text>
+  <text x="40" y="350" font-size="12">joiner closes the rectangle, the two red copies stay an open run: refused</text>
+  <!-- cap line -->
+  <line x1="400" y1="30" x2="400" y2="45" stroke="#fff"/>
+  <!-- after -->
+  <text x="470" y="56" font-weight="bold">After: 4 curves, one loop</text>
+  <rect x="510" y="80" width="80" height="240" fill="#eef" stroke="#333" stroke-width="3"/>
+  <text x="600" y="200">area 4 x 30 = 120</text>
+  <text x="600" y="220">touches Base's face (z 0..4)</text>
+  <text x="600" y="236">only along z = 4: end_not_flat</text>
+  <text x="470" y="350" font-size="12">a cap's piece lying on an earlier face's piece is dropped after trimming</text>
+</svg>
