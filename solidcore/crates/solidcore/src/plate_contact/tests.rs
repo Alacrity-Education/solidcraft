@@ -664,6 +664,36 @@ fn the_pair_read_from_the_bodies() {
     assert!(pair_at(&mut k, &wall, &bottom, p, 0.0).is_err());
 }
 
+/// A wall flush with the base's edge: Base (0,0,0)–(80,40,4), a 4 thick wall standing on its top
+/// (z = 4) from y = 18 to 22, ending in the plane of Base's end face x = 0, of x = 80, or of both.
+/// On the top: a touch, the wall's y pair, 4 thick. On an end face's plane the wall's end lies in
+/// the plane and meets Base's face (z ∈ [0, 4]) only along their common edge at z = 4, no area:
+/// `end_not_flat`, as for an inset wall, not a section refused for not closing. Both boxes are
+/// rectangles extruded along +z, as SolidCraft builds a box.
+#[test]
+fn a_wall_flush_with_the_edge_pairs_on_the_top_only() {
+    let mut k = crate::kernel::Kernel::default();
+    let base = box_solid(&mut k, [0.0, 0.0, 0.0], [80.0, 40.0, 4.0]);
+    let top = plane(0.0, 0.0, 4.0, 0.0, 0.0, 1.0);
+    let start = plane(0.0, 0.0, 0.0, -1.0, 0.0, 0.0);
+    let end = plane(80.0, 0.0, 0.0, 1.0, 0.0, 0.0);
+    for (x0, length) in [(0.0, 80.0), (0.0, 70.0), (10.0, 70.0)] {
+        let wall = box_solid(&mut k, [x0, 18.0, 4.0], [x0 + length, 22.0, 34.0]);
+        let got = pair_at(&mut k, &wall, &base, top, TOL)
+            .expect("top")
+            .expect("joint");
+        assert_eq!(got.contact, Contact::Touch { delta: 0.0 }, "{x0} {length}");
+        assert!((got.faces.thickness - 4.0).abs() < 1e-9, "{got:?}");
+        for side in [start, end] {
+            assert_eq!(
+                pair_at(&mut k, &wall, &base, side, TOL).expect("side"),
+                Err(PairSkip::Contact(Contact::EndNotFlat)),
+                "{x0} {length} {side:?}"
+            );
+        }
+    }
+}
+
 /// S's face in P for the 7.4 checks: Bottom's top (z = 6) is one 160 × 100 region in P's frame
 /// (x along X, y along Y), no holes; a slot [69.9, 80.1] × [29.9, 36.1] on it is cut, one
 /// running past x = 160 is `at_edge`. A plane S has no face in (z = 3) gives none; tol 0 refused.

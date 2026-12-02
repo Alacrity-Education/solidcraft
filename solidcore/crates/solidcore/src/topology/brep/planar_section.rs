@@ -45,6 +45,10 @@
 //!   its pieces are dropped ([`distinct_pieces`]): on a surface that covers itself (a spline
 //!   winding round one circle several times) upstream returns each cover of the face's
 //!   piece, and one of them stops inside the face where the surface ends.
+//! - **Shared pieces.** Trimmed in 3D, a face's piece that lies wholly on a piece of an
+//!   earlier face is dropped ([`off_earlier_faces`]): upstream's check against the earlier
+//!   faces' curves runs before the trimming, on the face's whole section, and misses an edge
+//!   the plane holds when the face's surface reaches past the edge, so the edge was given twice.
 //! - **Touch points.** A plane that touches a face at a point gives a degenerate section
 //!   curve, which upstream's trimming (`CreateCurvesByTrimming`) skips, so the section lost
 //!   the point. Here it is kept where the point classifies on the face (`Point3DClassify`,
@@ -607,11 +611,12 @@ pub fn create_planar_section_curves(
         let trim_3d = trimmed.curves_3d.unwrap_or_default();
         let trim_uv = trimmed.uv_curves.unwrap_or_default();
         // Trimmed in 3D, a section curve that covers itself gives each of its covers of the
-        // face's pieces (see [`distinct_pieces`]): keep one of each.
+        // face's pieces (see [`distinct_pieces`]): keep one of each. A piece that lies wholly
+        // on a piece of an earlier face is that face's section again ([`off_earlier_faces`]).
         let trim_3d = if opts.outputs.uv_curves {
             trim_3d
         } else {
-            distinct_pieces(k, trim_3d, tol)?
+            off_earlier_faces(k, distinct_pieces(k, trim_3d, tol)?, &found_3d, tol)?
         };
         // the touch points are judged against every face's curves, once all are found
         found_3d.extend(trim_3d.iter().cloned());
@@ -805,6 +810,44 @@ fn distinct_pieces(k: &Kernel, pieces: Vec<Curve>, tol: f64) -> Result<Vec<Curve
         .collect())
 }
 
+/// The pieces of one face's section, trimmed in 3D, less every piece that lies wholly (within
+/// `tol`) on a piece `earlier` faces gave; the others keep their order.
+///
+/// A section curve the plane shares with an earlier face is meant to be removed before the
+/// trimming, but that check compares the face's whole untrimmed section with the earlier
+/// face's trimmed pieces, and a face's surface can reach past the face: a cap whose plane is
+/// larger than the cap gives a line longer than the edge it shares with its neighbour, so the
+/// check does not see the shared edge, and the trimming then cuts the line down to that edge.
+/// The section then held the edge twice: a face lying in the plane gives its boundary edges
+/// (the coincident patch of the surface section), and each neighbour crossing the plane at
+/// that edge gives it again. A piece kept after the trimming lies on the face, so a piece that
+/// lies on an earlier face's piece is that piece again.
+///
+/// # Errors
+///
+/// Those of [`lies_on`].
+fn off_earlier_faces(
+    k: &Kernel,
+    pieces: Vec<Curve>,
+    earlier: &[Curve],
+    tol: f64,
+) -> Result<Vec<Curve>> {
+    let mut kept = Vec::new();
+    for piece in pieces {
+        let mut on_earlier = false;
+        for other in earlier {
+            if lies_on(k, &piece, other, tol)? {
+                on_earlier = true;
+                break;
+            }
+        }
+        if !on_earlier {
+            kept.push(piece);
+        }
+    }
+    Ok(kept)
+}
+
 /// The forced UV curves of section curve `index` (`bForceUVClassify`): the curve is
 /// dropped onto the face's surface (`DropAndTrimCurve`); each drop curve whose surface
 /// point near its middle drops back onto the original 3D curve and whose lift stays
@@ -957,6 +1000,59 @@ mod tests {
             assert!((a.distance(z) - 10.0).abs() < 1e-9);
         }
         assert!(r.uv_curves.is_none());
+    }
+
+    /// A plane holding a face of a 10 cube made as a square extruded along +z (x = 0, a side
+    /// face): the face lies in the plane, and the section is that face's boundary, each of its
+    /// four edges once. The face's own section gives its edges, and each neighbour meets the
+    /// plane in the edge it shares with the face; the caps' planes reach past the caps, so
+    /// their lines are longer than the edges before the trimming. Four lines in x = 0, ten
+    /// long; no edge twice (a line lies on no other).
+    #[test]
+    fn a_plane_holding_a_face_gives_each_of_its_edges_once() {
+        use crate::prism::profile::{Loop2, Region2, Seg2};
+        let mut k = Kernel::default();
+        let corners = [(0.0, 0.0), (10.0, 0.0), (10.0, 10.0), (0.0, 10.0)]
+            .map(|(x, y)| crate::math::Vec2::new(x, y));
+        let segs = corners
+            .iter()
+            .zip(corners.iter().cycle().skip(1))
+            .map(|(a, b)| Seg2::Line { a: *a, b: *b })
+            .collect();
+        let square = Region2 {
+            outer: Loop2 { segs },
+            holes: vec![],
+        };
+        let frame = crate::eval::Frame {
+            origin: [0.0; 3],
+            x_axis: [1.0, 0.0, 0.0],
+            y_axis: [0.0, 1.0, 0.0],
+        };
+        let mut b =
+            crate::prism::extrude::extrude_region(&mut k, &frame, &square, 0.0, 10.0).unwrap();
+        let opts = PlanarSectionOptions {
+            outputs: SectionOutputs {
+                curves_3d: true,
+                ..SectionOutputs::default()
+            },
+            ..PlanarSectionOptions::default()
+        };
+        let r = create_planar_section_curves(&k, &mut b, Point3::ZERO, -Vec3::X, &opts).unwrap();
+        let curves = r.curves_3d.unwrap();
+        assert_eq!(curves.len(), 4, "{curves:?}");
+        for (i, c) in curves.iter().enumerate() {
+            let ivl = c.natural_interval();
+            let a = c.evaluate_point(&k, ivl.min()).unwrap();
+            let z = c.evaluate_point(&k, ivl.max()).unwrap();
+            assert!(a.x.abs() < 1e-9 && z.x.abs() < 1e-9, "{a:?} {z:?}");
+            assert!((a.distance(z) - 10.0).abs() < 1e-9, "{a:?} {z:?}");
+            for d in curves.iter().skip(i + 1) {
+                assert!(
+                    !lies_on(&k, c, d, 1e-6).unwrap(),
+                    "an edge twice: {a:?} {z:?}"
+                );
+            }
+        }
     }
 
     /// A plane at a torus' bounding box touches it at one point of its outer equator:
