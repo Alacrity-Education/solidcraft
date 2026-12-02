@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="900" height="590" viewBox="0 0 900 590">
+  <title>band-closes</title>
+  <g id="Layer_1" data-name="Layer 1">
+    <text transform="matrix(1 0 0 1 30 30)" x="0" y="0" xml:space="preserve" font-family="Helvetica, sans-serif" font-size="20" font-weight="bold" fill="#000000"><tspan x="0" y="0">main: the ring is kept</tspan></text>
+    <polygon points="110,140 110,260 174,340 190,340 190,500 250,500 250,140" fill="#f0f0f0" stroke="#000000" stroke-miterlimit="10"/>
+    <line x1="30" y1="500" x2="30" y2="140" fill="none" stroke="#999999" stroke-width="1.5" stroke-miterlimit="10" stroke-dasharray="6 4"/>
+    <text transform="matrix(1 0 0 1 34 126)" x="0" y="0" xml:space="preserve" font-family="Helvetica, sans-serif" font-size="12" fill="#555555"><tspan x="0" y="0">axis</tspan></text>
+    <line x1="110" y1="190" x2="230" y2="340" fill="none" stroke="#1f6fb2" stroke-width="3" stroke-miterlimit="10"/>
+    <line x1="190" y1="340" x2="230" y2="340" fill="none" stroke="#555555" stroke-width="3" stroke-miterlimit="10"/>
+    <text transform="matrix(1 0 0 1 470 30)" x="0" y="0" xml:space="preserve" font-family="Helvetica, sans-serif" font-size="20" font-weight="bold" fill="#000000"><tspan x="0" y="0">this fix: the ring is left out</tspan></text>
+    <polygon points="550,140 550,190 630,290 630,500 690,500 690,140" fill="#f0f0f0" stroke="#000000" stroke-miterlimit="10"/>
+    <line x1="470" y1="500" x2="470" y2="140" fill="none" stroke="#999999" stroke-width="1.5" stroke-miterlimit="10" stroke-dasharray="6 4"/>
+    <text transform="matrix(1 0 0 1 474 126)" x="0" y="0" xml:space="preserve" font-family="Helvetica, sans-serif" font-size="12" fill="#555555"><tspan x="0" y="0">axis</tspan></text>
+    <polyline points="550,260 614,340 630,340" fill="none" stroke="#999999" stroke-width="1.5" stroke-miterlimit="10" stroke-dasharray="6 4"/>
+    <line x1="550" y1="190" x2="630" y2="290" fill="none" stroke="#1f6fb2" stroke-width="3" stroke-miterlimit="10"/>
+    <line x1="150" y1="240" x2="266" y2="216" fill="none" stroke="#555555" stroke-width="0.75" stroke-miterlimit="10"/>
+    <text transform="matrix(1 0 0 1 270 208)" x="0" y="0" xml:space="preserve" font-family="Helvetica, sans-serif" font-size="12" fill="#000000"><tspan x="0" y="0">cone moved δ into the material</tspan></text>
+    <line x1="214" y1="340" x2="266" y2="312" fill="none" stroke="#555555" stroke-width="0.75" stroke-miterlimit="10"/>
+    <text transform="matrix(1 0 0 1 270 304)" x="0" y="0" xml:space="preserve" font-family="Helvetica, sans-serif" font-size="12" fill="#000000"><tspan x="0" y="0">it meets the ring&apos;s plane at</tspan></text>
+    <text transform="matrix(1 0 0 1 270 319)" x="0" y="0" xml:space="preserve" font-family="Helvetica, sans-serif" font-size="12" fill="#000000"><tspan x="0" y="0">r = 3.99 + δ/cos θ, past the well r = 4:</tspan></text>
+    <text transform="matrix(1 0 0 1 270 334)" x="0" y="0" xml:space="preserve" font-family="Helvetica, sans-serif" font-size="12" fill="#000000"><tspan x="0" y="0">the ring would turn inside out</tspan></text>
+    <line x1="182" y1="340" x2="266" y2="376" fill="none" stroke="#555555" stroke-width="0.75" stroke-miterlimit="10"/>
+    <text transform="matrix(1 0 0 1 270 368)" x="0" y="0" xml:space="preserve" font-family="Helvetica, sans-serif" font-size="12" fill="#000000"><tspan x="0" y="0">ring z = 1.5, r 3.99 to 4</tspan></text>
+    <line x1="190" y1="460" x2="266" y2="460" fill="none" stroke="#555555" stroke-width="0.75" stroke-miterlimit="10"/>
+    <text transform="matrix(1 0 0 1 270 452)" x="0" y="0" xml:space="preserve" font-family="Helvetica, sans-serif" font-size="12" fill="#000000"><tspan x="0" y="0">well wall r = 4</tspan></text>
+    <line x1="110" y1="168" x2="266" y2="168" fill="none" stroke="#555555" stroke-width="0.75" stroke-miterlimit="10"/>
+    <text transform="matrix(1 0 0 1 270 160)" x="0" y="0" xml:space="preserve" font-family="Helvetica, sans-serif" font-size="12" fill="#000000"><tspan x="0" y="0">hole r = 2</tspan></text>
+    <text transform="matrix(1 0 0 1 30 520)" x="0" y="0" xml:space="preserve" font-family="Helvetica, sans-serif" font-size="12" fill="#000000"><tspan x="0" y="0">Refused for every move past δ* = 0.01 cos θ = 0.0071 mm.</tspan></text>
+    <line x1="590" y1="240" x2="706" y2="216" fill="none" stroke="#555555" stroke-width="0.75" stroke-miterlimit="10"/>
+    <text transform="matrix(1 0 0 1 710 208)" x="0" y="0" xml:space="preserve" font-family="Helvetica, sans-serif" font-size="12" fill="#000000"><tspan x="0" y="0">moved cone meets</tspan></text>
+    <text transform="matrix(1 0 0 1 710 223)" x="0" y="0" xml:space="preserve" font-family="Helvetica, sans-serif" font-size="12" fill="#000000"><tspan x="0" y="0">the well wall directly</tspan></text>
+    <line x1="582" y1="300" x2="706" y2="336" fill="none" stroke="#555555" stroke-width="0.75" stroke-miterlimit="10"/>
+    <text transform="matrix(1 0 0 1 710 328)" x="0" y="0" xml:space="preserve" font-family="Helvetica, sans-serif" font-size="12" fill="#000000"><tspan x="0" y="0">old cone and ring</tspan></text>
+    <text transform="matrix(1 0 0 1 470 520)" x="0" y="0" xml:space="preserve" font-family="Helvetica, sans-serif" font-size="12" fill="#000000"><tspan x="0" y="0">Past δ* the ring has no extent: it gets no offset face,</tspan></text>
+    <text transform="matrix(1 0 0 1 470 536)" x="0" y="0" xml:space="preserve" font-family="Helvetica, sans-serif" font-size="12" fill="#000000"><tspan x="0" y="0">and its two neighbours&apos; new surfaces are mated across it.</tspan></text>
+    <text transform="matrix(1 0 0 1 30 566)" x="0" y="0" xml:space="preserve" font-family="Helvetica, sans-serif" font-size="12" fill="#555555"><tspan x="0" y="0">Meridian section, r across and z up, not to scale: the ring is drawn 0.4 wide; it is 0.01 wide.</tspan></text>
+  </g>
+</svg>
