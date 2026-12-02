@@ -1,0 +1,202 @@
+[
+{
+"command": "sketch.create",
+"params": {
+"plane": "XY",
+"offset": "0 mm",
+"name": "frame"
+}
+},
+{
+"command": "sketch.arc.three_point",
+"params": {
+"start": [
+14.059415342158209,
+39.57692307692308
+],
+"end": [
+17.406895185529212,
+39
+],
+"through": [
+15.708479634312317,
+39.145286172831575
+]
+}
+},
+{
+"command": "sketch.line",
+"params": {
+"points": [
+[
+17.406895185529212,
+39
+],
+[
+60,
+39
+]
+]
+}
+},
+{
+"command": "sketch.line",
+"params": {
+"points": [
+[
+60,
+39
+],
+[
+60,
+-39
+]
+]
+}
+},
+{
+"command": "sketch.line",
+"params": {
+"points": [
+[
+60,
+-39
+],
+[
+17.406895185529212,
+-39
+]
+]
+}
+},
+{
+"command": "sketch.arc.three_point",
+"params": {
+"start": [
+17.406895185529212,
+-39
+],
+"end": [
+14.059415342158209,
+-39.57692307692308
+],
+"through": [
+15.708479634312317,
+-39.145286172831575
+]
+}
+},
+{
+"command": "sketch.arc.three_point",
+"params": {
+"start": [
+14.059415342158209,
+-39.57692307692308
+],
+"end": [
+-42,
+0
+],
+"through": [
+-24.222970045282988,
+-34.3110437350035
+]
+}
+},
+{
+"command": "sketch.arc.three_point",
+"params": {
+"start": [
+-42,
+0
+],
+"end": [
+14.059415342158209,
+39.57692307692308
+],
+"through": [
+-24.22297004528301,
+34.31104373500349
+]
+}
+},
+{
+"command": "sketch.finish",
+"params": {}
+},
+{
+"command": "solid.extrude",
+"params": {
+"sketch": "frame",
+"distance": "2 mm",
+"operation": "new",
+"profiles": [
+{
+"point": [
+0,
+0
+]
+}
+],
+"name": "frame",
+"body_name": "part"
+}
+},
+{
+"command": "sketch.create",
+"params": {
+"plane": "XY",
+"offset": "2 mm",
+"name": "ring"
+}
+},
+{
+"command": "sketch.circle.center",
+"params": {
+"center": [
+0,
+0
+],
+"radius": 42
+}
+},
+{
+"command": "sketch.finish",
+"params": {}
+},
+{
+"command": "solid.extrude",
+"params": {
+"sketch": "ring",
+"distance": "3 mm",
+"operation": "join",
+"profiles": [
+{
+"point": [
+0,
+0
+]
+}
+],
+"name": "ring",
+"targets": [
+"part"
+]
+}
+},
+{
+"command": "solid.fillet",
+"params": {
+"body": "part",
+"edges": [
+[
+15.74657121843297,
+39.13879701434527,
+2.0
+]
+],
+"radius": "1 mm",
+"tangent_chain": true
+}
+}
+]

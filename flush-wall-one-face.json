@@ -1,0 +1,138 @@
+[
+{
+"command": "sketch.create",
+"params": {
+"plane": "XY",
+"offset": "0 mm",
+"name": "frame"
+}
+},
+{
+"command": "sketch.circle.center",
+"params": {
+"center": [
+0,
+0
+],
+"radius": 20.0
+}
+},
+{
+"command": "sketch.finish",
+"params": {}
+},
+{
+"command": "solid.extrude",
+"params": {
+"sketch": "frame",
+"distance": "2 mm",
+"operation": "new",
+"profiles": [
+{
+"point": [
+0,
+0
+]
+}
+],
+"name": "frame",
+"body_name": "part"
+}
+},
+{
+"command": "sketch.create",
+"params": {
+"plane": "XY",
+"offset": "2 mm",
+"name": "ring"
+}
+},
+{
+"command": "sketch.arc.three_point",
+"params": {
+"start": [
+15.32088886237956,
+-12.855752193730785
+],
+"end": [
+15.32088886237956,
+12.855752193730785
+],
+"through": [
+20.0,
+0.0
+]
+}
+},
+{
+"command": "sketch.arc.three_point",
+"params": {
+"start": [
+15.32088886237956,
+12.855752193730785
+],
+"end": [
+8.276728598351973,
+13.472036360892979
+],
+"through": [
+11.92644536052296,
+14.622787635756815
+]
+}
+},
+{
+"command": "sketch.line",
+"params": {
+"points": [
+[
+8.276728598351973,
+13.472036360892979
+],
+[
+15.32088886237956,
+-12.855752193730785
+]
+]
+}
+},
+{
+"command": "sketch.finish",
+"params": {}
+},
+{
+"command": "solid.extrude",
+"params": {
+"sketch": "ring",
+"distance": "3 mm",
+"operation": "join",
+"profiles": [
+{
+"point": [
+13.5,
+0
+]
+}
+],
+"name": "ring",
+"targets": [
+"part"
+]
+}
+},
+{
+"command": "solid.fillet",
+"params": {
+"body": "part",
+"edges": [
+[
+-20.0,
+0,
+2.0
+]
+],
+"radius": "1 mm",
+"tangent_chain": true
+}
+}
+]
