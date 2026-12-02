@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1800" height="760" viewBox="0 0 1800 760">
+  <title>Chamfer inset</title>
+  <g id="Layer_1" data-name="Layer 1">
+    <rect x="0" y="0" width="1800" height="760" fill="#ffffff"/>
+    <polygon points="200,250 260,190 584,190 584,574 200,574" fill="#f0f0f0"/>
+    <line x1="200" y1="250" x2="260" y2="274.853" fill="none" stroke="#999999" stroke-width="1.5" stroke-miterlimit="10" stroke-dasharray="6 4"/>
+    <line x1="260" y1="190" x2="284.853" y2="250" fill="none" stroke="#999999" stroke-width="1.5" stroke-miterlimit="10" stroke-dasharray="6 4"/>
+    <polyline points="200,574 200,250 260,190 584,190" fill="none" stroke="#000000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <polyline points="260,574 260,274.853 284.853,250 584,250" fill="none" stroke="#1f6fb2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <text transform="matrix(1 0 0 1 100 60)" x="0" y="0" xml:space="preserve" font-family="Helvetica, sans-serif" font-size="20" font-weight="bold" fill="#000000"><tspan x="0" y="0">Wall 0.5: the chamfer&apos;s inset has room</tspan></text>
+    <text transform="matrix(1 0 0 1 188 404)" x="0" y="0" xml:space="preserve" font-family="Helvetica, sans-serif" font-size="14" fill="#000000" text-anchor="end"><tspan x="0" y="0">wall N1</tspan></text>
+    <text transform="matrix(1 0 0 1 430 176)" x="0" y="0" xml:space="preserve" font-family="Helvetica, sans-serif" font-size="14" fill="#000000" text-anchor="middle"><tspan x="0" y="0">top N2</tspan></text>
+    <text transform="matrix(1 0 0 1 150 165)" x="0" y="0" xml:space="preserve" font-family="Helvetica, sans-serif" font-size="14" fill="#000000" text-anchor="end"><tspan x="0" y="0">chamfer P (0.5)</tspan></text>
+    <line x1="153" y1="168" x2="226" y2="217" fill="none" stroke="#555555" stroke-miterlimit="10"/>
+    <text transform="matrix(1 0 0 1 304 298)" x="0" y="0" xml:space="preserve" font-family="Helvetica, sans-serif" font-size="14" fill="#000000"><tspan x="0" y="0">P&apos; (0.29 wide)</tspan></text>
+    <line x1="276" y1="266" x2="300" y2="290" fill="none" stroke="#555555" stroke-miterlimit="10"/>
+    <text transform="matrix(1 0 0 1 100 650)" x="0" y="0" xml:space="preserve" font-family="Helvetica, sans-serif" font-size="12" fill="#000000"><tspan x="0" y="0">P&apos; narrows by 2 d tan 22.5°</tspan></text>
+    <polygon points="1000,250 1060,190 1384,190 1384,574 1000,574" fill="#f0f0f0"/>
+    <line x1="1000" y1="250" x2="1240" y2="349.412" fill="none" stroke="#999999" stroke-width="1.5" stroke-miterlimit="10" stroke-dasharray="6 4"/>
+    <line x1="1060" y1="190" x2="1159.412" y2="430" fill="none" stroke="#999999" stroke-width="1.5" stroke-miterlimit="10" stroke-dasharray="6 4"/>
+    <line x1="1144" y1="445.412" x2="1312" y2="277.412" fill="none" stroke="#999999" stroke-width="1.5" stroke-miterlimit="10" stroke-dasharray="6 4"/>
+    <polyline points="1000,574 1000,250 1060,190 1384,190" fill="none" stroke="#000000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <polyline points="1240,574 1240,430 1384,430" fill="none" stroke="#1f6fb2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="1240" cy="430" r="4.5" fill="#555555"/>
+    <circle cx="1240" cy="349.412" r="4.5" fill="#555555"/>
+    <circle cx="1159.412" cy="430" r="4.5" fill="#555555"/>
+    <text transform="matrix(1 0 0 1 900 60)" x="0" y="0" xml:space="preserve" font-family="Helvetica, sans-serif" font-size="20" font-weight="bold" fill="#000000"><tspan x="0" y="0">Wall 2: the chamfer&apos;s inset is empty</tspan></text>
+    <text transform="matrix(1 0 0 1 988 404)" x="0" y="0" xml:space="preserve" font-family="Helvetica, sans-serif" font-size="14" fill="#000000" text-anchor="end"><tspan x="0" y="0">wall N1</tspan></text>
+    <text transform="matrix(1 0 0 1 1230 176)" x="0" y="0" xml:space="preserve" font-family="Helvetica, sans-serif" font-size="14" fill="#000000" text-anchor="middle"><tspan x="0" y="0">top N2</tspan></text>
+    <text transform="matrix(1 0 0 1 950 165)" x="0" y="0" xml:space="preserve" font-family="Helvetica, sans-serif" font-size="14" fill="#000000" text-anchor="end"><tspan x="0" y="0">chamfer P (0.5)</tspan></text>
+    <line x1="953" y1="168" x2="1026" y2="217" fill="none" stroke="#555555" stroke-miterlimit="10"/>
+    <text transform="matrix(1 0 0 1 1282 494)" x="0" y="0" xml:space="preserve" font-family="Helvetica, sans-serif" font-size="14" fill="#000000"><tspan x="0" y="0">N1&apos; and N2&apos; meet here: the sharp edge</tspan></text>
+    <line x1="1244" y1="434" x2="1276" y2="486" fill="none" stroke="#555555" stroke-miterlimit="10"/>
+    <text transform="matrix(1 0 0 1 1326 282)" x="0" y="0" xml:space="preserve" font-family="Helvetica, sans-serif" font-size="14" fill="#000000"><tspan x="0" y="0">plane of P&apos; passes outside the corner</tspan></text>
+    <text transform="matrix(1 0 0 1 1254 374)" x="0" y="0" xml:space="preserve" font-family="Helvetica, sans-serif" font-size="14" fill="#000000"><tspan x="0" y="0">P&apos; ∩ N1&apos;</tspan></text>
+    <text transform="matrix(1 0 0 1 1290 330)" x="0" y="0" xml:space="preserve" font-family="Helvetica, sans-serif" font-size="12" fill="#000000"><tspan x="0" y="0">the two edges of P&apos;</tspan></text>
+    <text transform="matrix(1 0 0 1 1290 346)" x="0" y="0" xml:space="preserve" font-family="Helvetica, sans-serif" font-size="12" fill="#000000"><tspan x="0" y="0">have changed sides</tspan></text>
+    <text transform="matrix(1 0 0 1 1158 466)" x="0" y="0" xml:space="preserve" font-family="Helvetica, sans-serif" font-size="14" fill="#000000"><tspan x="0" y="0">P&apos; ∩ N2&apos;</tspan></text>
+    <text transform="matrix(1 0 0 1 900 650)" x="0" y="0" xml:space="preserve" font-family="Helvetica, sans-serif" font-size="12" fill="#000000"><tspan x="0" y="0">closes at d = 0.5 / (2 − √2) = 0.854</tspan></text>
+  </g>
+</svg>
