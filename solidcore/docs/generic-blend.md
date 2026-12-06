@@ -70,9 +70,9 @@ or a law r(t).
 - **Chamfer.** The same construction with the contacts at the setback distances, joined by the chord. The
   offsets are constant along an edge, converted from its sizes at one wedge; edges of one size on a
   tangent chain are one chamfer, so their rails meet: measured at the wedge of its edges between
-  planes, where the sizes then hold all along, else at the narrowest of their wedges (on a closed
-  chain the narrowest along each edge, not at its middle, which its vertices, a closed face's seam,
-  place, #25530; on an open chain at the edges' middles), moved up as far
+  planes, where the sizes then hold all along, else at the narrowest of their wedges (the
+  narrowest along each edge, not at its middle, which its vertices, a closed face's seam, place,
+  on closed and open chains alike), moved up as far
   as unequal sizes need so that no station folds at the widest wedge, enclosed along each edge.
   Where the wedge varies, those sizes hold at the reference wedge.
   A smooth chain can also connect planar edges with different wedges. Each planar strip keeps

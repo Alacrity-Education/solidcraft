@@ -317,7 +317,7 @@ fn on_plane(b: &crate::Brep, u: EdgeuseId) -> Result<bool> {
 }
 
 /// The wedge edge `index`'s chamfer is measured at. `wedges` are the edges' wedges (at their
-/// middles, or where narrowest on a closed chain with no planar edge of its size),
+/// middles, or where narrowest on a chain with no planar edge of its size),
 /// `between_planes` which edges lie between two planes, `alike` which edges are one chamfer
 /// with it (its tangent chain's, of its size).
 ///
@@ -724,9 +724,9 @@ impl FilletSession<'_> {
     /// its two offsets at the wedge between its faces (the angle between the directions
     /// into them, [`ChamferDefinition::offsets`]); the edges of one size on a tangent chain
     /// ([`chains_among`]) are one chamfer, measured at the wedge of its edges between planes
-    /// (at their middles), else at the narrowest of its edges' wedges: on a closed chain
-    /// where each is narrowest along its edge ([`narrowest_wedge`], not where its vertices
-    /// put its middle, #25530), on an open one at their middles; moved up to where no station
+    /// (at their middles), else at the narrowest of its edges' wedges, each where it is
+    /// narrowest along its edge ([`narrowest_wedge`], not where its vertices put its middle:
+    /// #25530 for a closed chain, #25654 for an open one); moved up to where no station
     /// folds ([`unfolded_wedge`]), so their rails meet where they run on into each
     /// other. If the planar wedges require different offsets, a symmetric chamfer on
     /// the intervening curved faces keeps its setback at every station. The linear
@@ -903,13 +903,12 @@ impl FilletSession<'_> {
         }
         let target: &mut crate::Brep = &mut *self.objects.target;
         let chains = chains_among(k, target, edges, TANGENCY)?;
-        // an edge of a closed chain with no planar edge of its size is measured where its
-        // wedge is narrowest, not at its middle, which its vertices place (#25530); an open
-        // chain keeps its middles, as before (its narrowest is a separate change)
+        // an edge of a chain with no planar edge of its size is measured where its wedge is
+        // narrowest, not at its middle, which its vertices place, and a closed face's seam
+        // places those: on a closed chain (#25530) and on an open one (#25654) alike
         for index in 0..edges.len() {
             let size = value(OP_ALONG, sizes, index)?;
             let mut anchored = false;
-            let mut ends: Vec<Option<crate::topology::VertexId>> = Vec::new();
             for other in 0..edges.len() {
                 if chains.get(index) != chains.get(other)
                     || knife.get(other).copied().unwrap_or(false)
@@ -918,18 +917,8 @@ impl FilletSession<'_> {
                     continue;
                 }
                 anchored |= between_planes.get(other).copied().unwrap_or(false);
-                let id = edges
-                    .get(other)
-                    .copied()
-                    .ok_or_else(|| defect(OP_ALONG, ONE_PER_EDGE))?;
-                let (start, end) = edge::start_end_vertices(target, id)?;
-                ends.extend([start, end]);
             }
-            // closed: every end of the chain's edges is another's (or the same edge's) start
-            let closed = ends
-                .iter()
-                .all(|v| v.is_some() && ends.iter().filter(|w| *w == v).count() == 2);
-            if anchored || !closed || knife.get(index).copied().unwrap_or(false) {
+            if anchored || knife.get(index).copied().unwrap_or(false) {
                 continue;
             }
             let (Some(&id), Some(middle)) = (edges.get(index), wedges.get(index).copied()) else {

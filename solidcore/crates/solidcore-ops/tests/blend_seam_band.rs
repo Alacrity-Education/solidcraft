@@ -918,6 +918,106 @@ fn a_blend_across_the_other_cylinders_seam_equals_its_twin() {
     }
 }
 
+/// A cylinder r 10 along X and one r 10 along Y (both 30 long, centred), intersected, cut to
+/// the slab |z| <= 6: a Steinmetz slab. The X cylinder's seam is at `xseam` degrees about X
+/// from +Y toward +Z, the Y cylinder's at `yseam` degrees about Y from +X toward +Z. The
+/// cylinders meet on the planes x = y and x = -y; a seam at angle `a` crosses the arc x = y,
+/// x > 0 at z = 10 sin `a` and puts a vertex there.
+fn steinmetz_slab(xseam: f64, yseam: f64) -> Body {
+    let x = make_cylinder([0.0, 0.0, -15.0], 10.0, 30.0).unwrap();
+    // about Y by 90 degrees: (x, y, z) -> (z, y, -x), so the seam at angle a about Z lands at
+    // (y, z) = (sin a, -cos a), at a - 90 degrees from +Y toward +Z
+    let spin = rotation(
+        [0.0; 3],
+        [0.0, 0.0, 1.0],
+        (xseam + 90.0 - seam_angle(&x)).to_radians(),
+    );
+    let lay = rotation([0.0; 3], [0.0, 1.0, 0.0], std::f64::consts::FRAC_PI_2).unwrap();
+    x.transform(&then(&spin.unwrap(), &lay).unwrap()).unwrap();
+    let y = make_cylinder([0.0, 0.0, -15.0], 10.0, 30.0).unwrap();
+    // about X by 90 degrees: (x, y, z) -> (x, -z, y), so angle a about Z lands at angle a in
+    // (x, z)
+    let spin = rotation(
+        [0.0; 3],
+        [0.0, 0.0, 1.0],
+        (yseam - seam_angle(&y)).to_radians(),
+    );
+    let lay = rotation([0.0; 3], [1.0, 0.0, 0.0], std::f64::consts::FRAC_PI_2).unwrap();
+    y.transform(&then(&spin.unwrap(), &lay).unwrap()).unwrap();
+    let both = boolean(x, y, BooleanOp::Intersect).unwrap().unwrap();
+    let slab = make_box([-20.0, -20.0, -6.0], [40.0, 40.0, 12.0]).unwrap();
+    boolean(both, slab, BooleanOp::Intersect).unwrap().unwrap()
+}
+
+/// An open chamfer chain is measured where its wedge is narrowest, not at its pieces' middles,
+/// which a seam's vertex moves (#25654). The arc x = y, x > 0 of the Steinmetz slab
+/// (`steinmetz_slab`) runs from z = -6 to 6 and opens to the wedge w with cos w = -z^2 / 100: 90
+/// degrees at z = 0 only. Equal offsets o on both cylinders put the spine on x = y and both its
+/// feet at one height, so each section of the chamfer is the corner of the slab's square
+/// section |x|, |y| <= a, a = sqrt(100 - z^2), cut back by a o / 10 along both sides. A chamfer
+/// of 1 measured at 90 degrees has o = 1 and removes the integral of (a o / 10)^2 / 2 over z
+/// in [-6, 6], (o / 10)^2 (100 * 6 - 6^3 / 3) = 5.28, from the slab's 4 (2 * 100 * 6 - 2 * 6^3 /
+/// 3) = 4224: 4218.72 wherever the seams lie. Each seam that crosses the arc ends both
+/// cylinders' faces there (they do not close round), so the arc is that many more tangent edges,
+/// all picked: an open chain. Measured at its pieces' middles, a seam's vertex at z = 0 put the
+/// wedge at about 95 degrees and o at about 1.10 (4217.64).
+#[test]
+fn an_open_chamfer_chain_across_a_seam_is_measured_at_its_narrowest_wedge() {
+    all_fixes();
+    let expected =
+        4.0 * (2.0 * 100.0 * 6.0 - 2.0 * 216.0 / 3.0) - (100.0 * 6.0 - 216.0 / 3.0) / 100.0;
+    // points of the arc between the seams' vertices placed below (z = -4, 0 and 2.5)
+    let along: Vec<[f64; 3]> = [-5.0, -2.0, 1.0, 4.0]
+        .iter()
+        .map(|&z: &f64| {
+            let a = (100.0 - z * z).sqrt();
+            [a, a, z]
+        })
+        .collect();
+    let mut failed = Vec::new();
+    // the seams and the pieces they cut the arc into: both off the arc; the X seam's vertex at
+    // its narrowest point, z = 0; the Y seam's at z = 2.5; both, at z = -4 and 2.5
+    for (xseam, yseam, pieces) in [
+        (180.0, 180.0, 1),
+        (0.0, 180.0, 2),
+        (180.0, 0.25f64.asin().to_degrees(), 2),
+        (
+            (-0.4f64).asin().to_degrees(),
+            0.25f64.asin().to_degrees(),
+            3,
+        ),
+    ] {
+        let b = steinmetz_slab(xseam, yseam);
+        let mut edges: Vec<usize> = along.iter().map(|&p| edge_within(&b, p, 1e-5)).collect();
+        edges.sort_unstable();
+        edges.dedup();
+        assert_eq!(
+            edges.len(),
+            pieces,
+            "seams {xseam}, {yseam}: the arc's pieces"
+        );
+        let sizes = vec![1.0; edges.len()];
+        let got = blend(&b, Blend::Chamfer, &edges, &sizes, &[], Corners::Filled)
+            .map_err(|e| format!("{e:?}"))
+            .and_then(|_| b.check_solid().map_err(|e| format!("{e:?}")))
+            .and_then(|()| {
+                if b.check(CheckLevel::All).unwrap().is_valid() {
+                    Ok(volume(&b))
+                } else {
+                    Err("invalid".into())
+                }
+            });
+        match got {
+            Ok(v) if rel(v, expected) < 1e-7 => {}
+            Ok(v) => failed.push(format!(
+                "seams {xseam:.3}, {yseam:.3}: volume {v:.6} against {expected:.6}"
+            )),
+            Err(e) => failed.push(format!("seams {xseam:.3}, {yseam:.3}: {e}")),
+        }
+    }
+    assert!(failed.is_empty(), "{failed:#?}");
+}
+
 /// The station where the faces' wedge is narrowest along a curve whose wedge varies: with the
 /// Z seam at 90 the top curve's middle is at (0, -10, 11.18), where the faces open to 131.8
 /// degrees, and the station is where they meet square, at (+-10, 0, 15) (#25530).
