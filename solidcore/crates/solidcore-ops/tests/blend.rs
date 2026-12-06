@@ -10960,6 +10960,16 @@ fn a_notch_s_round_and_chamfer_end_across_the_cylinder_s_seam() {
     }
 }
 
+/// The margin a size named as fitting keeps below the peak (`FitMargin`): a thousand
+/// tolerances of the edge of `base` picked at `p`.
+fn open_end_fit_margin(base: &Body, p: [f64; 3]) -> f64 {
+    let e = solidcore_ops::pick::edges(base, &[p], 0.05)
+        .unwrap()
+        .expect("pick");
+    let (_, brep) = kernel_copy(base);
+    1000.0 * edge::tolerance(&brep, brep.edge_list()[e[0]]).unwrap()
+}
+
 /// SolidCraft #21938 helper: verify that blending `base` at `p` with `asked` is refused as
 /// `Error::TooLarge` of `want_kind`, matching `want_exact_peak - FitMargin` when given (never
 /// near zero), leaves `base` untouched, and optionally verifies that retrying at the named
@@ -10980,10 +10990,7 @@ fn assert_open_end_refusal_and_fit(
     let e = solidcore_ops::pick::edges(&b, &[p], 0.05)
         .unwrap()
         .expect("pick");
-    let margin = {
-        let (_, brep) = kernel_copy(&b);
-        1000.0 * edge::tolerance(&brep, brep.edge_list()[e[0]]).unwrap()
-    };
+    let margin = open_end_fit_margin(&b, p);
     let fit = match blend(&b, kind, &e, &[asked], &[], Corners::Filled) {
         Err(Error::TooLarge {
             size,
@@ -11031,8 +11038,15 @@ fn assert_open_end_refusal_and_fit(
 /// SolidCraft #21938: r=5 shaft with a flat cut by the plane x = 3 + z tan 8°. Both ends of
 /// the open arc lie on the bottom cap, so each side edge's far vertex lies back on the
 /// fillet's other face G. Rounds of 4 and 5.05 name the cylinder-rim interior peak
-/// `8 cos 8° / (1 + cos 8°) - FitMargin` (~3.970 mm) and chamfers of 1 and 2 name ~0.977 mm
-/// instead of ~1e-12 mm or a bare corner edge error; every named size builds a valid solid.
+/// `8 cos 8° / (1 + cos 8°) - FitMargin` (~3.970 mm) instead of ~1e-12 mm or a bare corner
+/// edge error; every named size builds a valid solid.
+///
+/// A chamfer's offsets reach the same peak: with offsets o its spine, on the plane offset by o
+/// and the cylinder of radius 5 - o, crosses the cap only while o < 8 cos 8° / (1 + cos 8°).
+/// They are o = d tan(w / 2) for the distance d at the arc's narrowest wedge w (#25654), at its
+/// ends on the cap, where the cylinder's normal (0.6, ±0.8, 0) meets the flat's (cos 8°, 0,
+/// -sin 8°): cos(pi - w) = 0.6 cos 8°, w = 126.46°. Chamfers of 1 and 2 build; 3 and 4 name the
+/// peak less the margin, divided by tan(w / 2) (~2.0033 mm).
 #[test]
 fn open_shaft_flat_end_refusals_name_the_interior_peak_that_fits() {
     rig_fixes();
@@ -11078,34 +11092,56 @@ fn open_shaft_flat_end_refusals_name_the_interior_peak_that_fits() {
         Some(dflat_peak),
         false,
     );
-    let c1 = assert_open_end_refusal_and_fit(
+    for d in [1.0, 2.0] {
+        let ch = base.copy().unwrap();
+        let e = solidcore_ops::pick::edges(&ch, &[p], 0.05)
+            .unwrap()
+            .expect("pick");
+        blend(&ch, Blend::Chamfer, &e, &[d], &[], Corners::Filled).unwrap();
+        assert!(ch.check(CheckLevel::All).unwrap().is_valid(), "chamfer {d}");
+    }
+    let c3 = assert_open_end_refusal_and_fit(
         "dflat",
         &base,
         p,
         Blend::Chamfer,
-        1.0,
+        3.0,
         FitKind::Distance,
         None,
         true,
     );
-    let c2 = assert_open_end_refusal_and_fit(
+    let c4 = assert_open_end_refusal_and_fit(
         "dflat",
         &base,
         p,
         Blend::Chamfer,
-        2.0,
+        4.0,
         FitKind::Distance,
         None,
         false,
     );
-    assert!((c1 - c2).abs() < 1e-6, "chamfer fits {c1} vs {c2}");
+    let q = 0.6 * cos8;
+    let half_wedge_tan = ((1.0 + q) / (1.0 - q)).sqrt();
+    let expected = (dflat_peak - open_end_fit_margin(&base, p)) / half_wedge_tan;
+    for fit in [c3, c4] {
+        assert!(
+            (fit - expected).abs() < 1e-5,
+            "chamfer fit {fit}, expected {expected}"
+        );
+    }
 }
 
 /// SolidCraft #21938: r=3 boss with a 30° sloped top and a side slot x in [s0, s1]. The side
 /// edge across the sloped top connects the two endpoints of the open rim arc (both on the
 /// cylinder), so its interior peak is `3 - s0`. Rounds of 2, 2.5 and 3.05 name `3 - s0 -
-/// FitMargin` (1.49 and 0.99 mm) and the 2..2.6 chamfer of 1 names ~0.832 mm instead of
-/// ~1e-12 mm; every named size builds a valid solid.
+/// FitMargin` (1.49 and 0.99 mm) instead of ~1e-12 mm; every named size builds a valid solid.
+///
+/// A chamfer's offsets o reach the same peak (its spine, on the cylinder of radius 3 - o,
+/// crosses the slot's wall x = s0 only while o < 3 - s0). They are o = d tan(w / 2) for the
+/// distance d at the rim's narrowest wedge w (#25654): the flat's normal (0, -1/2, sqrt 3 / 2)
+/// and the cylinder's (cos t, sin t, 0) meet at cos(pi - w) = -sin(t) / 2, narrowest where
+/// sin t = ±1 (y = ±3, both on the rim), w = 60°. A chamfer of 1 builds on both; one of 3 names
+/// `(3 - s0 - FitMargin) sqrt 3` (2.581 and 1.715 mm).
 #[test]
 fn open_sloped_boss_end_refusals_name_the_interior_peak_that_fits() {
     rig_fixes();
@@ -11147,25 +11183,27 @@ fn open_sloped_boss_end_refusals_name_the_interior_peak_that_fits() {
                 i == 0,
             );
         }
-        if s0 < 1.8 {
-            let ch = base.copy().unwrap();
-            let e = solidcore_ops::pick::edges(&ch, &[p], 0.05)
-                .unwrap()
-                .expect("pick");
-            blend(&ch, Blend::Chamfer, &e, &[1.0], &[], Corners::Filled).unwrap();
-            assert!(ch.check(CheckLevel::All).unwrap().is_valid());
-        } else {
-            assert_open_end_refusal_and_fit(
-                &label,
-                &base,
-                p,
-                Blend::Chamfer,
-                1.0,
-                FitKind::Distance,
-                None,
-                true,
-            );
-        }
+        let ch = base.copy().unwrap();
+        let e = solidcore_ops::pick::edges(&ch, &[p], 0.05)
+            .unwrap()
+            .expect("pick");
+        blend(&ch, Blend::Chamfer, &e, &[1.0], &[], Corners::Filled).unwrap();
+        assert!(ch.check(CheckLevel::All).unwrap().is_valid());
+        let fit = assert_open_end_refusal_and_fit(
+            &label,
+            &base,
+            p,
+            Blend::Chamfer,
+            3.0,
+            FitKind::Distance,
+            None,
+            true,
+        );
+        let expected = (peak - open_end_fit_margin(&base, p)) * 3_f64.sqrt();
+        assert!(
+            (fit - expected).abs() < 1e-5,
+            "{label} chamfer fit {fit}, expected {expected}"
+        );
     }
 }
 

@@ -122,8 +122,8 @@
     "edges": 24,
     "vertices": 15,
     "source": "analytic",
-    "method": "Integrate the volume of both symmetric offset wedges between the cylindrical bore and the revolved cut. Subtract 272.7938832 mm³ from the unchamfered analytic volume of 741105.5166023 mm³. Two chamfer faces connect the existing eight faces.",
-    "volume_mm3": 740832.7227191,
+    "method": "The block 100^3 less the bore r 25 (196349.5408494) and the quarter torus (major 50, minor 25, about the line y through (-50, 0, 0): 154212.5687670), plus their overlap (91667.6262187): 741105.5166023 mm³. The edges meet on z^2 = -200 x; the faces' wedge is narrowest at the top, the seam vertex (-25, 0, 50 sqrt 2), where cos w = 1/3 (70.53 degrees), so the chamfer's offsets are tan(w / 2) = 1/sqrt 2 on both faces. Its spine is the offset bore r 25 + 1/sqrt 2 met with the offset tube 25 + 1/sqrt 2 (again z^2 = -200 x), its section the segment between the spine's feet. The removed piece between the two faces' strips and that ruled face, by the divergence theorem over its three faces (quadrature converged to 1e-8): 17.4656973 mm³. Two chamfer faces connect the existing eight faces.",
+    "volume_mm3": 741088.050905,
     "tolerance": {
       "abs_mm": 0.03
     }
