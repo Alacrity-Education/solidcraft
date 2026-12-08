@@ -1,0 +1,12 @@
+[
+  {"command":"solid.box","params":{"corner":[0,0,0],"length":80,"width":50,"height":4,"body_name":"Base"}},
+  {"command":"solid.box","params":{"corner":[12,22,4],"length":16,"width":16,"height":16,"body_name":"Block","operation":"new"}},
+  {"command":"solid.box","params":{"corner":[46,24,4],"length":10,"width":10,"height":26,"body_name":"Post","operation":"new"}},
+  {"command":"solid.box","params":{"corner":[6,10,4],"length":40,"width":3,"height":30,"body_name":"Clear pane","operation":"new"}},
+  {"command":"solid.box","params":{"corner":[40,6,4],"length":34,"width":3,"height":22,"body_name":"Smoked pane","operation":"new"}},
+  {"command":"appearance.assign","params":{"bodies":["Base"],"appearance":"ABS - White"}},
+  {"command":"appearance.assign","params":{"bodies":["Block"],"appearance":"ABS - Red"}},
+  {"command":"appearance.assign","params":{"bodies":["Post"],"appearance":"ABS - Yellow"}},
+  {"command":"appearance.assign","params":{"bodies":["Clear pane"],"appearance":"Glass - Clear"}},
+  {"command":"appearance.assign","params":{"bodies":["Smoked pane"],"appearance":"Glass - Smoked"}}
+]

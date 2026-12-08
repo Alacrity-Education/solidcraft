@@ -1,0 +1,174 @@
+[
+ {
+  "command": "appearance.assign",
+  "params": {
+   "bodies": [
+    "Clear pane"
+   ],
+   "color": "#bedce4",
+   "opacity": 1.0
+  }
+ },
+ {
+  "command": "appearance.assign",
+  "params": {
+   "bodies": [
+    "Smoked pane"
+   ],
+   "color": "#5a6068",
+   "opacity": 1.0
+  }
+ },
+ {
+  "command": "render.settings.set",
+  "params": {
+   "name": "GPU",
+   "set": {
+    "width": 960,
+    "height": 640,
+    "camera": {
+     "target": [
+      40.0,
+      25.0,
+      12.0
+     ],
+     "yaw": -0.95,
+     "pitch": 0.42,
+     "roll": 0.0,
+     "distance": 185.0,
+     "fov": 0.5,
+     "up": "z"
+    },
+    "background": [
+     236,
+     240,
+     245
+    ],
+    "job": {
+     "method": "gpu_path",
+     "options": {
+      "samples": 768,
+      "max_depth": 12,
+      "seed": 7,
+      "lighting": {
+       "environment": [
+        0.55,
+        0.6,
+        0.7
+       ],
+       "area_lights": [
+        {
+         "center": [
+          -30,
+          -60,
+          110
+         ],
+         "u": [
+          0,
+          30,
+          0
+         ],
+         "v": [
+          34,
+          0,
+          0
+         ],
+         "radiance": [
+          7.0,
+          6.4,
+          5.8
+         ]
+        },
+        {
+         "center": [
+          120,
+          70,
+          90
+         ],
+         "u": [
+          0,
+          22,
+          0
+         ],
+         "v": [
+          24,
+          0,
+          0
+         ],
+         "radiance": [
+          3.0,
+          3.6,
+          4.6
+         ]
+        }
+       ]
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "command": "render.settings.set",
+  "params": {
+   "name": "CPU",
+   "set": {
+    "width": 960,
+    "height": 640,
+    "camera": {
+     "target": [
+      40.0,
+      25.0,
+      12.0
+     ],
+     "yaw": -0.95,
+     "pitch": 0.42,
+     "roll": 0.0,
+     "distance": 185.0,
+     "fov": 0.5,
+     "up": "z"
+    },
+    "background": [
+     236,
+     240,
+     245
+    ],
+    "job": {
+     "method": "cpu_raytrace",
+     "options": {
+      "primary_samples": 4,
+      "shadows": true
+     }
+    }
+   }
+  }
+ },
+ {
+  "command": "render.settings.set",
+  "params": {
+   "name": "Raster",
+   "set": {
+    "width": 960,
+    "height": 640,
+    "camera": {
+     "target": [
+      40.0,
+      25.0,
+      12.0
+     ],
+     "yaw": -0.95,
+     "pitch": 0.42,
+     "roll": 0.0,
+     "distance": 185.0,
+     "fov": 0.5,
+     "up": "z"
+    },
+    "background": [
+     236,
+     240,
+     245
+    ]
+   }
+  }
+ }
+]
