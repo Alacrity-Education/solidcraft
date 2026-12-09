@@ -1,0 +1,155 @@
+[
+ {
+  "command": "render.settings.set",
+  "params": {
+   "name": "GPU",
+   "set": {
+    "width": 960,
+    "height": 640,
+    "camera": {
+     "target": [
+      30.0,
+      20.0,
+      0.8
+     ],
+     "yaw": -0.85,
+     "pitch": 0.62,
+     "roll": 0.0,
+     "distance": 120.0,
+     "fov": 0.5,
+     "up": "z"
+    },
+    "background": [
+     236,
+     240,
+     245
+    ],
+    "job": {
+     "method": "gpu_path",
+     "options": {
+      "samples": 768,
+      "max_depth": 12,
+      "seed": 7,
+      "lighting": {
+       "environment": [
+        0.55,
+        0.6,
+        0.7
+       ],
+       "area_lights": [
+        {
+         "center": [
+          -30,
+          -50,
+          90
+         ],
+         "u": [
+          0,
+          30,
+          0
+         ],
+         "v": [
+          34,
+          0,
+          0
+         ],
+         "radiance": [
+          7.0,
+          6.4,
+          5.8
+         ]
+        },
+        {
+         "center": [
+          100,
+          70,
+          80
+         ],
+         "u": [
+          0,
+          22,
+          0
+         ],
+         "v": [
+          24,
+          0,
+          0
+         ],
+         "radiance": [
+          3.0,
+          3.6,
+          4.6
+         ]
+        }
+       ]
+      },
+      "see_through": "refuse"
+     }
+    }
+   }
+  }
+ },
+ {
+  "command": "render.settings.set",
+  "params": {
+   "name": "CPU",
+   "set": {
+    "width": 960,
+    "height": 640,
+    "camera": {
+     "target": [
+      30.0,
+      20.0,
+      0.8
+     ],
+     "yaw": -0.85,
+     "pitch": 0.62,
+     "roll": 0.0,
+     "distance": 120.0,
+     "fov": 0.5,
+     "up": "z"
+    },
+    "background": [
+     236,
+     240,
+     245
+    ],
+    "job": {
+     "method": "cpu_raytrace",
+     "options": {
+      "primary_samples": 4,
+      "shadows": true
+     }
+    }
+   }
+  }
+ },
+ {
+  "command": "render.settings.set",
+  "params": {
+   "name": "Raster",
+   "set": {
+    "width": 960,
+    "height": 640,
+    "camera": {
+     "target": [
+      30.0,
+      20.0,
+      0.8
+     ],
+     "yaw": -0.85,
+     "pitch": 0.62,
+     "roll": 0.0,
+     "distance": 120.0,
+     "fov": 0.5,
+     "up": "z"
+    },
+    "background": [
+     236,
+     240,
+     245
+    ]
+   }
+  }
+ }
+]

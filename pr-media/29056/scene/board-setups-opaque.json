@@ -1,25 +1,5 @@
 [
  {
-  "command": "appearance.assign",
-  "params": {
-   "bodies": [
-    "Clear pane"
-   ],
-   "color": "#bedce4",
-   "opacity": 1.0
-  }
- },
- {
-  "command": "appearance.assign",
-  "params": {
-   "bodies": [
-    "Smoked pane"
-   ],
-   "color": "#5a6068",
-   "opacity": 1.0
-  }
- },
- {
   "command": "render.settings.set",
   "params": {
    "name": "GPU",
@@ -28,14 +8,14 @@
     "height": 640,
     "camera": {
      "target": [
-      40.0,
-      25.0,
-      12.0
+      30.0,
+      20.0,
+      0.8
      ],
-     "yaw": -0.95,
-     "pitch": 0.42,
+     "yaw": -0.85,
+     "pitch": 0.62,
      "roll": 0.0,
-     "distance": 185.0,
+     "distance": 120.0,
      "fov": 0.5,
      "up": "z"
     },
@@ -60,8 +40,8 @@
         {
          "center": [
           -30,
-          -60,
-          110
+          -50,
+          90
          ],
          "u": [
           0,
@@ -81,9 +61,9 @@
         },
         {
          "center": [
-          120,
+          100,
           70,
-          90
+          80
          ],
          "u": [
           0,
@@ -102,7 +82,8 @@
          ]
         }
        ]
-      }
+      },
+      "see_through": "opaque"
      }
     }
    }
@@ -117,14 +98,14 @@
     "height": 640,
     "camera": {
      "target": [
-      40.0,
-      25.0,
-      12.0
+      30.0,
+      20.0,
+      0.8
      ],
-     "yaw": -0.95,
-     "pitch": 0.42,
+     "yaw": -0.85,
+     "pitch": 0.62,
      "roll": 0.0,
-     "distance": 185.0,
+     "distance": 120.0,
      "fov": 0.5,
      "up": "z"
     },
@@ -152,14 +133,14 @@
     "height": 640,
     "camera": {
      "target": [
-      40.0,
-      25.0,
-      12.0
+      30.0,
+      20.0,
+      0.8
      ],
-     "yaw": -0.95,
-     "pitch": 0.42,
+     "yaw": -0.85,
+     "pitch": 0.62,
      "roll": 0.0,
-     "distance": 185.0,
+     "distance": 120.0,
      "fov": 0.5,
      "up": "z"
     },

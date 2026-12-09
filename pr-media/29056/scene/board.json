@@ -1,0 +1,337 @@
+[
+ {
+  "command": "solid.box",
+  "params": {
+   "corner": [
+    0,
+    0,
+    0
+   ],
+   "length": 60,
+   "width": 40,
+   "height": 1.6,
+   "body_name": "Board"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "corner": [
+    6.0,
+    6,
+    1.6
+   ],
+   "length": 3.2,
+   "width": 3,
+   "height": 0.12,
+   "body_name": "Pad 1",
+   "operation": "new"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "corner": [
+    12.4,
+    6,
+    1.6
+   ],
+   "length": 3.2,
+   "width": 3,
+   "height": 0.12,
+   "body_name": "Pad 2",
+   "operation": "new"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "corner": [
+    18.8,
+    6,
+    1.6
+   ],
+   "length": 3.2,
+   "width": 3,
+   "height": 0.12,
+   "body_name": "Pad 3",
+   "operation": "new"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "corner": [
+    25.200000000000003,
+    6,
+    1.6
+   ],
+   "length": 3.2,
+   "width": 3,
+   "height": 0.12,
+   "body_name": "Pad 4",
+   "operation": "new"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "corner": [
+    31.6,
+    6,
+    1.6
+   ],
+   "length": 3.2,
+   "width": 3,
+   "height": 0.12,
+   "body_name": "Pad 5",
+   "operation": "new"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "corner": [
+    38.0,
+    6,
+    1.6
+   ],
+   "length": 3.2,
+   "width": 3,
+   "height": 0.12,
+   "body_name": "Pad 6",
+   "operation": "new"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "corner": [
+    44.400000000000006,
+    6,
+    1.6
+   ],
+   "length": 3.2,
+   "width": 3,
+   "height": 0.12,
+   "body_name": "Pad 7",
+   "operation": "new"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "corner": [
+    50.800000000000004,
+    6,
+    1.6
+   ],
+   "length": 3.2,
+   "width": 3,
+   "height": 0.12,
+   "body_name": "Pad 8",
+   "operation": "new"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "corner": [
+    6.0,
+    31,
+    1.6
+   ],
+   "length": 3.2,
+   "width": 3,
+   "height": 0.12,
+   "body_name": "Pad 9",
+   "operation": "new"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "corner": [
+    12.4,
+    31,
+    1.6
+   ],
+   "length": 3.2,
+   "width": 3,
+   "height": 0.12,
+   "body_name": "Pad 10",
+   "operation": "new"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "corner": [
+    18.8,
+    31,
+    1.6
+   ],
+   "length": 3.2,
+   "width": 3,
+   "height": 0.12,
+   "body_name": "Pad 11",
+   "operation": "new"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "corner": [
+    25.200000000000003,
+    31,
+    1.6
+   ],
+   "length": 3.2,
+   "width": 3,
+   "height": 0.12,
+   "body_name": "Pad 12",
+   "operation": "new"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "corner": [
+    31.6,
+    31,
+    1.6
+   ],
+   "length": 3.2,
+   "width": 3,
+   "height": 0.12,
+   "body_name": "Pad 13",
+   "operation": "new"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "corner": [
+    38.0,
+    31,
+    1.6
+   ],
+   "length": 3.2,
+   "width": 3,
+   "height": 0.12,
+   "body_name": "Pad 14",
+   "operation": "new"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "corner": [
+    44.400000000000006,
+    31,
+    1.6
+   ],
+   "length": 3.2,
+   "width": 3,
+   "height": 0.12,
+   "body_name": "Pad 15",
+   "operation": "new"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "corner": [
+    50.800000000000004,
+    31,
+    1.6
+   ],
+   "length": 3.2,
+   "width": 3,
+   "height": 0.12,
+   "body_name": "Pad 16",
+   "operation": "new"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "corner": [
+    20,
+    15,
+    1.6
+   ],
+   "length": 8,
+   "width": 8,
+   "height": 0.12,
+   "body_name": "Pad 17",
+   "operation": "new"
+  }
+ },
+ {
+  "command": "solid.box",
+  "params": {
+   "corner": [
+    36,
+    16,
+    1.6
+   ],
+   "length": 12,
+   "width": 6,
+   "height": 0.12,
+   "body_name": "Pad 18",
+   "operation": "new"
+  }
+ },
+ {
+  "command": "appearance.assign",
+  "params": {
+   "bodies": [
+    "Board"
+   ],
+   "color": "#b9a26a",
+   "opacity": 1.0
+  }
+ },
+ {
+  "command": "appearance.assign",
+  "params": {
+   "bodies": [
+    "Pad 1",
+    "Pad 2",
+    "Pad 3",
+    "Pad 4",
+    "Pad 5",
+    "Pad 6",
+    "Pad 7",
+    "Pad 8",
+    "Pad 9",
+    "Pad 10",
+    "Pad 11",
+    "Pad 12",
+    "Pad 13",
+    "Pad 14",
+    "Pad 15",
+    "Pad 16",
+    "Pad 17",
+    "Pad 18"
+   ],
+   "color": "#b87333",
+   "opacity": 1.0
+  }
+ },
+ {
+  "command": "appearance.assign",
+  "params": {
+   "faces": [
+    [
+     2,
+     2,
+     1.6
+    ]
+   ],
+   "color": "#1c4fa8",
+   "opacity": 0.83
+  }
+ }
+]
