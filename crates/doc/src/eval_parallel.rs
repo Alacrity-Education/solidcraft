@@ -749,6 +749,7 @@ mod tests {
             }],
             vec![kernel::StepNode {
                 name: name.into(),
+                occurrence: None,
                 transform: crate::IDENTITY,
                 metadata: Default::default(),
                 bodies: vec![0],
