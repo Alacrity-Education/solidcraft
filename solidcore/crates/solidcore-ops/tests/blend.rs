@@ -16570,11 +16570,7 @@ fn a_round_under_a_taller_wall_keeps_its_touch_point_inside_the_wedge() {
         );
         let chain = tangent_chain(&body, None, &[arc], &[], PI / 360.0).unwrap();
         let (k, mut brep) = kernel_copy(&body);
-        let edges: Vec<EdgeId> = chain
-            .members
-            .iter()
-            .map(|&i| brep.edge_list()[i])
-            .collect();
+        let edges: Vec<EdgeId> = chain.members.iter().map(|&i| brep.edge_list()[i]).collect();
         let made = plan(&k, &mut brep, &edges, r).unwrap().unwrap();
         let at = Vec3::new(touch[0], touch[1], top);
         let ends: Vec<_> = made
@@ -16615,7 +16611,7 @@ fn a_round_under_a_taller_wall_keeps_its_touch_point_inside_the_wedge() {
         // behind the touch point, below the face and above it
         let behind = |model: &Prism| match &model.profile[0] {
             Stroke::Arc { radius, .. } => *radius,
-            stroke => panic!("{stroke:?}"),
+            stroke @ Stroke::Line { .. } => panic!("{stroke:?}"),
         };
         for model in [&end.lower, &end.upper] {
             assert!(
